@@ -26,3 +26,9 @@
 .catalogue-empty { padding: 30px 20px; border-radius: 12px; background: rgba(0,0,0,.3); color: #e3f2ff; text-align: center; }
 .catalogue-releases { margin-top: 25px; }
 @media (max-width: 600px) { .catalogue-profile { align-items: flex-start; flex-direction: column; } .catalogue-profile-image { width: min(180px, 55vw); } }
+
+.catalogue-filters { display:flex; flex-wrap:wrap; gap:14px; margin:18px 0 22px; }
+.catalogue-filters label { display:flex; flex-direction:column; gap:7px; color:#e3f2ff; font-size:13px; font-weight:600; }
+.catalogue-filters input, .catalogue-filters select { min-width:min(280px, 80vw); padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,.25); background:#183b70; color:#fff; font:inherit; }
+.catalogue-page[hidden], #public-label-profiles[hidden], #public-release-listing[hidden] { display:none !important; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
