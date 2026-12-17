@@ -417,8 +417,8 @@
         });
         const contributorNames = [...contributorPeople.values()].sort(byName).map((person) =>
             artistHasLiveRelease(person)
-                ? '<a href="' + entityLink("artists", person) + '">' + escapeHTML(person.name) + '</a>'
-                : escapeHTML(person.name)
+                ? '<a class="catalogue-chip" href="' + entityLink("artists", person) + '">' + escapeHTML(person.name) + '</a>'
+                : '<span class="catalogue-chip">' + escapeHTML(person.name) + '</span>'
         );
         const contributors = contributorNames.length
             ? '<section class="catalogue-related"><h2>Contributors</h2><div class="catalogue-chip-list">' + contributorNames.join("") + '</div></section>'
@@ -438,8 +438,6 @@
             (release.releaseDate ? '<p class="catalogue-release-date">Release Date · ' + escapeHTML(release.releaseDate) + '</p>' : "") +
             '<a class="catalogue-release-search" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=' + encodeURIComponent([release.title, ...artists.map((artist) => artist.name)].join(" ")) + '">Find This Release</a></div>';
         $("#catalogue-related").innerHTML = contributors;
-        $("#catalogue-profile").classList.remove("catalogue-release-hero");
-        $("#catalogue-description").hidden = false;
         $("#catalogue-results").innerHTML = tracks
             ? '<section class="catalogue-related"><h2>Tracklist</h2><ol class="catalogue-tracklist">' + tracks + '</ol></section>'
             : "";
