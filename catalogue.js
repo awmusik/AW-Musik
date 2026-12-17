@@ -2,7 +2,6 @@
     "use strict";
 
     const data = window.AW_CATALOGUE || { releases: [], artists: [], labels: [] };
-    const allowedReleaseStatuses = new Set(["Live", "Takedown"]);
     const $ = (selector) => document.querySelector(selector);
 
     function text(value) {
@@ -26,11 +25,8 @@
     }
 
     function publicReleases() {
-        return data.releases.filter((release) => allowedReleaseStatuses.has(release.status));
-    }
-
-    function liveReleases() {
-        return data.releases.filter((release) => (data.liveReleaseIds || []).includes(String(release.id)));
+        // The build step has already restricted this payload to Live and Takedown audio releases.
+        return data.releases;
     }
 
     function findEntity(collection, slug) {
