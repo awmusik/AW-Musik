@@ -294,7 +294,7 @@
     // Values must use the same punctuation-free format returned by normaliseLabelName().
     const AFFILIATED_LABEL_PRIORITY = [
         "awmusik", "karanartdmt", "nusstudio", "fvdigital",
-        "ajinkyacreation", "starclipmusic", "dfnrecordz"
+        "ajinkyacreation", "starclipmusic", "dfnrecordz", "s4brecordz"
     ];
 
     function normaliseLabelName(value) {
