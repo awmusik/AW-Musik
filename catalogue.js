@@ -264,7 +264,12 @@
             return index === -1 ? Number.MAX_SAFE_INTEGER : index;
         };
 
-        existingCards.forEach((card) => {
+        existingCards.sort((a, b) => {
+            const nameA = a.querySelector(".label-name")?.textContent || "";
+            const nameB = b.querySelector(".label-name")?.textContent || "";
+            const rankDiff = affiliateRank(nameA) - affiliateRank(nameB);
+            return rankDiff || (affiliateRank(nameA) === Number.MAX_SAFE_INTEGER ? 0 : nameA.localeCompare(nameB));
+        }).forEach((card) => {
             const name = card.querySelector(".label-name")?.textContent || "";
             (affiliateRank(name) !== Number.MAX_SAFE_INTEGER ? affiliatedGrid : otherGrid).appendChild(card);
         });
