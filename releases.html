@@ -425,7 +425,7 @@
             const url = new URL(rawUrl);
             url.search = "";
             url.hash = "";
-            url.pathname = url.pathname.replace(/-\\d+x\\d+(?=\\.(?:jpe?g|png|webp)$)/i, "");
+            url.pathname = url.pathname.replace(/-\d+x\d+(?=\.(?:jpe?g|png|webp)$)/i, "");
             return url.origin.toLowerCase() + url.pathname;
         } catch (_) {
             return String(rawUrl || "").trim();
@@ -447,7 +447,7 @@
 
         // The historic Surta gallery URL and the stored Supabase image use
         // different image-size suffixes; this stable asset path identifies it.
-        if (/\\/897\\/Surta-A-Melody-Of-Love-/i.test(coverUrl)) {
+        if (String(coverUrl).includes("/897/Surta-A-Melody-Of-Love-")) {
             return catalogueReleases.find(item => item.slug === "surta") || null;
         }
         return null;
