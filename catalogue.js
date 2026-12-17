@@ -172,6 +172,38 @@
         }).sort((a, b) => text(b.releaseDate).localeCompare(text(a.releaseDate)));
     }
 
+    function renderReleaseDirectory() {
+        const section = $("#public-release-listing");
+        const items = publicReleases().slice().sort((a, b) => text(b.releaseDate).localeCompare(text(a.releaseDate)));
+        if (!section) return;
+        section.hidden = items.length === 0;
+        setSEO("Releases & Music Catalogue", "Explore approved releases in the AW Musik public catalogue.", "/releases", false);
+        $("#catalogue-title").textContent = "Public Release Catalogue";
+        $("#catalogue-description").textContent = "Browse approved public release information, artists and labels.";
+        const labelSelect = $("#catalogue-label-filter");
+        const labels = [...new Map(items.flatMap(releaseLabels).map((label) => [String(label.id), label])).values()].sort(byName);
+        labelSelect.innerHTML = '<option value="">All labels</option>' + labels.map((label) =>
+            '<option value="' + escapeHTML(String(label.id)) + '">' + escapeHTML(label.name) + '</option>'
+        ).join("");
+        const search = $("#catalogue-search");
+        function applyFilters() {
+            const query = text(search.value).trim().toLowerCase();
+            const labelId = labelSelect.value;
+            const filtered = items.filter((release) => {
+                const searchable = [release.title, ...releaseArtists(release).map((artist) => artist.name)].join(" ").toLowerCase();
+                const matchesQuery = !query || searchable.includes(query);
+                const matchesLabel = !labelId || (release.labelIds || []).some((id) => String(id) === labelId);
+                return matchesQuery && matchesLabel;
+            });
+            $("#catalogue-results").innerHTML = filtered.length
+                ? filtered.map(releaseCard).join("")
+                : emptyState("No releases match your search.");
+        }
+        search.addEventListener("input", applyFilters);
+        labelSelect.addEventListener("change", applyFilters);
+        applyFilters();
+    }
+
     function renderDirectory(type) {
         const isArtists = type === "artists";
         const items = isArtists ? visibleArtists() : visibleLabels();
@@ -305,7 +337,9 @@
     function render() {
         const path = decodeURIComponent(location.pathname).replace(/\/+$/, "") || "/";
         const parts = path.split("/").filter(Boolean);
-        if (parts.length === 1 && (parts[0] === "artists" || parts[0] === "labels")) {
+        if (parts.length === 1 && parts[0] === "releases") {
+            renderReleaseDirectory();
+        } else if (parts.length === 1 && (parts[0] === "artists" || parts[0] === "labels")) {
             renderDirectory(parts[0]);
         } else if (parts.length === 2 && (parts[0] === "artists" || parts[0] === "labels")) {
             renderEntity(parts[0], parts[1]);
