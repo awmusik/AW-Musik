@@ -446,7 +446,8 @@
         $("#catalogue-results").innerHTML = tracks
             ? '<section class="catalogue-related"><h2>Tracklist</h2><ol class="catalogue-tracklist">' + tracks + '</ol></section>'
             : "";
-        setSEO(release.title, $("#catalogue-description").textContent, "/releases/" + (release.slug || slugify(release.title)), false);
+        const seoDescription = [release.title, artists.map((item) => item.name).join(", "), "Official release by AW Musik."].filter(Boolean).join(" — ");
+        setSEO(release.title, seoDescription, "/releases/" + (release.slug || slugify(release.title)), false);
         setStructuredData({
             "@context": "https://schema.org",
             "@type": "MusicAlbum",
