@@ -118,6 +118,42 @@
         return '<a class="catalogue-gallery-item" href="' + entityLink("releases", { name: release.title, slug: release.slug || slugify(release.title) }) + '" aria-label="' + escapeHTML(release.title) + '">' + cover + '</a>';
     }
 
+    function renderPaginatedReleaseGallery(container, releases) {
+        const pageSizeForWidth = () => {
+            const width = container.clientWidth || 600;
+            const columns = Math.max(2, Math.floor((width + 16) / 161));
+            return columns * 2; // exactly two rows per page
+        };
+        let page = 0;
+        const renderPage = () => {
+            const pageSize = pageSizeForWidth();
+            const pageCount = Math.max(1, Math.ceil(releases.length / pageSize));
+            page = Math.min(page, pageCount - 1);
+            const visible = releases.slice(page * pageSize, (page + 1) * pageSize);
+            container.innerHTML =
+                '<div class="catalogue-release-gallery">' + visible.map(releaseGalleryCard).join("") + '</div>' +
+                (pageCount > 1 ? '<div class="catalogue-gallery-pagination" aria-label="Release gallery pages">' +
+                    '<button type="button" class="catalogue-page-button" data-page="previous"' + (page === 0 ? ' disabled' : '') + '>Previous</button>' +
+                    '<span class="catalogue-page-status">Page ' + (page + 1) + ' of ' + pageCount + '</span>' +
+                    '<button type="button" class="catalogue-page-button" data-page="next"' + (page >= pageCount - 1 ? ' disabled' : '') + '>Next</button>' +
+                '</div>' : '');
+            const previous = container.querySelector('[data-page="previous"]');
+            const next = container.querySelector('[data-page="next"]');
+            if (previous) previous.addEventListener('click', () => { page--; renderPage(); });
+            if (next) next.addEventListener('click', () => { page++; renderPage(); });
+        };
+        renderPage();
+        if ("ResizeObserver" in window) {
+            let resizeTimer;
+            const observer = new ResizeObserver(() => {
+                const oldPage = page;
+                renderPage();
+                if (oldPage !== page) page = 0;
+            });
+            observer.observe(container);
+        }
+    }
+
     function entityCard(entity, type) {
         const image = entity.image || entity.logo;
         const visual = image
@@ -397,8 +433,8 @@
             }
         }
         $("#catalogue-related").innerHTML = relatedHTML;
-        $("#catalogue-results").innerHTML = '<section class="catalogue-releases"><h2>Releases</h2><div class="catalogue-release-gallery">' +
-            releases.map(releaseGalleryCard).join("") + '</div></section>';
+        $("#catalogue-results").innerHTML = '<section class="catalogue-releases"><h2>Releases</h2><div id="entity-release-gallery"></div></section>';
+        renderPaginatedReleaseGallery($("#entity-release-gallery"), releases);
         setSEO(entity.name, $("#catalogue-description").textContent, "/" + type + "/" + entitySlug(entity), false);
         setStructuredData({
             "@context": "https://schema.org",
