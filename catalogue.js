@@ -233,6 +233,65 @@
         applyFilters();
     }
 
+    const AFFILIATED_LABEL_PRIORITY = [
+        "aw musik", "karan art dmt", "nusstudio", "fv digital",
+        "ajinkya creation", "starclip music", "dfn recordz"
+    ];
+
+    function normaliseLabelName(value) {
+        return text(value).trim().toLowerCase().replace(/[^a-z0-9]+/g, "");
+    }
+
+    function renderLabelDirectory() {
+        const main = $(".main-content");
+        const legacyGrid = main && main.querySelector(".catalog-grid");
+        if (!main || !legacyGrid) return;
+
+        const existingCards = Array.from(legacyGrid.querySelectorAll(".label-card"));
+        const existingNames = new Set(existingCards.map((card) =>
+            normaliseLabelName(card.querySelector(".label-name")?.textContent)
+        ));
+        const affiliatedSection = document.createElement("section");
+        affiliatedSection.className = "label-category";
+        affiliatedSection.innerHTML = '<h2>AW Musik &amp; Affiliated Labels</h2><div class="catalog-grid"></div>';
+        const otherSection = document.createElement("section");
+        otherSection.className = "label-category";
+        otherSection.innerHTML = '<h2>Other Labels</h2><div class="catalog-grid"></div>';
+        const affiliatedGrid = affiliatedSection.querySelector(".catalog-grid");
+        const otherGrid = otherSection.querySelector(".catalog-grid");
+        const affiliateRank = (name) => {
+            const index = AFFILIATED_LABEL_PRIORITY.indexOf(normaliseLabelName(name));
+            return index === -1 ? Number.MAX_SAFE_INTEGER : index;
+        };
+
+        existingCards.forEach((card) => {
+            const name = card.querySelector(".label-name")?.textContent || "";
+            (affiliateRank(name) !== Number.MAX_SAFE_INTEGER ? affiliatedGrid : otherGrid).appendChild(card);
+        });
+
+        const profileItems = visibleLabels().filter((label) => !existingNames.has(normaliseLabelName(label.name)));
+        profileItems.sort((a, b) => {
+            const rankDiff = affiliateRank(a.name) - affiliateRank(b.name);
+            return rankDiff || byName(a, b);
+        });
+        profileItems.forEach((label) => {
+            const card = document.createElement("div");
+            card.className = "label-profile-card";
+            card.innerHTML = entityCard(label, "labels");
+            (affiliateRank(label.name) !== Number.MAX_SAFE_INTEGER ? affiliatedGrid : otherGrid).appendChild(card);
+        });
+
+        legacyGrid.hidden = true;
+        const oldCategories = main.querySelector(".label-categories");
+        if (oldCategories) oldCategories.remove();
+        const categories = document.createElement("div");
+        categories.className = "label-categories";
+        if (affiliatedGrid.children.length) categories.appendChild(affiliatedSection);
+        if (otherGrid.children.length) categories.appendChild(otherSection);
+        legacyGrid.insertAdjacentElement("afterend", categories);
+        setSEO("Our Labels & Partners", "Explore AW Musik and affiliated labels, along with other labels in our distribution network.", "/labels", false);
+    }
+
     function renderDirectory(type) {
         const isArtists = type === "artists";
         let items = isArtists ? visibleArtists() : visibleLabels();
@@ -402,8 +461,10 @@
         const parts = path.split("/").filter(Boolean);
         if (parts.length === 1 && parts[0] === "releases") {
             renderReleaseDirectory();
-        } else if (parts.length === 1 && (parts[0] === "artists" || parts[0] === "labels")) {
-            renderDirectory(parts[0]);
+        } else if (parts.length === 1 && parts[0] === "artists") {
+            renderDirectory("artists");
+        } else if (parts.length === 1 && parts[0] === "labels") {
+            renderLabelDirectory();
         } else if (parts.length === 2 && (parts[0] === "artists" || parts[0] === "labels")) {
             renderEntity(parts[0], parts[1]);
         } else if (parts.length === 2 && parts[0] === "releases") {
