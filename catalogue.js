@@ -403,16 +403,21 @@
             '<li><span>' + escapeHTML(track.number || index + 1) + '</span>' + escapeHTML(track.name) + '</li>'
         ).join("");
         const contributorPeople = new Map();
+        const contributorNamesSeen = new Set();
         releaseArtists(release).forEach((person) => {
-            contributorPeople.set("id:" + String(person.id), person);
+            const nameKey = text(person.name).trim().toLocaleLowerCase();
+            if (!nameKey || contributorNamesSeen.has(nameKey)) return;
+            contributorNamesSeen.add(nameKey);
+            contributorPeople.set("name:" + nameKey, person);
         });
         (release.contributors || []).forEach((item) => {
             const person = item.artistId != null ? artistById(item.artistId) : null;
             const name = person ? person.name : text(item.name).trim();
             if (!name) return;
-            const key = person ? "id:" + String(person.id) : "name:" + name.toLocaleLowerCase();
-            if (!contributorPeople.has(key)) {
-                contributorPeople.set(key, person || { name, slug: item.slug || slugify(name) });
+            const nameKey = name.toLocaleLowerCase();
+            if (!contributorNamesSeen.has(nameKey)) {
+                contributorNamesSeen.add(nameKey);
+                contributorPeople.set("name:" + nameKey, person || { name, slug: item.slug || slugify(name) });
             }
         });
         const contributorNames = [...contributorPeople.values()].sort(byName).map((person) =>
