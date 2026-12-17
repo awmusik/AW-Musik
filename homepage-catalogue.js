@@ -41,14 +41,13 @@
                 const slug = release.slug || String(title).toLowerCase()
                     .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
                     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-                return '<a class="release-card home-release-card" href="/releases/' + encodeURIComponent(slug) +
-                    '" aria-label="' + safe(title) + '">' +
+                return '<div class="release-card home-release-card">' +
                     '<img src="' + safe(release.coverArt || "") + '" alt="' + safe(title) +
                     ' cover art" class="release-cover" loading="lazy">' +
                     '<div class="release-info"><div class="release-title">' + safe(title) +
                     '</div><div class="release-artist">' + safe(artistNames(release).join(", ")) +
                     '</div><div class="release-label-badge">' + safe(labelNames(release).join(", ")) +
-                    '</div></div></a>';
+                    '</div></div></div>';
             }).join("");
         };
 
