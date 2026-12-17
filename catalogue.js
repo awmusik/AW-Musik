@@ -64,8 +64,14 @@
             .filter((label, index, list) => list.findIndex((item) => String(item.id) === String(label.id)) === index);
     }
 
+    function releaseHasArtist(release, artist) {
+        const id = String(artist.id);
+        return releaseArtists(release).some((item) => String(item.id) === id) ||
+            (release.contributors || []).some((item) => item.artistId != null && String(item.artistId) === id);
+    }
+
     function artistHasLiveRelease(artist) {
-        return liveReleases().some((release) => releaseArtists(release).some((item) => String(item.id) === String(artist.id)));
+        return liveReleases().some((release) => releaseHasArtist(release, artist));
     }
 
     function labelHasLiveRelease(label) {
@@ -167,8 +173,8 @@
 
     function releaseListForEntity(type, entity) {
         return publicReleases().filter((release) => {
-            const related = type === "artists" ? releaseArtists(release) : releaseLabels(release);
-            return related.some((item) => String(item.id) === String(entity.id));
+            if (type === "artists") return releaseHasArtist(release, entity);
+            return releaseLabels(release).some((item) => String(item.id) === String(entity.id));
         }).sort((a, b) => text(b.releaseDate).localeCompare(text(a.releaseDate)));
     }
 
