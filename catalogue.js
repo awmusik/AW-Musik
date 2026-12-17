@@ -233,9 +233,10 @@
         applyFilters();
     }
 
+    // Values must use the same punctuation-free format returned by normaliseLabelName().
     const AFFILIATED_LABEL_PRIORITY = [
-        "aw musik", "karan art dmt", "nusstudio", "fv digital",
-        "ajinkya creation", "starclip music", "dfn recordz"
+        "awmusik", "karanartdmt", "nusstudio", "fvdigital",
+        "ajinkyacreation", "starclipmusic", "dfnrecordz"
     ];
 
     function normaliseLabelName(value) {
