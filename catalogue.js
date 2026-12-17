@@ -1,0 +1,318 @@
+(function () {
+    "use strict";
+
+    const data = window.AW_CATALOGUE || { releases: [], artists: [], labels: [] };
+    const allowedReleaseStatuses = new Set(["Live", "Takedown"]);
+    const $ = (selector) => document.querySelector(selector);
+
+    function text(value) {
+        return String(value == null ? "" : value);
+    }
+
+    function escapeHTML(value) {
+        return text(value).replace(/[&<>"']/g, (char) => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[char]));
+    }
+
+    function slugify(value) {
+        return text(value).normalize("NFKD").toLowerCase()
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    }
+
+    function byName(a, b) {
+        return text(a.name).localeCompare(text(b.name), undefined, { sensitivity: "base" });
+    }
+
+    function publicReleases() {
+        return data.releases.filter((release) => allowedReleaseStatuses.has(release.status));
+    }
+
+    function liveReleases() {
+        return data.releases.filter((release) => release.status === "Live");
+    }
+
+    function findEntity(collection, slug) {
+        return collection.find((item) => (item.slug || slugify(item.name)) === slug);
+    }
+
+    function entitySlug(entity) {
+        return entity.slug || slugify(entity.name);
+    }
+
+    function entityLink(type, entity) {
+        return "/" + type + "/" + encodeURIComponent(entitySlug(entity));
+    }
+
+    function artistById(id) {
+        return data.artists.find((artist) => String(artist.id) === String(id));
+    }
+
+    function labelById(id) {
+        return data.labels.find((label) => String(label.id) === String(id));
+    }
+
+    function releaseArtists(release) {
+        return [...(release.artistIds || []), ...(release.featuredArtistIds || [])]
+            .map(artistById).filter(Boolean)
+            .filter((artist, index, list) => list.findIndex((item) => String(item.id) === String(artist.id)) === index);
+    }
+
+    function releaseLabels(release) {
+        return (release.labelIds || []).map(labelById).filter(Boolean)
+            .filter((label, index, list) => list.findIndex((item) => String(item.id) === String(label.id)) === index);
+    }
+
+    function artistHasLiveRelease(artist) {
+        return liveReleases().some((release) => releaseArtists(release).some((item) => String(item.id) === String(artist.id)));
+    }
+
+    function labelHasLiveRelease(label) {
+        return liveReleases().some((release) => releaseLabels(release).some((item) => String(item.id) === String(label.id)));
+    }
+
+    function visibleArtists() {
+        return data.artists.filter(artistHasLiveRelease).sort(byName);
+    }
+
+    function visibleLabels() {
+        return data.labels.filter(labelHasLiveRelease).sort(byName);
+    }
+
+    function releaseCard(release) {
+        const artists = releaseArtists(release);
+        const artistNames = artists.map((artist) =>
+            '<a href="' + entityLink("artists", artist) + '">' + escapeHTML(artist.name) + '</a>'
+        ).join(", ");
+        const cover = release.coverArt
+            ? '<img loading="lazy" src="' + escapeHTML(release.coverArt) + '" alt="' + escapeHTML(release.title) + ' cover art">'
+            : '<div class="catalogue-placeholder" aria-hidden="true">♪</div>';
+        return '<article class="catalogue-card">' + cover +
+            '<div class="catalogue-card-body"><h3><a href="' + entityLink("releases", { name: release.title, slug: release.slug || slugify(release.title) }) + '">' +
+            escapeHTML(release.title) + '</a></h3><p>' + artistNames + '</p></div></article>';
+    }
+
+    function entityCard(entity, type) {
+        const image = entity.image || entity.logo;
+        const visual = image
+            ? '<img loading="lazy" src="' + escapeHTML(image) + '" alt="' + escapeHTML(entity.name) + '">'
+            : '<div class="catalogue-placeholder" aria-hidden="true">♪</div>';
+        return '<article class="catalogue-card">' + visual +
+            '<div class="catalogue-card-body"><h3><a href="' + entityLink(type, entity) + '">' +
+            escapeHTML(entity.name) + '</a></h3></div></article>';
+    }
+
+    function setSEO(title, description, path, noindex) {
+        document.title = title + " | AW Musik";
+        const canonical = "https://awmusik.co.in" + path;
+        let descriptionTag = $('meta[name="description"]');
+        if (!descriptionTag) {
+            descriptionTag = document.createElement("meta");
+            descriptionTag.name = "description";
+            document.head.appendChild(descriptionTag);
+        }
+        descriptionTag.content = description;
+        let canonicalTag = $('link[rel="canonical"]');
+        if (!canonicalTag) {
+            canonicalTag = document.createElement("link");
+            canonicalTag.rel = "canonical";
+            document.head.appendChild(canonicalTag);
+        }
+        canonicalTag.href = canonical;
+        let robots = $('meta[name="robots"]');
+        if (!robots) {
+            robots = document.createElement("meta");
+            robots.name = "robots";
+            document.head.appendChild(robots);
+        }
+        robots.content = noindex ? "noindex,follow" : "index,follow";
+        let ogTitle = $('meta[property="og:title"]');
+        if (!ogTitle) {
+            ogTitle = document.createElement("meta");
+            ogTitle.setAttribute("property", "og:title");
+            document.head.appendChild(ogTitle);
+        }
+        ogTitle.content = document.title;
+        let ogDescription = $('meta[property="og:description"]');
+        if (!ogDescription) {
+            ogDescription = document.createElement("meta");
+            ogDescription.setAttribute("property", "og:description");
+            document.head.appendChild(ogDescription);
+        }
+        ogDescription.content = description;
+        let ogUrl = $('meta[property="og:url"]');
+        if (!ogUrl) {
+            ogUrl = document.createElement("meta");
+            ogUrl.setAttribute("property", "og:url");
+            document.head.appendChild(ogUrl);
+        }
+        ogUrl.content = canonical;
+    }
+
+    function setStructuredData(value) {
+        let script = $('script[data-catalogue-schema]');
+        if (!script) {
+            script = document.createElement("script");
+            script.type = "application/ld+json";
+            script.dataset.catalogueSchema = "true";
+            document.head.appendChild(script);
+        }
+        script.textContent = JSON.stringify(value);
+    }
+
+    function emptyState(message) {
+        return '<div class="catalogue-empty"><p>' + escapeHTML(message) + '</p></div>';
+    }
+
+    function releaseListForEntity(type, entity) {
+        return publicReleases().filter((release) => {
+            const related = type === "artists" ? releaseArtists(release) : releaseLabels(release);
+            return related.some((item) => String(item.id) === String(entity.id));
+        }).sort((a, b) => text(b.releaseDate).localeCompare(text(a.releaseDate)));
+    }
+
+    function renderDirectory(type) {
+        const isArtists = type === "artists";
+        const items = isArtists ? visibleArtists() : visibleLabels();
+        const title = isArtists ? "Artists" : "Distributed Labels";
+        const description = isArtists
+            ? "Explore artists featured in the AW Musik public release catalogue."
+            : "Explore labels represented in the AW Musik public release catalogue.";
+        setSEO(title, description, "/" + type, false);
+        $("#catalogue-title").textContent = title;
+        $("#catalogue-description").textContent = description;
+        $("#catalogue-results").innerHTML = items.length
+            ? items.map((item) => entityCard(item, type)).join("")
+            : emptyState("Artist and label profiles will appear here as verified public catalogue data is added.");
+    }
+
+    function renderEntity(type, slug) {
+        const isArtist = type === "artists";
+        const collection = isArtist ? data.artists : data.labels;
+        const entity = findEntity(collection, slug);
+        const visible = entity && (isArtist ? artistHasLiveRelease(entity) : labelHasLiveRelease(entity));
+        if (!visible) {
+            setSEO("Profile unavailable", "This profile is not currently part of the public AW Musik catalogue.", "/" + type + "/" + slug, true);
+            $("#catalogue-title").textContent = "Profile unavailable";
+            $("#catalogue-description").textContent = "This profile is not currently available in the public catalogue.";
+            $("#catalogue-results").innerHTML = emptyState("There is no publicly visible catalogue profile at this address.");
+            return;
+        }
+
+        const releases = releaseListForEntity(type, entity);
+        const image = entity.image || entity.logo;
+        const profile = (image ? '<img class="catalogue-profile-image" src="' + escapeHTML(image) + '" alt="' + escapeHTML(entity.name) + '">' : "") +
+            '<div class="catalogue-profile-copy"><h1>' + escapeHTML(entity.name) + '</h1>' +
+            (entity.bio ? '<p>' + escapeHTML(entity.bio) + '</p>' : "") + '</div>';
+        $("#catalogue-title").textContent = entity.name;
+        $("#catalogue-description").textContent = entity.bio || (isArtist ? "Explore releases and label associations for " : "Explore releases and contributors associated with ") + entity.name + ".";
+        $("#catalogue-profile").innerHTML = profile;
+
+        let relatedHTML = "";
+        if (isArtist) {
+            const labelMap = new Map();
+            releases.forEach((release) => releaseLabels(release).forEach((label) => labelMap.set(String(label.id), label)));
+            const labels = [...labelMap.values()].sort(byName);
+            if (labels.length) {
+                relatedHTML += '<section class="catalogue-related"><h2>Labels Worked With</h2><div class="catalogue-chip-list">' +
+                    labels.map((label) => '<a class="catalogue-chip" href="' + entityLink("labels", label) + '">' + escapeHTML(label.name) + '</a>').join("") +
+                    '</div></section>';
+            }
+        } else {
+            const people = new Map();
+            releases.forEach((release) => {
+                releaseArtists(release).forEach((artist) => people.set(String(artist.id), artist));
+                (release.contributors || []).forEach((contributor) => {
+                    const key = contributor.artistId != null ? String(contributor.artistId) : "name:" + text(contributor.name).toLowerCase();
+                    const person = contributor.artistId != null ? artistById(contributor.artistId) : null;
+                    const value = person || (contributor.name ? { name: contributor.name, slug: contributor.slug || slugify(contributor.name) } : null);
+                    if (value) people.set(key, value);
+                });
+            });
+            const names = [...people.values()].sort(byName);
+            if (names.length) {
+                relatedHTML += '<section class="catalogue-related"><h2>Artists &amp; Contributors</h2><div class="catalogue-chip-list">' +
+                    names.map((person) => '<a class="catalogue-chip" href="' + entityLink("artists", person) + '">' + escapeHTML(person.name) + '</a>').join("") +
+                    '</div></section>';
+            }
+        }
+        $("#catalogue-related").innerHTML = relatedHTML;
+        $("#catalogue-results").innerHTML = '<section class="catalogue-releases"><h2>Releases</h2><div class="catalogue-grid">' +
+            releases.map(releaseCard).join("") + '</div></section>';
+        setSEO(entity.name, $("#catalogue-description").textContent, "/" + type + "/" + entitySlug(entity), false);
+        setStructuredData({
+            "@context": "https://schema.org",
+            "@type": isArtist ? "Person" : "Organization",
+            "name": entity.name,
+            "url": "https://awmusik.co.in/" + type + "/" + entitySlug(entity),
+            "description": entity.bio || undefined,
+            "image": image || undefined
+        });
+    }
+
+    function renderRelease(slug) {
+        const release = publicReleases().find((item) => (item.slug || slugify(item.title)) === slug);
+        if (!release) {
+            setSEO("Release unavailable", "This release is not currently part of the public AW Musik catalogue.", "/releases/" + slug, true);
+            $("#catalogue-title").textContent = "Release unavailable";
+            $("#catalogue-description").textContent = "This release is not currently available in the public catalogue.";
+            $("#catalogue-results").innerHTML = emptyState("There is no publicly visible release at this address.");
+            return;
+        }
+        const artists = releaseArtists(release);
+        const labels = releaseLabels(release);
+        const tracks = (release.tracklist || []).map((track, index) =>
+            '<li><span>' + escapeHTML(track.number || index + 1) + '</span>' + escapeHTML(track.name) + '</li>'
+        ).join("");
+        const contributors = ["Artist", "Composer", "Lyricist"].map((role) => {
+            const values = (release.contributors || []).filter((item) => text(item.role).toLowerCase() === role.toLowerCase());
+            if (!values.length) return "";
+            const names = values.map((item) => {
+                const person = item.artistId != null ? artistById(item.artistId) : null;
+                return person ? '<a href="' + entityLink("artists", person) + '">' + escapeHTML(person.name) + '</a>' :
+                    escapeHTML(item.name);
+            });
+            const heading = role === "Artist" ? "Artists Included or Contributed to This Release" :
+                role + "s Included or Contributed to This Release";
+            return '<section class="catalogue-related"><h2>' + heading + '</h2><p>' + [...new Set(names)].join(", ") + '</p></section>';
+        }).join("");
+        $("#catalogue-title").textContent = release.title;
+        $("#catalogue-description").textContent = [release.title, artists.map((item) => item.name).join(", "), "AW Musik catalogue"].filter(Boolean).join(" — ");
+        $("#catalogue-profile").innerHTML = (release.coverArt ? '<img class="catalogue-profile-image" src="' + escapeHTML(release.coverArt) + '" alt="' + escapeHTML(release.title) + ' cover art">' : "") +
+            '<div class="catalogue-profile-copy"><h1>' + escapeHTML(release.title) + '</h1>' +
+            (release.version ? '<p>' + escapeHTML(release.version) + '</p>' : "") +
+            '<p>' + artists.map((artist) => '<a href="' + entityLink("artists", artist) + '">' + escapeHTML(artist.name) + '</a>').join(", ") + '</p>' +
+            labels.map((label) => '<p><a href="' + entityLink("labels", label) + '">' + escapeHTML(label.name) + '</a></p>').join("") +
+            (release.releaseDate ? '<p>Release Date: ' + escapeHTML(release.releaseDate) + '</p>' : "") +
+            '<p><a class="catalogue-chip" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=' + encodeURIComponent([release.title, ...artists.map((artist) => artist.name)].join(" ")) + '">Find This Release</a></p></div>';
+        $("#catalogue-related").innerHTML = contributors;
+        $("#catalogue-results").innerHTML = tracks
+            ? '<section class="catalogue-related"><h2>Tracklist</h2><ol class="catalogue-tracklist">' + tracks + '</ol></section>'
+            : "";
+        setSEO(release.title, $("#catalogue-description").textContent, "/releases/" + (release.slug || slugify(release.title)), false);
+        setStructuredData({
+            "@context": "https://schema.org",
+            "@type": "MusicAlbum",
+            "name": release.title,
+            "url": "https://awmusik.co.in/releases/" + (release.slug || slugify(release.title)),
+            "image": release.coverArt || undefined,
+            "datePublished": release.releaseDate || undefined,
+            "byArtist": artists.map((artist) => ({ "@type": "MusicGroup", "name": artist.name }))
+        });
+    }
+
+    function render() {
+        const path = decodeURIComponent(location.pathname).replace(/\/+$/, "") || "/";
+        const parts = path.split("/").filter(Boolean);
+        if (parts.length === 1 && (parts[0] === "artists" || parts[0] === "labels")) {
+            renderDirectory(parts[0]);
+        } else if (parts.length === 2 && (parts[0] === "artists" || parts[0] === "labels")) {
+            renderEntity(parts[0], parts[1]);
+        } else if (parts.length === 2 && parts[0] === "releases") {
+            renderRelease(parts[1]);
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", render);
+})();
