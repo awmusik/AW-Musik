@@ -183,6 +183,10 @@
         const items = publicReleases().slice().sort((a, b) => text(b.releaseDate).localeCompare(text(a.releaseDate)));
         if (!section) return;
         section.hidden = items.length === 0;
+        const legacyFilters = $(".btn-group-wrapper");
+        const legacyGallery = $("#galleryContainer");
+        if (legacyFilters) legacyFilters.hidden = items.length > 0;
+        if (legacyGallery) legacyGallery.hidden = items.length > 0;
         setSEO("Releases & Music Catalogue", "Explore approved releases in the AW Musik public catalogue.", "/releases", false);
         $("#catalogue-title").textContent = "Public Release Catalogue";
         $("#catalogue-description").textContent = "Browse approved public release information, artists and labels.";
@@ -213,10 +217,15 @@
     function renderDirectory(type) {
         const isArtists = type === "artists";
         const items = isArtists ? visibleArtists() : visibleLabels();
-        const title = isArtists ? "Artists" : "Distributed Labels";
+        if (!isArtists) {
+            const existingCards = new Set(Array.from(document.querySelectorAll(".label-card .label-name"))
+                .map((node) => text(node.textContent).trim().toLowerCase()));
+            items = items.filter((item) => !existingCards.has(text(item.name).toLowerCase()));
+        }
+        const title = isArtists ? "Artists" : "Additional Catalogue Labels";
         const description = isArtists
-            ? "Explore artists featured in the AW Musik public release catalogue."
-            : "Explore labels represented in the AW Musik public release catalogue.";
+            ? "Explore artists and contributors featured in the AW Musik public release catalogue."
+            : "Explore additional labels represented in the AW Musik public release catalogue.";
         const labelSection = isArtists ? null : $("#public-label-profiles");
         if (labelSection) labelSection.hidden = items.length === 0;
         setSEO(title, description, "/" + type, isArtists && items.length === 0);
@@ -350,7 +359,18 @@
         });
     }
 
+    function linkExistingLabelCards() {
+        Array.from(document.querySelectorAll(".label-card .label-name")).forEach((node) => {
+            const currentName = text(node.textContent).trim();
+            const label = data.labels.find((item) => text(item.name).toLowerCase() === currentName.toLowerCase());
+            if (label && labelHasLiveRelease(label)) {
+                node.innerHTML = '<a href="' + entityLink("labels", label) + '">' + escapeHTML(label.name) + '</a>';
+            }
+        });
+    }
+
     function render() {
+        linkExistingLabelCards();
         const path = decodeURIComponent(location.pathname).replace(/\/+$/, "") || "/";
         const parts = path.split("/").filter(Boolean);
         if (parts.length === 1 && parts[0] === "releases") {
