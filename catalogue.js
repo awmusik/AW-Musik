@@ -45,8 +45,17 @@
         return data.artists.find((artist) => String(artist.id) === String(id));
     }
 
+    // Verified rebrand history: Creative Artpieces -> Creatunes Records -> Sangi Music.
+    const LABEL_CANONICAL_IDS = {
+        "creative-artpieces": "sangi-music",
+        "creatunes-records": "sangi-music",
+        "sangi-music": "sangi-music"
+    };
+    const LABEL_HISTORICAL_IDS = ["creative-artpieces", "creatunes-records"];
+
     function labelById(id) {
-        return data.labels.find((label) => String(label.id) === String(id));
+        const canonicalId = LABEL_CANONICAL_IDS[String(id)] || String(id);
+        return data.labels.find((label) => String(label.id) === canonicalId);
     }
 
     function releaseArtists(release) {
@@ -71,6 +80,10 @@
     }
 
     function labelHasLiveRelease(label) {
+        if (String(label.id) === "sangi-music") {
+            return ["creative-artpieces", "creatunes-records", "sangi-music"]
+                .some((id) => (data.liveLabelIds || []).includes(id));
+        }
         return (data.liveLabelIds || []).includes(String(label.id));
     }
 
@@ -79,7 +92,9 @@
     }
 
     function visibleLabels() {
-        return data.labels.filter(labelHasLiveRelease).sort(byName);
+        return data.labels.filter((label) =>
+            !LABEL_HISTORICAL_IDS.includes(String(label.id)) && labelHasLiveRelease(label)
+        ).sort(byName);
     }
 
     function releaseCard(release) {
@@ -94,6 +109,13 @@
         return '<article class="catalogue-card">' + cover +
             '<div class="catalogue-card-body"><h3><a href="' + entityLink("releases", { name: release.title, slug: release.slug || slugify(release.title) }) + '">' +
             escapeHTML(release.title) + '</a></h3><p>' + artistNames + '</p></div></article>';
+    }
+
+    function releaseGalleryCard(release) {
+        const cover = release.coverArt
+            ? '<img loading="lazy" src="' + escapeHTML(release.coverArt) + '" alt="' + escapeHTML(release.title) + ' cover art">'
+            : '<div class="catalogue-gallery-placeholder" aria-hidden="true">♪</div>';
+        return '<a class="catalogue-gallery-item" href="' + entityLink("releases", { name: release.title, slug: release.slug || slugify(release.title) }) + '" aria-label="' + escapeHTML(release.title) + '">' + cover + '</a>';
     }
 
     function entityCard(entity, type) {
@@ -375,8 +397,8 @@
             }
         }
         $("#catalogue-related").innerHTML = relatedHTML;
-        $("#catalogue-results").innerHTML = '<section class="catalogue-releases"><h2>Releases</h2><div class="catalogue-grid">' +
-            releases.map(releaseCard).join("") + '</div></section>';
+        $("#catalogue-results").innerHTML = '<section class="catalogue-releases"><h2>Releases</h2><div class="catalogue-release-gallery">' +
+            releases.map(releaseGalleryCard).join("") + '</div></section>';
         setSEO(entity.name, $("#catalogue-description").textContent, "/" + type + "/" + entitySlug(entity), false);
         setStructuredData({
             "@context": "https://schema.org",
@@ -433,7 +455,7 @@
         $("#catalogue-description").hidden = true;
         $("#catalogue-profile").classList.add("catalogue-release-hero");
         $("#catalogue-profile").innerHTML = (release.coverArt ? '<img class="catalogue-profile-image" src="' + escapeHTML(release.coverArt) + '" alt="' + escapeHTML(release.title) + ' cover art">' : "") +
-            '<div class="catalogue-profile-copy"><p class="catalogue-release-eyebrow">AW MUSIK RELEASE</p><h1>' + escapeHTML(release.title) + '</h1>' +
+            '<div class="catalogue-profile-copy"><h1>' + escapeHTML(release.title) + '</h1>' +
             (artists.length ? '<p class="catalogue-release-artists">' + artists.map((artist) => artistHasLiveRelease(artist)
                 ? '<a href="' + entityLink("artists", artist) + '">' + escapeHTML(artist.name) + '</a>'
                 : escapeHTML(artist.name)).join(", ") + '</p>' : "") +
@@ -442,10 +464,11 @@
                 : escapeHTML(label.name)).join(", ") + '</p>' : "") +
             (release.releaseDate ? '<p class="catalogue-release-date">Release Date · ' + escapeHTML(release.releaseDate) + '</p>' : "") +
             '<a class="catalogue-release-search" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=' + encodeURIComponent([release.title, ...artists.map((artist) => artist.name)].join(" ")) + '">Find This Release</a></div>';
-        $("#catalogue-related").innerHTML = contributors;
-        $("#catalogue-results").innerHTML = tracks
-            ? '<section class="catalogue-related"><h2>Tracklist</h2><ol class="catalogue-tracklist">' + tracks + '</ol></section>'
-            : "";
+        const showTracklist = (release.tracklist || []).length > 2;
+        $("#catalogue-related").innerHTML = "";
+        $("#catalogue-results").innerHTML =
+            (showTracklist ? '<section class="catalogue-related"><h2>Tracklist</h2><ol class="catalogue-tracklist">' + tracks + '</ol></section>' : "") +
+            contributors;
         const seoDescription = [release.title, artists.map((item) => item.name).join(", "), "Official release by AW Musik."].filter(Boolean).join(" — ");
         setSEO(release.title, seoDescription, "/releases/" + (release.slug || slugify(release.title)), false);
         setStructuredData({
