@@ -1,0 +1,28 @@
+.catalogue-page { max-width: 1200px; margin: 0 auto; padding: 35px 20px 60px; }
+.catalogue-page > h1 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 10px; }
+.catalogue-description { color: #d4eaff; line-height: 1.6; margin-bottom: 24px; }
+.catalogue-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 18px; }
+.catalogue-card { overflow: hidden; border-radius: 12px; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.14); }
+.catalogue-card > img, .catalogue-placeholder { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.catalogue-placeholder { display: grid; place-items: center; font-size: 52px; background: rgba(0,0,0,.22); color: #a8e4ff; }
+.catalogue-card-body { padding: 13px; }
+.catalogue-card h3 { font-size: 15px; line-height: 1.4; margin-bottom: 5px; }
+.catalogue-card a, .catalogue-profile-copy a { color: #fff; text-decoration: none; }
+.catalogue-card a:hover, .catalogue-profile-copy a:hover { color: #ffcc00; }
+.catalogue-card p { font-size: 13px; line-height: 1.5; color: #d4eaff; }
+.catalogue-profile { display: flex; align-items: center; gap: 24px; margin: 22px 0 30px; }
+.catalogue-profile-image { width: min(220px, 38vw); aspect-ratio: 1; object-fit: cover; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.catalogue-profile-copy { min-width: 0; }
+.catalogue-profile-copy h1 { font-size: clamp(25px, 4vw, 36px); margin-bottom: 10px; }
+.catalogue-profile-copy p { margin: 8px 0; line-height: 1.6; color: #e3f2ff; }
+.catalogue-related { margin: 24px 0; padding: 20px; border-radius: 12px; background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.12); }
+.catalogue-related h2, .catalogue-releases h2 { font-size: 19px; margin-bottom: 14px; }
+.catalogue-chip-list { display: flex; flex-wrap: wrap; gap: 9px; }
+.catalogue-chip { display: inline-block; padding: 8px 13px; border-radius: 20px; background: rgba(255,255,255,.12); color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.18); }
+.catalogue-chip:hover { background: #007bff; }
+.catalogue-tracklist { list-style: none; padding: 0; }
+.catalogue-tracklist li { display: flex; gap: 15px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+.catalogue-tracklist li span { color: #a8e4ff; min-width: 24px; }
+.catalogue-empty { padding: 30px 20px; border-radius: 12px; background: rgba(0,0,0,.3); color: #e3f2ff; text-align: center; }
+.catalogue-releases { margin-top: 25px; }
+@media (max-width: 600px) { .catalogue-profile { align-items: flex-start; flex-direction: column; } .catalogue-profile-image { width: min(180px, 55vw); } }
