@@ -216,7 +216,7 @@
 
     function renderDirectory(type) {
         const isArtists = type === "artists";
-        const items = isArtists ? visibleArtists() : visibleLabels();
+        let items = isArtists ? visibleArtists() : visibleLabels();
         if (!isArtists) {
             const existingCards = new Set(Array.from(document.querySelectorAll(".label-card .label-name"))
                 .map((node) => text(node.textContent).trim().toLowerCase()));
