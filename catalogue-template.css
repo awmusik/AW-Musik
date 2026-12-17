@@ -77,3 +77,38 @@
   .catalogue-release-hero { flex-direction: column; align-items: flex-start; }
   .catalogue-release-hero .catalogue-profile-image { width: min(100%, 320px); align-self: center; }
 }
+
+
+/* Artist and label profile release artwork gallery. */
+.catalogue-release-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 16px;
+}
+.catalogue-gallery-item {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 12px;
+    background: rgba(0,0,0,.28);
+    border: 1px solid rgba(255,255,255,.14);
+}
+.catalogue-gallery-item img,
+.catalogue-gallery-placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .25s ease;
+}
+.catalogue-gallery-item:hover img { transform: scale(1.045); }
+.catalogue-gallery-placeholder {
+    display: grid;
+    place-items: center;
+    color: #a8e4ff;
+    font-size: 42px;
+}
+@media (max-width: 600px) {
+    .catalogue-release-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+}
