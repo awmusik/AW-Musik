@@ -237,7 +237,7 @@
         const releases = releaseListForEntity(type, entity);
         const image = entity.image || entity.logo;
         const profile = (image ? '<img class="catalogue-profile-image" src="' + escapeHTML(image) + '" alt="' + escapeHTML(entity.name) + '">' : "") +
-            '<div class="catalogue-profile-copy"><h1>' + escapeHTML(entity.name) + '</h1>' +
+            '<div class="catalogue-profile-copy"><h2>' + escapeHTML(entity.name) + '</h2>' +
             (entity.bio ? '<p>' + escapeHTML(entity.bio) + '</p>' : "") + '</div>';
         $("#catalogue-title").textContent = entity.name;
         $("#catalogue-description").textContent = entity.bio || (isArtist ? "Explore releases and label associations for " : "Explore releases and contributors associated with ") + entity.name + ".";
