@@ -151,7 +151,7 @@
             <div class="btn-group">
                 <button class="btn active" onclick="filterItems('album', event)">Albums (<span id="albumCount"></span>)</button>
                 <button class="btn" onclick="filterItems('single', event)">Singles (<span id="singleCount"></span>)</button>
-                <button class="btn" onclick="filterItems('client', event)">Client Content (<span id="clientCount"></span>)</button>
+                <button class="btn" onclick="filterItems('client', event)">Clients (<span id="clientCount"></span>)</button>
             </div>
             <div id="totalCount" style="font-size: 16px; color: #a8e4ff; font-weight: 600; margin-top: 5px;">
                 Total Releases: <span id="totalImageCount">0</span>
@@ -161,19 +161,7 @@
         <div class="gallery" id="galleryContainer">
             <!-- Existing historical gallery is intentionally preserved. -->
         </div>
-        <section id="public-release-listing" class="catalogue-page" hidden>
-            <h2 id="catalogue-title">Public Release Catalogue</h2>
-            <p id="catalogue-description" class="catalogue-description">Browse approved public release information.</p>
-            <div class="catalogue-filters">
-                <label>Search releases or artists
-                    <input id="catalogue-search" type="search" placeholder="Search title or artist">
-                </label>
-                <label>Filter by label
-                    <select id="catalogue-label-filter"><option value="">All labels</option></select>
-                </label>
-            </div>
-            <div id="catalogue-results" class="catalogue-grid"></div>
-        </section>
+
     </div>
 
     <!-- Footer -->
@@ -182,10 +170,8 @@
 </div>
 
 <!-- Yeh line add karni hai releases.html me -->
-<link rel="stylesheet" href="/catalogue-template.css">
 <script src="/script.js"></script>
 <script src="/catalogue-data.js"></script>
-<script src="/catalogue.js"></script>
 
 <script>
     const albums = [
@@ -428,31 +414,130 @@
     ];
 
     const galleryContainer = document.getElementById("galleryContainer");
+    const catalogueReleases = (window.AW_CATALOGUE && Array.isArray(window.AW_CATALOGUE.releases))
+        ? window.AW_CATALOGUE.releases : [];
 
-    function createGalleryItems(list, type) {
-        return list.map(url => {
+    // Cover URLs in the original gallery are retained as historical fallbacks.
+    // Where a matching approved public Supabase catalogue record exists, use its
+    // canonical cover URL and release slug instead.
+    function normalizeCoverUrl(rawUrl) {
+        try {
+            const url = new URL(rawUrl);
+            url.search = "";
+            url.hash = "";
+            url.pathname = url.pathname.replace(/-\\d+x\\d+(?=\\.(?:jpe?g|png|webp)$)/i, "");
+            return url.origin.toLowerCase() + url.pathname;
+        } catch (_) {
+            return String(rawUrl || "").trim();
+        }
+    }
+
+    const releaseByCover = new Map();
+    catalogueReleases.forEach(release => {
+        if (!release.coverArt) return;
+        const key = normalizeCoverUrl(release.coverArt);
+        if (!releaseByCover.has(key)) releaseByCover.set(key, []);
+        releaseByCover.get(key).push(release);
+    });
+
+    function findSupabaseRelease(coverUrl) {
+        const key = normalizeCoverUrl(coverUrl);
+        const candidates = releaseByCover.get(key) || [];
+        if (candidates.length) return candidates[0];
+
+        // The historic Surta gallery URL and the stored Supabase image use
+        // different image-size suffixes; this stable asset path identifies it.
+        if (/\\/897\\/Surta-A-Melody-Of-Love-/i.test(coverUrl)) {
+            return catalogueReleases.find(item => item.slug === "surta") || null;
+        }
+        return null;
+    }
+
+    function addCatalogueOnlyReleases(existingEntries, category) {
+        const representedSlugs = new Set(existingEntries.map(item => item.release && item.release.slug).filter(Boolean));
+        const representedCovers = new Set(existingEntries.map(item => normalizeCoverUrl(item.cover)));
+        const awLabel = "aw-musik";
+        const additions = catalogueReleases
+            .filter(release => {
+                if (!release.coverArt || representedSlugs.has(release.slug)) return false;
+                const isAwMusik = (release.labelIds || []).includes(awLabel);
+                const releaseCategory = isAwMusik
+                    ? ((release.tracklist || []).length > 1 ? "album" : "single")
+                    : "client";
+                return releaseCategory === category && !representedCovers.has(normalizeCoverUrl(release.coverArt));
+            })
+            .sort((a, b) => String(a.releaseDate || "").localeCompare(String(b.releaseDate || "")));
+
+        additions.forEach(release => {
+            const key = normalizeCoverUrl(release.coverArt);
+            if (representedCovers.has(key)) return;
+            existingEntries.push({ cover: release.coverArt, release });
+            representedCovers.add(key);
+            representedSlugs.add(release.slug);
+        });
+        return existingEntries;
+    }
+
+    function buildGalleryEntries(hardcodedCovers, category) {
+        const seenCovers = new Set();
+        const entries = [];
+        hardcodedCovers.forEach(cover => {
+            const key = normalizeCoverUrl(cover);
+            if (seenCovers.has(key)) return;
+            seenCovers.add(key);
+            const release = findSupabaseRelease(cover);
+            entries.push({ cover: release && release.coverArt ? release.coverArt : cover, release });
+        });
+        return addCatalogueOnlyReleases(entries, category);
+    }
+
+    const galleryEntries = {
+        album: buildGalleryEntries(albums, "album"),
+        single: buildGalleryEntries(singles, "single"),
+        client: buildGalleryEntries(clients, "client")
+    };
+
+    function createGalleryItems(entries, type) {
+        return entries.map(item => {
             const div = document.createElement("div");
-            div.className = `gallery-item ${type} ${type !== 'album' ? 'hidden' : ''}`;
-            div.innerHTML = `<img src="${url}" alt="${type} release">`;
+            div.className = `gallery-item ${type} ${type !== "album" ? "hidden" : ""}`;
+            const image = document.createElement("img");
+            image.src = item.cover;
+            image.alt = type + " release cover art";
+            image.loading = "lazy";
+            image.decoding = "async";
+
+            const link = document.createElement("a");
+            if (item.release && item.release.slug) {
+                link.href = "/releases/" + encodeURIComponent(item.release.slug);
+                link.setAttribute("aria-label", "View release details");
+            } else {
+                // Legacy-only artwork still opens a lightweight detail page;
+                // no metadata is fabricated for records absent from Supabase.
+                link.href = "/releases/legacy?cover=" + encodeURIComponent(item.cover);
+                link.setAttribute("aria-label", "View historical release artwork");
+            }
+            link.appendChild(image);
+            div.appendChild(link);
             return div;
         });
     }
 
     function renderGallery() {
         const allItems = [
-            ...createGalleryItems(albums, 'album'),
-            ...createGalleryItems(singles, 'single'),
-            ...createGalleryItems(clients, 'client')
+            ...createGalleryItems(galleryEntries.album, "album"),
+            ...createGalleryItems(galleryEntries.single, "single"),
+            ...createGalleryItems(galleryEntries.client, "client")
         ];
         allItems.forEach(item => galleryContainer.appendChild(item));
     }
 
     function updateImageCounters() {
-        document.getElementById("albumCount").innerText = albums.length;
-        document.getElementById("singleCount").innerText = singles.length;
-        document.getElementById("clientCount").innerText = clients.length;
+        document.getElementById("albumCount").innerText = galleryEntries.album.length;
+        document.getElementById("singleCount").innerText = galleryEntries.single.length;
+        document.getElementById("clientCount").innerText = galleryEntries.client.length;
 
-        const total = albums.length + singles.length + clients.length;
+        const total = galleryEntries.album.length + galleryEntries.single.length + galleryEntries.client.length;
         document.getElementById("totalImageCount").innerText = total;
     }
 
