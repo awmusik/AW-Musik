@@ -300,7 +300,15 @@
             '<li><span>' + escapeHTML(track.number || index + 1) + '</span>' + escapeHTML(track.name) + '</li>'
         ).join("");
         const contributors = ["Artist", "Composer", "Lyricist"].map((role) => {
-            const values = (release.contributors || []).filter((item) => text(item.role).toLowerCase() === role.toLowerCase());
+            let values = (release.contributors || []).filter((item) => text(item.role).toLowerCase() === role.toLowerCase());
+            if (role === "Artist") {
+                const creditedArtistIds = new Set(releaseArtists(release).map((artist) => String(artist.id)));
+                const creditedArtistNames = new Set(releaseArtists(release).map((artist) => text(artist.name).toLowerCase()));
+                values = values.filter((item) => {
+                    if (item.artistId != null) return !creditedArtistIds.has(String(item.artistId));
+                    return !creditedArtistNames.has(text(item.name).toLowerCase());
+                });
+            }
             if (!values.length) return "";
             const names = values.map((item) => {
                 const person = item.artistId != null ? artistById(item.artistId) : null;
