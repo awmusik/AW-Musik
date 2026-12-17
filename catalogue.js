@@ -30,7 +30,7 @@
     }
 
     function liveReleases() {
-        return data.releases.filter((release) => release.status === "Live");
+        return data.releases.filter((release) => (data.liveReleaseIds || []).includes(String(release.id)));
     }
 
     function findEntity(collection, slug) {
@@ -71,11 +71,11 @@
     }
 
     function artistHasLiveRelease(artist) {
-        return liveReleases().some((release) => releaseHasArtist(release, artist));
+        return (data.liveArtistIds || []).includes(String(artist.id));
     }
 
     function labelHasLiveRelease(label) {
-        return liveReleases().some((release) => releaseLabels(release).some((item) => String(item.id) === String(label.id)));
+        return (data.liveLabelIds || []).includes(String(label.id));
     }
 
     function visibleArtists() {
@@ -88,8 +88,9 @@
 
     function releaseCard(release) {
         const artists = releaseArtists(release);
-        const artistNames = artists.map((artist) =>
-            '<a href="' + entityLink("artists", artist) + '">' + escapeHTML(artist.name) + '</a>'
+        const artistNames = artists.map((artist) => artistHasLiveRelease(artist)
+            ? '<a href="' + entityLink("artists", artist) + '">' + escapeHTML(artist.name) + '</a>'
+            : escapeHTML(artist.name)
         ).join(", ");
         const cover = release.coverArt
             ? '<img loading="lazy" src="' + escapeHTML(release.coverArt) + '" alt="' + escapeHTML(release.title) + ' cover art">'
@@ -265,7 +266,9 @@
             const labels = [...labelMap.values()].sort(byName);
             if (labels.length) {
                 relatedHTML += '<section class="catalogue-related"><h2>Labels Worked With</h2><div class="catalogue-chip-list">' +
-                    labels.map((label) => '<a class="catalogue-chip" href="' + entityLink("labels", label) + '">' + escapeHTML(label.name) + '</a>').join("") +
+                    labels.map((label) => labelHasLiveRelease(label)
+                    ? '<a class="catalogue-chip" href="' + entityLink("labels", label) + '">' + escapeHTML(label.name) + '</a>'
+                    : '<span class="catalogue-chip">' + escapeHTML(label.name) + '</span>').join("") +
                     '</div></section>';
             }
         } else {
@@ -282,7 +285,9 @@
             const names = [...people.values()].sort(byName);
             if (names.length) {
                 relatedHTML += '<section class="catalogue-related"><h2>Artists &amp; Contributors</h2><div class="catalogue-chip-list">' +
-                    names.map((person) => '<a class="catalogue-chip" href="' + entityLink("artists", person) + '">' + escapeHTML(person.name) + '</a>').join("") +
+                    names.map((person) => artistHasLiveRelease(person)
+                        ? '<a class="catalogue-chip" href="' + entityLink("artists", person) + '">' + escapeHTML(person.name) + '</a>'
+                        : '<span class="catalogue-chip">' + escapeHTML(person.name) + '</span>').join("") +
                     '</div></section>';
             }
         }
@@ -327,7 +332,7 @@
             if (!values.length) return "";
             const names = values.map((item) => {
                 const person = item.artistId != null ? artistById(item.artistId) : null;
-                return person ? '<a href="' + entityLink("artists", person) + '">' + escapeHTML(person.name) + '</a>' :
+                return person && artistHasLiveRelease(person) ? '<a href="' + entityLink("artists", person) + '">' + escapeHTML(person.name) + '</a>' :
                     escapeHTML(item.name);
             });
             const heading = role === "Artist" ? "Artists Included or Contributed to This Release" :
@@ -339,8 +344,12 @@
         $("#catalogue-profile").innerHTML = (release.coverArt ? '<img class="catalogue-profile-image" src="' + escapeHTML(release.coverArt) + '" alt="' + escapeHTML(release.title) + ' cover art">' : "") +
             '<div class="catalogue-profile-copy"><h1>' + escapeHTML(release.title) + '</h1>' +
             (release.version ? '<p>' + escapeHTML(release.version) + '</p>' : "") +
-            '<p>' + artists.map((artist) => '<a href="' + entityLink("artists", artist) + '">' + escapeHTML(artist.name) + '</a>').join(", ") + '</p>' +
-            labels.map((label) => '<p><a href="' + entityLink("labels", label) + '">' + escapeHTML(label.name) + '</a></p>').join("") +
+            '<p>' + artists.map((artist) => artistHasLiveRelease(artist)
+                ? '<a href="' + entityLink("artists", artist) + '">' + escapeHTML(artist.name) + '</a>'
+                : escapeHTML(artist.name)).join(", ") + '</p>' +
+            labels.map((label) => '<p>' + (labelHasLiveRelease(label)
+                ? '<a href="' + entityLink("labels", label) + '">' + escapeHTML(label.name) + '</a>'
+                : escapeHTML(label.name)) + '</p>').join("") +
             (release.releaseDate ? '<p>Release Date: ' + escapeHTML(release.releaseDate) + '</p>' : "") +
             '<p><a class="catalogue-chip" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=' + encodeURIComponent([release.title, ...artists.map((artist) => artist.name)].join(" ")) + '">Find This Release</a></p></div>';
         $("#catalogue-related").innerHTML = contributors;
