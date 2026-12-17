@@ -13,7 +13,7 @@
 .catalogue-profile { display: flex; align-items: center; gap: 24px; margin: 22px 0 30px; }
 .catalogue-profile-image { width: min(220px, 38vw); aspect-ratio: 1; object-fit: cover; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
 .catalogue-profile-copy { min-width: 0; }
-.catalogue-profile-copy h1 { font-size: clamp(25px, 4vw, 36px); margin-bottom: 10px; }
+.catalogue-profile-copy h1, .catalogue-profile-copy h2 { font-size: clamp(25px, 4vw, 36px); margin-bottom: 10px; }
 .catalogue-profile-copy p { margin: 8px 0; line-height: 1.6; color: #e3f2ff; }
 .catalogue-related { margin: 24px 0; padding: 20px; border-radius: 12px; background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.12); }
 .catalogue-related h2, .catalogue-releases h2 { font-size: 19px; margin-bottom: 14px; }
