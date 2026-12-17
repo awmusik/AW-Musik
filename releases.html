@@ -160,8 +160,21 @@
         </div>
         
         <div class="gallery" id="galleryContainer">
-            <!-- Dynamic Grid Items -->
+            <!-- Existing historical gallery is intentionally preserved. -->
         </div>
+        <section id="public-release-listing" class="catalogue-page" hidden>
+            <h2 id="catalogue-title">Public Release Catalogue</h2>
+            <p id="catalogue-description" class="catalogue-description">Browse approved public release information.</p>
+            <div class="catalogue-filters">
+                <label>Search releases or artists
+                    <input id="catalogue-search" type="search" placeholder="Search title or artist">
+                </label>
+                <label>Filter by label
+                    <select id="catalogue-label-filter"><option value="">All labels</option></select>
+                </label>
+            </div>
+            <div id="catalogue-results" class="catalogue-grid"></div>
+        </section>
     </div>
 
     <!-- Footer -->
