@@ -61,7 +61,7 @@ function toggleMenu() {
 
 document.addEventListener("DOMContentLoaded", function() {
     // Footer Fetch & Dynamic Year
-    fetch('footer.html')
+    fetch('/footer.html')
         .then(response => response.text())
         .then(data => {
             const footerPlaceholder = document.getElementById('site-footer');
