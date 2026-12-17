@@ -182,8 +182,30 @@
         section.hidden = items.length === 0;
         const legacyFilters = $(".btn-group-wrapper");
         const legacyGallery = $("#galleryContainer");
-        if (legacyFilters) legacyFilters.hidden = items.length > 0;
-        if (legacyGallery) legacyGallery.hidden = items.length > 0;
+        let legacyToggle = $("#legacy-gallery-toggle");
+        if (legacyFilters && legacyGallery && items.length > 0) {
+            legacyFilters.hidden = true;
+            legacyGallery.hidden = true;
+            if (!legacyToggle) {
+                legacyToggle = document.createElement("button");
+                legacyToggle.id = "legacy-gallery-toggle";
+                legacyToggle.type = "button";
+                legacyToggle.className = "btn";
+                legacyToggle.textContent = "View Legacy Cover Gallery";
+                legacyToggle.addEventListener("click", () => {
+                    const showGallery = legacyGallery.hidden;
+                    legacyGallery.hidden = !showGallery;
+                    legacyFilters.hidden = !showGallery;
+                    legacyToggle.textContent = showGallery ? "Hide Legacy Cover Gallery" : "View Legacy Cover Gallery";
+                });
+                legacyFilters.parentNode.insertBefore(legacyToggle, legacyFilters);
+            }
+            legacyToggle.hidden = false;
+        } else if (legacyFilters && legacyGallery) {
+            legacyFilters.hidden = false;
+            legacyGallery.hidden = false;
+            if (legacyToggle) legacyToggle.hidden = true;
+        }
         setSEO("Releases & Music Catalogue", "Explore approved releases in the AW Musik public catalogue.", "/releases", false);
         $("#catalogue-title").textContent = "Public Release Catalogue";
         $("#catalogue-description").textContent = "Browse approved public release information, artists and labels.";
