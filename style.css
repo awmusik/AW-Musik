@@ -608,3 +608,15 @@ body {
         padding: 25px 20px;
     }
 }
+
+
+/* Homepage catalogue-driven release cards. */
+.home-release-card {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+}
+.home-release-card:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+}
