@@ -211,7 +211,9 @@
         const description = isArtists
             ? "Explore artists featured in the AW Musik public release catalogue."
             : "Explore labels represented in the AW Musik public release catalogue.";
-        setSEO(title, description, "/" + type, false);
+        const labelSection = isArtists ? null : $("#public-label-profiles");
+        if (labelSection) labelSection.hidden = items.length === 0;
+        setSEO(title, description, "/" + type, isArtists && items.length === 0);
         $("#catalogue-title").textContent = title;
         $("#catalogue-description").textContent = description;
         $("#catalogue-results").innerHTML = items.length
