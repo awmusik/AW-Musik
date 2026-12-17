@@ -1,22 +1,22 @@
-// Public AW Musik catalogue data generated from approved public release metadata.
-// Source: public.releases (audio_release only), public.release_tracks, public.tracks
-// and public.release_contributors. No client/account/financial/private fields are included.
+// Public AW Musik catalogue data. Only approved public audio-release metadata is included.
+// Live/Takedown eligibility was evaluated during the build; internal release status values
+// and database UUIDs are intentionally not shipped to the browser.
+// Source: public.releases (audio_release only), public.release_tracks and public.tracks.
 // Sanskar Music is the public website name mapped to the Backstage label Sanskar.b Music.
 window.AW_CATALOGUE = {
   "releases": [
     {
-      "id": "9233874f-26e6-4057-9251-c6eb7546756a",
+      "id": "masti-ki-rail-chali",
       "title": "Masti Ki Rail Chali",
       "slug": "masti-ki-rail-chali",
       "releaseDate": "2026-12-01",
-      "status": "Live",
       "coverArt": "https://i.audiomack.com/sneha-kapoor/269d9a4345.webp?width=1440",
       "artistIds": [
         "sneha-kapoor"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "ff568aa5-489f-4cad-982c-b6f3efe8a5ad"
+        "vc-recordz"
       ],
       "tracklist": [
         {
@@ -38,18 +38,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "a4d7aff2-e73f-4ba4-b519-d8b0a87e2c8a",
+      "id": "mithila-sher-na-aada-avda-rasta",
       "title": "Mithila Sher Na Aada Avda Rasta",
       "slug": "mithila-sher-na-aada-avda-rasta",
       "releaseDate": "2026-11-28",
-      "status": "Live",
       "coverArt": "https://i.audiomack.com/sanskar-balas/7d09b1685e.webp?width=1440",
       "artistIds": [
         "sanskar-balas"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "d37755dd-3830-43b9-83b7-7644776fd9c2"
+        "sanskar-music"
       ],
       "tracklist": [
         {
@@ -71,18 +70,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "71b71f1c-f047-4798-87d8-b4d945e76bf4",
+      "id": "ganesh-paat",
       "title": "Ganesh Paat",
       "slug": "ganesh-paat",
       "releaseDate": "2026-11-12",
-      "status": "Live",
       "coverArt": "https://i.audiomack.com/sanskar-balas/37f8c334f4.webp?width=208",
       "artistIds": [
         "sanskar-balas"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "d37755dd-3830-43b9-83b7-7644776fd9c2"
+        "sanskar-music"
       ],
       "tracklist": [
         {
@@ -104,18 +102,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "57a60886-06c9-4836-b5f5-cb03561278ff",
+      "id": "kon-halave-limbadi",
       "title": "Kon Halave Limbadi",
       "slug": "kon-halave-limbadi",
       "releaseDate": "2026-08-28",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/620/Kon-Halave-Limbadi-Gujarati-2026-20260915203801-500x500.jpg",
       "artistIds": [
         "sanskar-balas"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "d37755dd-3830-43b9-83b7-7644776fd9c2"
+        "sanskar-music"
       ],
       "tracklist": [
         {
@@ -137,18 +134,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "9c31ca0f-399c-429a-9fbc-3cd322c06230",
+      "id": "raam-dhun",
       "title": "Raam Dhun",
       "slug": "raam-dhun",
       "releaseDate": "2026-05-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/997/Raam-Dhun-Gujarati-2026-20260612001409-500x500.jpg",
       "artistIds": [
         "sanskar-balas"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "d37755dd-3830-43b9-83b7-7644776fd9c2"
+        "sanskar-music"
       ],
       "tracklist": [
         {
@@ -170,11 +166,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "86318003-9a3f-4f94-a360-6f32a4d9e62c",
+      "id": "life-3-rise-again",
       "title": "Life 3: Rise Again",
       "slug": "life-3-rise-again",
       "releaseDate": "2026-04-17",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/674/Life-3-Rise-Again-Unknown-2026-20260417135222-500x500.jpg",
       "artistIds": [
         "anup-wasave"
@@ -183,7 +178,7 @@ window.AW_CATALOGUE = {
         "mrfreasher"
       ],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -200,18 +195,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "1ea70c29-a032-4fa5-ba59-faa115ed7306",
+      "id": "mara-re-sam-manojee",
       "title": "Mara Re Sam Manojee",
       "slug": "mara-re-sam-manojee",
       "releaseDate": "2026-03-13",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/672/Mara-Re-Sam-Manojee-Unknown-2026-20260405065952-500x500.jpg",
       "artistIds": [
         "sanskar-balas"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "d37755dd-3830-43b9-83b7-7644776fd9c2"
+        "sanskar-music"
       ],
       "tracklist": [
         {
@@ -233,11 +227,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "bbd230e3-a015-4671-a3dc-3807908b0d65",
+      "id": "pahilyandach",
       "title": "Pahilyandach",
       "slug": "pahilyandach",
       "releaseDate": "2026-02-14",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/364/Pahilyandach-Marathi-2026-20260301171753-500x500.jpg",
       "artistIds": [
         "anup-wasave"
@@ -247,7 +240,7 @@ window.AW_CATALOGUE = {
         "f-sai"
       ],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -269,18 +262,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "c0a0637b-e380-4881-bd12-a70e5758bd16",
+      "id": "sita-ne-toran",
       "title": "Sita Ne Toran",
       "slug": "sita-ne-toran",
       "releaseDate": "2025-11-26",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/678/Sita-Ne-Toran-Unknown-2025-20251126174621-500x500.jpg",
       "artistIds": [
         "sanskar-balas"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "d37755dd-3830-43b9-83b7-7644776fd9c2"
+        "sanskar-music"
       ],
       "tracklist": [
         {
@@ -302,18 +294,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "c5a91d6d-7a8a-4f86-af51-0a7e095663dd",
+      "id": "pehli-pehli-baar",
       "title": "Pehli Pehli Baar",
       "slug": "pehli-pehli-baar",
       "releaseDate": "2025-11-09",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/445/Pehli-Pehli-Baar-Hindi-2025-20251012183819-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -335,18 +326,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "937e5c75-2612-4b85-acc9-061c0b0b4868",
+      "id": "halat",
       "title": "Halat",
       "slug": "halat",
       "releaseDate": "2025-09-05",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/385/Halat-Punjabi-2025-20260310095133-500x500.jpg",
       "artistIds": [
         "jasraj-gill"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "06d82715-9788-4f7c-912c-92eb2e720a07"
+        "78-recordss"
       ],
       "tracklist": [
         {
@@ -368,11 +358,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "3dffd1f7-f6dc-430e-82be-5f973dbab889",
+      "id": "energetic-embrace-3",
       "title": "Energetic Embrace 3",
       "slug": "energetic-embrace-3",
       "releaseDate": "2025-05-10",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/250/Energetic-Embrace-3-Unknown-2025-20250506213758-500x500.jpg",
       "artistIds": [
         "anup-wasave",
@@ -382,7 +371,7 @@ window.AW_CATALOGUE = {
         "sujeet-kumar-sharma"
       ],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -399,18 +388,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "1d7c6c64-2e80-4561-ba9b-9bbc9cd7e3c3",
+      "id": "happy-birthday",
       "title": "Happy Birthday",
       "slug": "happy-birthday",
       "releaseDate": "2025-04-29",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/602/Happy-Birthday-Punjabi-2025-20260307013753-500x500.jpg",
       "artistIds": [
         "jasraj-gill"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "06d82715-9788-4f7c-912c-92eb2e720a07"
+        "78-recordss"
       ],
       "tracklist": [
         {
@@ -432,18 +420,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "052e37ec-f5b0-4ae5-a2b8-9fd1ea5a1010",
+      "id": "kutchi-vaval-tune",
       "title": "Kutchi Vaval Tune",
       "slug": "kutchi-vaval-tune",
       "releaseDate": "2025-03-15",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/631/Kutchi-Vaval-Tune-Gujarati-2025-20250315002738-500x500.jpg",
       "artistIds": [
         "sanskar-balas"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "d37755dd-3830-43b9-83b7-7644776fd9c2"
+        "sanskar-music"
       ],
       "tracklist": [
         {
@@ -465,18 +452,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "83058883-8651-4e53-94aa-dc450f5ba29f",
+      "id": "sarkari",
       "title": "Sarkari",
       "slug": "sarkari",
       "releaseDate": "2025-03-13",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/526/Sarkari-Gujarati-2025-20250315002248-500x500.jpg",
       "artistIds": [
         "sanskar-balas"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "d37755dd-3830-43b9-83b7-7644776fd9c2"
+        "sanskar-music"
       ],
       "tracklist": [
         {
@@ -498,11 +484,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "ae2caa2f-117a-42d9-913e-df7867b7e9db",
+      "id": "ek-jamano-hato",
       "title": "Ek Jamano Hato",
       "slug": "ek-jamano-hato",
       "releaseDate": "2025-03-08",
-      "status": "Takedown",
       "coverArt": "https://i.audiomack.com/sanskar-balas/15757557-1.webp?width=1440",
       "artistIds": [
         "sanskar-balas",
@@ -511,7 +496,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "2beae131-2548-4772-944f-b9cef67e238a"
+        "aryan-films"
       ],
       "tracklist": [
         {
@@ -543,18 +528,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "e70c95ae-15d2-455b-8527-48700d2767b0",
+      "id": "sound-of-arabic-2-0",
       "title": "Sound Of Arabic 2.0",
       "slug": "sound-of-arabic-2-0",
       "releaseDate": "2025-02-12",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/402/Sound-Of-Arabic-2-0-Unknown-2025-20250211202646-500x500.jpg",
       "artistIds": [
         "hareshkhanderiya"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "dee8ef21-0fbf-430b-b6e1-58a679b56357"
+        "a-to-z-music"
       ],
       "tracklist": [
         {
@@ -571,18 +555,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "40731839-eccb-4404-adb1-572a5bca8753",
+      "id": "sound-of-arabic",
       "title": "Sound Of Arabic",
       "slug": "sound-of-arabic",
       "releaseDate": "2025-01-31",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/410/Sound-Of-Arabic-Unknown-2025-20250131180840-500x500.jpg",
       "artistIds": [
         "hareshkhanderiya"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "dee8ef21-0fbf-430b-b6e1-58a679b56357"
+        "a-to-z-music"
       ],
       "tracklist": [
         {
@@ -599,18 +582,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "64fa475c-be0d-4fb0-a608-9e1328113ee3",
+      "id": "sharad-mein-marad",
       "title": "Sharad Mein Marad",
       "slug": "sharad-mein-marad",
       "releaseDate": "2025-01-27",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/861/Sharad-Mein-Marad-Bhojpuri-2025-20250130190820-500x500.jpg",
       "artistIds": [
         "rinku-pratap"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "315b4713-d7b1-4ce0-8ffc-b351ecb5c927"
+        "dream-music-rinku"
       ],
       "tracklist": [
         {
@@ -632,18 +614,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "760341b2-752b-4a72-86f5-0dbac19ccc2d",
+      "id": "mi-radha-tu-maza-mohan-gavlan",
       "title": "Mi Radha Tu Maza Mohan (Gavlan)",
       "slug": "mi-radha-tu-maza-mohan-gavlan",
       "releaseDate": "2025-01-18",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/324/Mi-Radha-Tu-Maza-Mohan-Gavlan-Marathi-2025-20250718125235-500x500.jpg",
       "artistIds": [
         "rohan-dingankar"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "71cead8d-025a-4f4d-991a-c38f0045d17a"
+        "ajinkya-creation"
       ],
       "tracklist": [
         {
@@ -665,18 +646,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "730d8651-8e5c-4593-a178-65696f0d10c4",
+      "id": "harmony-of-souls",
       "title": "Harmony Of Souls",
       "slug": "harmony-of-souls",
       "releaseDate": "2025-01-07",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/123/Harmony-Of-Souls-Unknown-2025-20250107000806-500x500.jpg",
       "artistIds": [
         "hareshkhanderiya"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "dee8ef21-0fbf-430b-b6e1-58a679b56357"
+        "a-to-z-music"
       ],
       "tracklist": [
         {
@@ -705,18 +685,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "11dbceb6-1a3d-4069-99c7-0eda07a2d43a",
+      "id": "vanrate-vanma",
       "title": "Vanrate Vanma",
       "slug": "vanrate-vanma",
       "releaseDate": "2024-12-23",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/443/Vanrate-Vanma-Gujarati-2024-20241222145831-500x500.jpg",
       "artistIds": [
         "sanskar-balas"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "d37755dd-3830-43b9-83b7-7644776fd9c2"
+        "sanskar-music"
       ],
       "tracklist": [
         {
@@ -738,11 +717,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "4b8d6a56-d065-429b-a6c5-5dbfcfef087f",
+      "id": "sarak-gail-sadi-rajaji",
       "title": "Sarak Gail Sadi Rajaji",
       "slug": "sarak-gail-sadi-rajaji",
       "releaseDate": "2024-12-09",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/085/Sarak-Gail-Sadi-Rajaji-Bhojpuri-2024-20241210191453-500x500.jpg",
       "artistIds": [
         "rinku-pratap",
@@ -750,7 +728,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "315b4713-d7b1-4ce0-8ffc-b351ecb5c927"
+        "dream-music-rinku"
       ],
       "tracklist": [
         {
@@ -772,18 +750,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "280aab57-6b35-4669-81e7-0ea44a381750",
+      "id": "maru-man-mohi-gayu",
       "title": "Maru Man Mohi Gayu",
       "slug": "maru-man-mohi-gayu",
       "releaseDate": "2024-11-19",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/057/Maru-Man-Mohi-Gayu-Gujarati-2024-20241119210736-500x500.jpg",
       "artistIds": [
         "sanskar-balas"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "2beae131-2548-4772-944f-b9cef67e238a"
+        "aryan-films"
       ],
       "tracklist": [
         {
@@ -805,18 +782,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "bdfbbca3-98b7-4a58-9cb8-df581d948c99",
+      "id": "sonal-tu-sarkar",
       "title": "Sonal Tu Sarkar",
       "slug": "sonal-tu-sarkar",
       "releaseDate": "2024-11-19",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/064/Sonal-Tu-Sarkar-Gujarati-2024-20241119210355-500x500.jpg",
       "artistIds": [
         "sanskar-balas"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "2beae131-2548-4772-944f-b9cef67e238a"
+        "aryan-films"
       ],
       "tracklist": [
         {
@@ -838,11 +814,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "ff9745b3-dcd9-4851-bc26-f79822325415",
+      "id": "om-gan-ganpataye-namo-namah",
       "title": "Om Gan Ganpataye Namo Namah",
       "slug": "om-gan-ganpataye-namo-namah",
       "releaseDate": "2024-11-12",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/342/Om-Gan-Ganpataye-Namo-Namah-Hindi-2024-20241113211427-500x500.jpg",
       "artistIds": [
         "sanskar-balas",
@@ -850,7 +825,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -877,18 +852,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "aed13ad0-8723-415c-a9bd-1ff159f6cdc4",
+      "id": "katari-kadje-vagi",
       "title": "Katari Kadje Vagi",
       "slug": "katari-kadje-vagi",
       "releaseDate": "2024-11-10",
-      "status": "Takedown",
       "coverArt": "https://c.saavncdn.com/914/Katari-Kadje-Vagi-Gujarati-2024-20241115221613-500x500.jpg",
       "artistIds": [
         "sanskar-balas"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -914,18 +888,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "23424d76-96c9-4320-81c7-311ae5a4e925",
+      "id": "parvaticha-nandana",
       "title": "Parvaticha Nandana",
       "slug": "parvaticha-nandana",
       "releaseDate": "2024-09-10",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/225/Parvaticha-Nandana-Marathi-2024-20250718125236-500x500.jpg",
       "artistIds": [
         "samarth-sunil-ghorpade"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "71cead8d-025a-4f4d-991a-c38f0045d17a"
+        "ajinkya-creation"
       ],
       "tracklist": [
         {
@@ -947,11 +920,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "3b4b645c-8c0f-48a7-bc0c-cca63f3a81ff",
+      "id": "mobile-wale-musicians-5",
       "title": "Mobile Wale Musicians 5",
       "slug": "mobile-wale-musicians-5",
       "releaseDate": "2024-09-10",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/102/Mobile-Wale-Musicians-5-Unknown-2024-20240905001226-500x500.jpg",
       "artistIds": [
         "anup-wasave",
@@ -959,7 +931,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -980,18 +952,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "b9e4b80f-db93-400d-8df1-0fecc9e87853",
+      "id": "majha-ladka-bappa-aala",
       "title": "Majha Ladka Bappa Aala",
       "slug": "majha-ladka-bappa-aala",
       "releaseDate": "2024-09-07",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/273/Majha-Ladka-Bappa-Aala-Marathi-2024-20250718125235-500x500.jpg",
       "artistIds": [
         "ashok-vahalkar"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "71cead8d-025a-4f4d-991a-c38f0045d17a"
+        "ajinkya-creation"
       ],
       "tracklist": [
         {
@@ -1013,18 +984,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "9eae89fc-10ad-45c2-b67d-e6fe61c7a9be",
+      "id": "mystic-shores",
       "title": "Mystic Shores",
       "slug": "mystic-shores",
       "releaseDate": "2024-07-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/939/Mystic-Shores-Unknown-2024-20240729231437-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -1045,18 +1015,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "eb78b3d1-0ffa-4bf5-8c32-421f3e35e54d",
+      "id": "tumi-chara-amar-kono-nam-nai",
       "title": "Tumi Chara Amar Kono Nam Nai",
       "slug": "tumi-chara-amar-kono-nam-nai",
       "releaseDate": "2024-06-24",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/569/Tumi-Chara-Amar-Kono-Nam-Nai-Bengali-2024-20240612203452-500x500.jpg",
       "artistIds": [
         "sabbir-h-howlader"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6522355a-c631-4d91-bdbe-e539e266a302"
+        "nusstudio"
       ],
       "tracklist": [
         {
@@ -1078,18 +1047,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "3ae5802e-0027-45d4-a26b-12b89413a854",
+      "id": "debota-kothay-chilo",
       "title": "Debota Kothay Chilo",
       "slug": "debota-kothay-chilo",
       "releaseDate": "2024-06-18",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/228/Debota-Kothay-Chilo-Bengali-2024-20240611173940-500x500.jpg",
       "artistIds": [
         "sabbir-h-howlader"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6522355a-c631-4d91-bdbe-e539e266a302"
+        "nusstudio"
       ],
       "tracklist": [
         {
@@ -1111,18 +1079,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "5cae5f59-9733-4e1c-ae39-9eab7c9ae7fb",
+      "id": "amare-keu-koilo-na",
       "title": "Amare Keu Koilo Na",
       "slug": "amare-keu-koilo-na",
       "releaseDate": "2024-06-13",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/788/Amare-Keu-Koilo-Na-Bengali-2024-20240611173922-500x500.jpg",
       "artistIds": [
         "sabbir-h-howlader"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6522355a-c631-4d91-bdbe-e539e266a302"
+        "nusstudio"
       ],
       "tracklist": [
         {
@@ -1144,18 +1111,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "8ef52c7f-a626-4e6d-abdf-eb6da2bfb48d",
+      "id": "what-to-do",
       "title": "What To Do",
       "slug": "what-to-do",
       "releaseDate": "2024-06-07",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/878/What-To-Do-Punjabi-2024-20240605211036-500x500.jpg",
       "artistIds": [
         "jasraj-gill"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -1177,11 +1143,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "574e9506-7981-467f-9880-5103d439e330",
+      "id": "dard",
       "title": "Dard",
       "slug": "dard",
       "releaseDate": "2024-05-15",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/899/Dard-Hindi-2024-20240514230957-500x500.jpg",
       "artistIds": [
         "lil-megh",
@@ -1189,7 +1154,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "a3a31e2c-e80e-4810-888f-6accdea87efe"
+        "fv-digital"
       ],
       "tracklist": [
         {
@@ -1206,18 +1171,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "53a3116a-b644-49b2-b4e1-c74717f1c62d",
+      "id": "melancholy",
       "title": "Melancholy",
       "slug": "melancholy",
       "releaseDate": "2024-05-13",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/043/Melancholy-Bengali-2024-20240506182100-500x500.jpg",
       "artistIds": [
         "sabbir-h-howlader"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6522355a-c631-4d91-bdbe-e539e266a302"
+        "nusstudio"
       ],
       "tracklist": [
         {
@@ -1239,18 +1203,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "84c5626e-284a-4616-b2b8-4bd556bf0f75",
+      "id": "ovimaner-ovishap",
       "title": "Ovimaner Ovishap",
       "slug": "ovimaner-ovishap",
       "releaseDate": "2024-04-30",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/228/Ovimaner-Ovishap-Bengali-2024-20240429220615-500x500.jpg",
       "artistIds": [
         "sabbir-h-howlader"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6522355a-c631-4d91-bdbe-e539e266a302"
+        "nusstudio"
       ],
       "tracklist": [
         {
@@ -1272,11 +1235,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "1c83a8ba-fe00-4445-b1b8-bb553f07d22f",
+      "id": "perception",
       "title": "Perception",
       "slug": "perception",
       "releaseDate": "2024-04-10",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/847/Perception-English-2024-20240408211630-500x500.jpg",
       "artistIds": [
         "farhanvengers",
@@ -1284,7 +1246,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "a3a31e2c-e80e-4810-888f-6accdea87efe"
+        "fv-digital"
       ],
       "tracklist": [
         {
@@ -1301,11 +1263,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "d1a000e3-87c6-47ab-b0ec-8c633bf5b809",
+      "id": "life-2-never-give-up",
       "title": "Life 2: Never Give Up",
       "slug": "life-2-never-give-up",
       "releaseDate": "2024-04-10",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/578/Life-2-Never-Give-Up-Unknown-2024-20240408181957-500x500.jpg",
       "artistIds": [
         "anup-wasave"
@@ -1314,7 +1275,7 @@ window.AW_CATALOGUE = {
         "mrfreasher"
       ],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -1331,11 +1292,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "c1403ad0-5180-466d-8c02-5e4d38b163ca",
+      "id": "lost-in-dream",
       "title": "Lost in Dream",
       "slug": "lost-in-dream",
       "releaseDate": "2024-03-18",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/824/Lost-In-Dream-Unknown-2024-20240318181726-500x500.jpg",
       "artistIds": [
         "farhanvengers",
@@ -1343,7 +1303,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "a3a31e2c-e80e-4810-888f-6accdea87efe"
+        "fv-digital"
       ],
       "tracklist": [
         {
@@ -1360,11 +1320,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "d84a8e6d-5705-481a-8197-2a8ff9078f06",
+      "id": "astray",
       "title": "Astray",
       "slug": "astray",
       "releaseDate": "2024-03-15",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/236/Astray-Unknown-2024-20240318173022-500x500.jpg",
       "artistIds": [
         "farhanvengers",
@@ -1372,7 +1331,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "a3a31e2c-e80e-4810-888f-6accdea87efe"
+        "fv-digital"
       ],
       "tracklist": [
         {
@@ -1389,18 +1348,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "bc996913-1962-414e-979b-b6e0ac4f489d",
+      "id": "dai-ke-achra",
       "title": "Dai Ke Achra",
       "slug": "dai-ke-achra",
       "releaseDate": "2024-02-14",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/795/Dai-Ke-Achra-Hindi-2024-20240222222336-500x500.jpg",
       "artistIds": [
         "ok-sinha"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "5cbd2ea9-8199-4b2a-b063-687c0af171a6"
+        "sangi-music"
       ],
       "tracklist": [
         {
@@ -1427,18 +1385,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "9e681039-0fd2-4d87-94d0-bb55ee53b2b4",
+      "id": "december",
       "title": "December",
       "slug": "december",
       "releaseDate": "2024-01-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/504/December-Bengali-2024-20240130190704-500x500.jpg",
       "artistIds": [
         "sabbir-h-howlader"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6522355a-c631-4d91-bdbe-e539e266a302"
+        "nusstudio"
       ],
       "tracklist": [
         {
@@ -1460,11 +1417,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "7eb60f2c-b711-4b5d-a1e9-37651ea908b2",
+      "id": "teere-teer-rani-mor",
       "title": "Teere Teer Rani Mor",
       "slug": "teere-teer-rani-mor",
       "releaseDate": "2023-10-26",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/383/Teere-Teer-Rani-Mor-Hindi-2023-20231104013943-500x500.jpg",
       "artistIds": [
         "priyanshi-tiwari",
@@ -1472,7 +1428,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "d9168911-d828-42f2-8360-0632a73e8a53"
+        "music-cottage"
       ],
       "tracklist": [
         {
@@ -1494,11 +1450,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "803b767a-4d0b-483d-be74-6d0f53ed5518",
+      "id": "madness-of-southern-music-2",
       "title": "Madness of southern Music 2",
       "slug": "madness-of-southern-music-2",
       "releaseDate": "2023-10-01",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/962/Madness-of-southern-Music-2-Unknown-2023-20230926231140-500x500.jpg",
       "artistIds": [
         "anup-wasave",
@@ -1506,7 +1461,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -1539,18 +1494,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "5bd26419-3dee-4ce5-aadc-5ca0e7987a52",
+      "id": "bappa-aalay-gharala-dole-bharuni-pahu",
       "title": "Bappa Aalay Gharala... Dole Bharuni Pahu...",
       "slug": "bappa-aalay-gharala-dole-bharuni-pahu",
       "releaseDate": "2023-09-19",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/610/Bappa-Aalay-Gharala-Dole-Bharuni-Pahu-Marathi-2023-20250718125235-500x500.jpg",
       "artistIds": [
         "vilas-nivate"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "71cead8d-025a-4f4d-991a-c38f0045d17a"
+        "ajinkya-creation"
       ],
       "tracklist": [
         {
@@ -1577,18 +1531,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "7f081553-a2f5-42bb-98f3-b4f247a50d00",
+      "id": "waat-pahato-tujhi-ganaraya",
       "title": "Waat Pahato Tujhi Ganaraya",
       "slug": "waat-pahato-tujhi-ganaraya",
       "releaseDate": "2023-09-18",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/702/Waat-Pahato-Tujhi-Ganaraya-Marathi-2023-20250718125234-500x500.jpg",
       "artistIds": [
         "ajay-rade"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "71cead8d-025a-4f4d-991a-c38f0045d17a"
+        "ajinkya-creation"
       ],
       "tracklist": [
         {
@@ -1620,18 +1573,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "c250e8ad-bde3-4ad1-b2f5-5b26e7448282",
+      "id": "sarya-jagala-sukh-wattoy-ganraya",
       "title": "Sarya Jagala Sukh Wattoy Ganraya",
       "slug": "sarya-jagala-sukh-wattoy-ganraya",
       "releaseDate": "2023-09-18",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/386/Sarya-Jagala-Sukh-Wattoy-Ganraya-Marathi-2023-20250718125234-500x500.jpg",
       "artistIds": [
         "anil-jadhav"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "71cead8d-025a-4f4d-991a-c38f0045d17a"
+        "ajinkya-creation"
       ],
       "tracklist": [
         {
@@ -1658,11 +1610,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "05fd0cca-6556-46a3-a5fa-8ff7d2245d59",
+      "id": "apan-bana-ke",
       "title": "Apan Bana Ke",
       "slug": "apan-bana-ke",
       "releaseDate": "2023-09-17",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/448/Apan-Bana-Ke-Hindi-2023-20231005171111-500x500.jpg",
       "artistIds": [
         "bhawi-kawde",
@@ -1670,7 +1621,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "5cbd2ea9-8199-4b2a-b063-687c0af171a6"
+        "sangi-music"
       ],
       "tracklist": [
         {
@@ -1692,11 +1643,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "41415085-d9aa-42b9-aed9-970c445d761d",
+      "id": "energetic-embrace-2",
       "title": "Energetic Embrace 2",
       "slug": "energetic-embrace-2",
       "releaseDate": "2023-09-15",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/603/Energetic-Embrace-2-Unknown-2023-20230913173431-500x500.jpg",
       "artistIds": [
         "karan-art-dmt",
@@ -1706,7 +1656,7 @@ window.AW_CATALOGUE = {
         "sujeet-kumar-sharma"
       ],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -1723,18 +1673,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "a644da2e-d23a-40c7-9b08-19817094d9e0",
+      "id": "majha-ganapati-aala",
       "title": "Majha Ganapati Aala",
       "slug": "majha-ganapati-aala",
       "releaseDate": "2023-09-10",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/107/Majha-Ganapati-Aala-Marathi-2023-20250718124737-500x500.jpg",
       "artistIds": [
         "samarth-sunil-ghorpade"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "71cead8d-025a-4f4d-991a-c38f0045d17a"
+        "ajinkya-creation"
       ],
       "tracklist": [
         {
@@ -1761,18 +1710,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "98fe2f87-e4c5-4e4f-994a-ef5180f7e70d",
+      "id": "nasha",
       "title": "Nasha",
       "slug": "nasha",
       "releaseDate": "2023-09-09",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/068/Nasha-Punjabi-2023-20240430201017-500x500.jpg",
       "artistIds": [
         "jasraj-gill"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -1794,18 +1742,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "9b8c3894-6db6-4eeb-b001-f31c87f38994",
+      "id": "hai-dil-mein-madeena",
       "title": "Hai Dil Mein Madeena",
       "slug": "hai-dil-mein-madeena",
       "releaseDate": "2023-09-03",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/591/Hai-Dil-Mein-Madeena-Hindi-2023-20240227210853-500x500.jpg",
       "artistIds": [
         "hamdan-markazi"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "d15a5880-6dab-40ec-bf92-177fcd325948"
+        "razvi-naat-ghar"
       ],
       "tracklist": [
         {
@@ -1827,18 +1774,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "0edd01d7-15d7-4f1a-a4ae-c30274a0bc82",
+      "id": "aye-shahenshah-e-madina-assalat-o-wasslam",
       "title": "Aye Shahenshah-e-Madina Assalat-o-Wasslam",
       "slug": "aye-shahenshah-e-madina-assalat-o-wasslam",
       "releaseDate": "2023-08-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/845/Aye-Shahenshah-e-Madina-Assalat-o-Wasslam-Hindi-2023-20240226191056-500x500.jpg",
       "artistIds": [
         "hamdan-markazi"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "d15a5880-6dab-40ec-bf92-177fcd325948"
+        "razvi-naat-ghar"
       ],
       "tracklist": [
         {
@@ -1860,18 +1806,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "ff2c3fa3-62f5-4c59-9c33-5c854c8796b7",
+      "id": "kya-bataun-ke-kya-madina-hai",
       "title": "Kya Bataun Ke Kya Madina Hai",
       "slug": "kya-bataun-ke-kya-madina-hai",
       "releaseDate": "2023-08-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/818/Kya-Bataun-Ke-Kya-Madina-Hai-Hindi-2023-20240227201416-500x500.jpg",
       "artistIds": [
         "hamdan-markazi"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "d15a5880-6dab-40ec-bf92-177fcd325948"
+        "razvi-naat-ghar"
       ],
       "tracklist": [
         {
@@ -1893,18 +1838,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "7e855944-8920-446c-8605-00cadd18a174",
+      "id": "baatil-ne-jab-jab-badle-hain-tewar",
       "title": "Baatil Ne Jab Jab Badle Hain Tewar",
       "slug": "baatil-ne-jab-jab-badle-hain-tewar",
       "releaseDate": "2023-08-19",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/622/Baatil-Ne-Jab-Jab-Badle-Hain-Tewar-Hindi-2023-20240226171508-500x500.jpg",
       "artistIds": [
         "hamdan-markazi"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "d15a5880-6dab-40ec-bf92-177fcd325948"
+        "razvi-naat-ghar"
       ],
       "tracklist": [
         {
@@ -1926,18 +1870,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "e1b05c17-dba7-45a5-95bc-03e48a2219f8",
+      "id": "tujhya-muralicha-aikun-dhvani",
       "title": "Tujhya Muralicha Aikun Dhvani",
       "slug": "tujhya-muralicha-aikun-dhvani",
       "releaseDate": "2023-08-04",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/549/Tujhya-Muralicha-Aikun-Dhvani-Marathi-2023-20250718124737-500x500.jpg",
       "artistIds": [
         "sakshi-pawar"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "71cead8d-025a-4f4d-991a-c38f0045d17a"
+        "ajinkya-creation"
       ],
       "tracklist": [
         {
@@ -1959,18 +1902,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "dec0c31b-dfb7-4299-a537-3912925fad1e",
+      "id": "lovely",
       "title": "Lovely",
       "slug": "lovely",
       "releaseDate": "2023-07-29",
-      "status": "Takedown",
       "coverArt": "https://c.saavncdn.com/886/Lovely-Amharic-2023-20250117015243-500x500.jpg",
       "artistIds": [
         "msk-prime"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -1992,18 +1934,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "72d367d8-383d-4066-b26d-9c5e885a40f3",
+      "id": "gangs",
       "title": "Gangs",
       "slug": "gangs",
       "releaseDate": "2023-07-27",
-      "status": "Takedown",
       "coverArt": "https://c.saavncdn.com/824/Gangs-Amharic-2023-20250117015252-500x500.jpg",
       "artistIds": [
         "msk-prime"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -2025,18 +1966,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "9ad2ce6a-e76c-4646-bf3e-dc2a5a40e314",
+      "id": "morning",
       "title": "Morning",
       "slug": "morning",
       "releaseDate": "2023-07-27",
-      "status": "Takedown",
       "coverArt": "https://c.saavncdn.com/862/Morning-Amharic-2023-20250117015258-500x500.jpg",
       "artistIds": [
         "msk-prime"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -2058,18 +1998,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "b7eefa11-14a5-414a-a29a-44631a310477",
+      "id": "wisdom",
       "title": "Wisdom",
       "slug": "wisdom",
       "releaseDate": "2023-07-25",
-      "status": "Takedown",
       "coverArt": "https://c.saavncdn.com/174/Wisdom-Unknown-2023-20250117015243-500x500.jpg",
       "artistIds": [
         "msk-prime"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -2115,18 +2054,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "6b4e3c7f-91ba-4ab4-bf9c-490114bb8b68",
+      "id": "jaage-jaage-raat",
       "title": "Jaage Jaage Raat",
       "slug": "jaage-jaage-raat",
       "releaseDate": "2023-07-23",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/201/Jaage-Jaage-Raat-Chhattisgarhi-2023-20230717132005-500x500.jpg",
       "artistIds": [
         "ok-sinha"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "8b63f39c-65ce-433b-bd7b-e79c20881293"
+        "creatunes-records"
       ],
       "tracklist": [
         {
@@ -2148,18 +2086,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "4493a7de-9144-4495-ad17-49c44679ab40",
+      "id": "mi-gavlyachi-lek-kunjavanat-bhet-gavlan",
       "title": "Mi Gavlyachi Lek Kunjavanat Bhet (Gavlan)",
       "slug": "mi-gavlyachi-lek-kunjavanat-bhet-gavlan",
       "releaseDate": "2023-06-26",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/849/Mi-Gavlyachi-Lek-Kunjavanat-Bhet-Gavlan-Marathi-2023-20250718125235-500x500.jpg",
       "artistIds": [
         "sakshi-pawar"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "71cead8d-025a-4f4d-991a-c38f0045d17a"
+        "ajinkya-creation"
       ],
       "tracklist": [
         {
@@ -2181,18 +2118,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "452331fa-f271-4cbd-8b79-13e15fa35014",
+      "id": "majbi-da-putt",
       "title": "Majbi Da Putt",
       "slug": "majbi-da-putt",
       "releaseDate": "2023-06-04",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/038/Majbi-Da-Putt-Punjabi-2023-20240430201010-500x500.jpg",
       "artistIds": [
         "prince-sodhi"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -2226,18 +2162,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "71c66b90-a29f-4dd1-b3fb-cf0006331bf1",
+      "id": "you-know-my-life",
       "title": "You Know My Life",
       "slug": "you-know-my-life",
       "releaseDate": "2023-05-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/504/You-Know-My-Life-Punjabi-2023-20240430201025-500x500.jpg",
       "artistIds": [
         "prince-sodhi"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -2259,18 +2194,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "93ffec2e-8d1c-437c-928b-5ad031c903a8",
+      "id": "infinity",
       "title": "Infinity",
       "slug": "infinity",
       "releaseDate": "2023-05-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/086/Infinity-Unknown-2023-20250117015243-500x500.jpg",
       "artistIds": [
         "lucas-deva"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -2287,11 +2221,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "53793765-75ff-4b75-b3bf-aaa3c74f3734",
+      "id": "vahalkar-bhavkine-gaav-malak-pujila",
       "title": "Vahalkar Bhavkine... Gaav Malak Pujila",
       "slug": "vahalkar-bhavkine-gaav-malak-pujila",
       "releaseDate": "2023-05-11",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/552/Vahalkar-Bhavkine-Gaav-Malak-Pujila-Marathi-2023-20250718124737-500x500.jpg",
       "artistIds": [
         "atul-kumbhar",
@@ -2299,7 +2232,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "71cead8d-025a-4f4d-991a-c38f0045d17a"
+        "ajinkya-creation"
       ],
       "tracklist": [
         {
@@ -2331,11 +2264,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "f5efe66b-2717-4433-ab6c-c13c2056448f",
+      "id": "i-love-you-baby",
       "title": "I Love You Baby",
       "slug": "i-love-you-baby",
       "releaseDate": "2023-04-27",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/672/I-Love-You-Baby-Gujarati-2023-20230429183059-500x500.jpg",
       "artistIds": [
         "anup-wasave",
@@ -2343,7 +2275,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -2365,18 +2297,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "7dab4904-54f5-42ea-a394-75e7e382cde0",
+      "id": "mere-ram",
       "title": "Mere Ram",
       "slug": "mere-ram",
       "releaseDate": "2023-03-30",
-      "status": "Live",
       "coverArt": "",
       "artistIds": [
         "neeraj-sagarvanshi"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -2398,18 +2329,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "afa59a60-829c-4d34-a915-ea61ac2a0a79",
+      "id": "kothay-tumi",
       "title": "Kothay Tumi",
       "slug": "kothay-tumi",
       "releaseDate": "2023-03-27",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/074/Kothay-Tumi-Bengali-2023-20241217231601-500x500.jpg",
       "artistIds": [
         "sabbir-h-howlader"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6522355a-c631-4d91-bdbe-e539e266a302"
+        "nusstudio"
       ],
       "tracklist": [
         {
@@ -2431,18 +2361,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "4ea549bd-afd4-478f-803d-bf852fb6d6cc",
+      "id": "the-milestone",
       "title": "The Milestone",
       "slug": "the-milestone",
       "releaseDate": "2023-03-15",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/756/The-Milestone-Unknown-2023-20240607222931-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -2459,11 +2388,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "9de3f25c-02be-4570-9aaa-ed568c7790cf",
+      "id": "nokh-pichkari",
       "title": "Nokh Pichkari",
       "slug": "nokh-pichkari",
       "releaseDate": "2023-03-02",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/436/Nokh-Pichkari-Bhojpuri-2023-20230304154515-500x500.jpg",
       "artistIds": [
         "rinku-pratap",
@@ -2471,7 +2399,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "315b4713-d7b1-4ce0-8ffc-b351ecb5c927"
+        "dream-music-rinku"
       ],
       "tracklist": [
         {
@@ -2493,11 +2421,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "d4a79698-70ca-425e-b5d2-9e9525e71e2d",
+      "id": "fayra-brand-hain-majanua",
       "title": "Fayra Brand Hain Majanua",
       "slug": "fayra-brand-hain-majanua",
       "releaseDate": "2023-02-28",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/405/Fayra-Brand-Hain-Majanua-Bhojpuri-2023-20240429201214-500x500.jpg",
       "artistIds": [
         "pankaj-raja",
@@ -2505,7 +2432,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -2527,18 +2454,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "9fe1f1e3-aa49-4f99-8393-f9b1223687e8",
+      "id": "ye-de-jhulat-he-re",
       "title": "Ye De Jhulat He Re",
       "slug": "ye-de-jhulat-he-re",
       "releaseDate": "2023-02-20",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/399/Ye-De-Jhulat-He-Re-Hindi-2023-20240429201227-500x500.jpg",
       "artistIds": [
         "prashant-thakur"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -2560,11 +2486,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "f55adf66-2267-40e2-9034-bac5975e615c",
+      "id": "jiye-ke-aas-bange",
       "title": "Jiye Ke Aas Bange",
       "slug": "jiye-ke-aas-bange",
       "releaseDate": "2023-02-17",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/593/Jiye-Ke-Aas-Bange-Chhattisgarhi-2022-20230217145028-500x500.jpg",
       "artistIds": [
         "khagesh-jangde",
@@ -2572,7 +2497,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "575c2cba-f068-42e3-8f5c-4c7e1f2e41aa"
+        "aft-films"
       ],
       "tracklist": [
         {
@@ -2594,11 +2519,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "dcc9b81b-931d-4ed1-90c0-c1af07cb492b",
+      "id": "energetic-embrace",
       "title": "Energetic Embrace",
       "slug": "energetic-embrace",
       "releaseDate": "2023-02-15",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/002/Energetic-Embrace-Unknown-2023-20240607222931-500x500.jpg",
       "artistIds": [
         "karan-art-dmt",
@@ -2608,7 +2532,7 @@ window.AW_CATALOGUE = {
         "sujeet-kumar-sharma"
       ],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -2625,18 +2549,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "3c5445d6-2313-4744-87ec-e999b285bdb4",
+      "id": "anywhere",
       "title": "Anywhere",
       "slug": "anywhere",
       "releaseDate": "2023-02-05",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/828/Anywhere-English-2023-20250117015243-500x500.jpg",
       "artistIds": [
         "lucas-deva"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -2653,18 +2576,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "e6d07678-c232-4e8e-8ca4-f631447139a2",
+      "id": "tomake-bhule-achi",
       "title": "Tomake Bhule Achi",
       "slug": "tomake-bhule-achi",
       "releaseDate": "2023-01-30",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/267/Tomake-Bhule-Achi-Bengali-2023-20241218191525-500x500.jpg",
       "artistIds": [
         "sabbir-h-howlader"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6522355a-c631-4d91-bdbe-e539e266a302"
+        "nusstudio"
       ],
       "tracklist": [
         {
@@ -2686,18 +2608,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "c2bd7540-7d28-4626-a596-bea3f32ecb72",
+      "id": "out-of-the-mind-4",
       "title": "Out Of the Mind 4",
       "slug": "out-of-the-mind-4",
       "releaseDate": "2023-01-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/861/Out-Of-The-Mind-4-Unknown-2023-20240607212241-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -2718,18 +2639,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "b1a340a2-a6a7-441e-a085-3471090fa134",
+      "id": "cg-love-mashup",
       "title": "CG Love Mashup",
       "slug": "cg-love-mashup",
       "releaseDate": "2023-01-22",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/873/CG-Love-Mashup-Hindi-2023-20230131135208-500x500.jpg",
       "artistIds": [
         "ok-sinha"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "8b63f39c-65ce-433b-bd7b-e79c20881293"
+        "creatunes-records"
       ],
       "tracklist": [
         {
@@ -2756,18 +2676,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "ab71a3d9-4707-49f7-a4b3-b80c1b99569c",
+      "id": "ishq-ya-mazak",
       "title": "Ishq Ya Mazak",
       "slug": "ishq-ya-mazak",
       "releaseDate": "2022-12-15",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/953/Ishq-Ya-Mazak-Bengali-2022-20241217231608-500x500.jpg",
       "artistIds": [
         "sabbir-h-howlader"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6522355a-c631-4d91-bdbe-e539e266a302"
+        "nusstudio"
       ],
       "tracklist": [
         {
@@ -2789,18 +2708,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "1bc522d5-1855-4d8e-8d9d-dfd32fbee329",
+      "id": "shav-babanche-chandan-chitevar",
       "title": "Shav Babanche Chandan Chitevar",
       "slug": "shav-babanche-chandan-chitevar",
       "releaseDate": "2022-12-04",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/439/Shav-Babanche-Chandan-Chitevar-Marathi-2022-20250718124737-500x500.jpg",
       "artistIds": [
         "baban-jadhav"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "71cead8d-025a-4f4d-991a-c38f0045d17a"
+        "ajinkya-creation"
       ],
       "tracklist": [
         {
@@ -2822,18 +2740,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "1e82ff87-0d00-491c-a05f-16145df89dd7",
+      "id": "aashiqui-aa-gayi",
       "title": "Aashiqui Aa Gayi",
       "slug": "aashiqui-aa-gayi",
       "releaseDate": "2022-12-01",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/318/Aashiqui-Aa-Gayi-Unknown-2022-20221128094501-500x500.jpg",
       "artistIds": [
         "neeraj-sagarvanshi"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -2855,18 +2772,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "97a8a002-eb77-4a19-9ad2-9c4a06ad2993",
+      "id": "deri-aankhi-farake",
       "title": "Deri Aankhi Farake...",
       "slug": "deri-aankhi-farake",
       "releaseDate": "2022-11-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/274/Deri-Aankhi-Farake-Chhattisgarhi-2022-20221126190005-500x500.jpg",
       "artistIds": [
         "ok-sinha"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "d9168911-d828-42f2-8360-0632a73e8a53"
+        "music-cottage"
       ],
       "tracklist": [
         {
@@ -2888,18 +2804,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "316eaedc-8dad-4ae2-98de-fb4dfd5f9af4",
+      "id": "time",
       "title": "Time",
       "slug": "time",
       "releaseDate": "2022-10-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/860/Time-Punjabi-2022-20240405201502-500x500.jpg",
       "artistIds": [
         "jasraj-gill"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -2921,11 +2836,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "c2c8ea2d-8061-4d2c-b90f-17a9fa11a10a",
+      "id": "life-goes-up-and-down",
       "title": "Life: Goes Up and Down",
       "slug": "life-goes-up-and-down",
       "releaseDate": "2022-10-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/601/Life-Goes-Up-and-Down-Unknown-2022-20240607212305-500x500.jpg",
       "artistIds": [
         "anup-wasave"
@@ -2935,7 +2849,7 @@ window.AW_CATALOGUE = {
         "igoravsharma"
       ],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -2952,18 +2866,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "7f3017b5-de48-4c73-9d8c-eff30f1281df",
+      "id": "sanu-ek-pal-x-duriyaan",
       "title": "Sanu Ek Pal x Duriyaan",
       "slug": "sanu-ek-pal-x-duriyaan",
       "releaseDate": "2022-10-16",
-      "status": "Takedown",
       "coverArt": "https://c.saavncdn.com/860/Sanu-Ek-Pal-X-Duriyaan-Unknown-2022-20221020022245-500x500.jpg",
       "artistIds": [
         "ok-sinha"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "8b63f39c-65ce-433b-bd7b-e79c20881293"
+        "creatunes-records"
       ],
       "tracklist": [
         {
@@ -2985,18 +2898,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "adaf5bde-68a3-4622-9a35-3673023531e5",
+      "id": "dena-tu-dena-gavlan",
       "title": "Dena Tu Dena (Gavlan)",
       "slug": "dena-tu-dena-gavlan",
       "releaseDate": "2022-09-19",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/757/Dena-Tu-Dena-Gavlan-English-2022-20250718080225-500x500.jpg",
       "artistIds": [
         "gyandeep-bhoinkar"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "71cead8d-025a-4f4d-991a-c38f0045d17a"
+        "ajinkya-creation"
       ],
       "tracklist": [
         {
@@ -3018,18 +2930,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "affc991d-d25e-41b6-834b-fa134582576a",
+      "id": "nuwa-aashiq",
       "title": "Nuwa Aashiq",
       "slug": "nuwa-aashiq",
       "releaseDate": "2022-09-10",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/888/Nuwa-Aashiq-Chhattisgarhi-2022-20220909190622-500x500.jpg",
       "artistIds": [
         "ok-sinha"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "8b63f39c-65ce-433b-bd7b-e79c20881293"
+        "creatunes-records"
       ],
       "tracklist": [
         {
@@ -3056,11 +2967,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "c1d1ecf8-18b1-452e-a408-d70b5ef162ae",
+      "id": "ganapati-majha-saryancha-raja",
       "title": "Ganapati Majha... Saryancha Raja",
       "slug": "ganapati-majha-saryancha-raja",
       "releaseDate": "2022-09-08",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/438/Ganapati-Majha-Saryancha-Raja-Marathi-2022-20250718080225-500x500.jpg",
       "artistIds": [
         "ajinkya-vahalkar",
@@ -3068,7 +2978,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "71cead8d-025a-4f4d-991a-c38f0045d17a"
+        "ajinkya-creation"
       ],
       "tracklist": [
         {
@@ -3090,18 +3000,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "d9227f84-f3e0-4b52-a950-1b804c979e05",
+      "id": "motyachi-maal-2-ganapati-special",
       "title": "Motyachi Maal 2 (Ganapati Special)",
       "slug": "motyachi-maal-2-ganapati-special",
       "releaseDate": "2022-08-31",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/890/Motyachi-Maal-2-Ganapati-Special-Unknown-2022-20220827023713-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -3122,18 +3031,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "5682149d-85f7-4725-9fd7-da73e14d9682",
+      "id": "pahile-vandan-majhe-tujla-gaurinandana",
       "title": "Pahile Vandan Majhe Tujla Gaurinandana",
       "slug": "pahile-vandan-majhe-tujla-gaurinandana",
       "releaseDate": "2022-08-30",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/908/Pahile-Vandan-Majhe-Tujla-Gaurinandana-Marathi-2022-20250718080224-500x500.jpg",
       "artistIds": [
         "sambhaji-bua-tawde"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "71cead8d-025a-4f4d-991a-c38f0045d17a"
+        "ajinkya-creation"
       ],
       "tracklist": [
         {
@@ -3155,18 +3063,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "c4aa7ca3-6af3-49fd-8290-bfb0dfc170ea",
+      "id": "vighnaharta-tu-bappa-ganaraya",
       "title": "Vighnaharta Tu Bappa Ganaraya",
       "slug": "vighnaharta-tu-bappa-ganaraya",
       "releaseDate": "2022-08-29",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/964/Vighnaharta-Tu-Bappa-Ganaraya-Marathi-2022-20250718080224-500x500.jpg",
       "artistIds": [
         "baban-jadhav"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "71cead8d-025a-4f4d-991a-c38f0045d17a"
+        "ajinkya-creation"
       ],
       "tracklist": [
         {
@@ -3188,18 +3095,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "26f5cd79-5cce-48d1-bcfc-a4442497971c",
+      "id": "tujhe-rahil-naam-othawar",
       "title": "Tujhe Rahil Naam Othawar",
       "slug": "tujhe-rahil-naam-othawar",
       "releaseDate": "2022-08-28",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/959/Tujhe-Rahil-Naam-Othawar-Marathi-2022-20250718080224-500x500.jpg",
       "artistIds": [
         "anil-jadhav"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "71cead8d-025a-4f4d-991a-c38f0045d17a"
+        "ajinkya-creation"
       ],
       "tracklist": [
         {
@@ -3221,18 +3127,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "0e65b7b4-193e-4f5d-aa13-904ac25da5d5",
+      "id": "classical-mess-up",
       "title": "Classical Mess Up",
       "slug": "classical-mess-up",
       "releaseDate": "2022-08-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/499/Classical-Mess-Up-Unknown-2022-20250117015243-500x500.jpg",
       "artistIds": [
         "fazlu-raheman"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -3249,18 +3154,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "fc749a60-72c5-4075-bd54-0f751f0f1967",
+      "id": "halloween-party",
       "title": "Halloween Party",
       "slug": "halloween-party",
       "releaseDate": "2022-08-20",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/091/Halloween-Party-Unknown-2022-20220816134216-500x500.jpg",
       "artistIds": [
         "igoravsharma"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -3277,18 +3181,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "6ab9334a-e012-4ff0-b8de-0508623c8002",
+      "id": "morya-morya",
       "title": "Morya Morya",
       "slug": "morya-morya",
       "releaseDate": "2022-08-06",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/515/Morya-Morya-Marathi-2022-20250718080224-500x500.jpg",
       "artistIds": [
         "ashok-vahalkar"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "71cead8d-025a-4f4d-991a-c38f0045d17a"
+        "ajinkya-creation"
       ],
       "tracklist": [
         {
@@ -3310,11 +3213,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "eae6a221-2096-41b7-a4b8-8676c34d6eba",
+      "id": "mobile-wale-musicians-4",
       "title": "Mobile Wale Musicians 4",
       "slug": "mobile-wale-musicians-4",
       "releaseDate": "2022-08-01",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/370/Mobile-Wale-Musicians-4-Unknown-2022-20240607203156-500x500.jpg",
       "artistIds": [
         "anup-wasave",
@@ -3322,7 +3224,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -3343,18 +3245,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "a8ae5561-b71d-4417-a1ef-5b1ea42f88a3",
+      "id": "tera-nakhra",
       "title": "Tera Nakhra",
       "slug": "tera-nakhra",
       "releaseDate": "2022-07-30",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/003/Tera-Nakhra-Punjabi-2022-20240429182948-500x500.jpg",
       "artistIds": [
         "a-s-chani"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -3376,18 +3277,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "44e17b29-418e-4dce-8727-7b0cb6c959c2",
+      "id": "baharuni-ala-asmant-sara",
       "title": "Baharuni Ala Asmant Sara",
       "slug": "baharuni-ala-asmant-sara",
       "releaseDate": "2022-07-27",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/918/Baharuni-Ala-Asmant-Sara-Marathi-2022-20250718080225-500x500.jpg",
       "artistIds": [
         "nilesh-sitaram-bhuvad"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "71cead8d-025a-4f4d-991a-c38f0045d17a"
+        "ajinkya-creation"
       ],
       "tracklist": [
         {
@@ -3419,18 +3319,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "ef42181c-cb41-46ca-bfa0-346433516840",
+      "id": "tor-maya-gajab-lage",
       "title": "Tor Maya Gajab Lage",
       "slug": "tor-maya-gajab-lage",
       "releaseDate": "2022-07-23",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/586/Tor-Maya-Gajab-Lage-Chhattisgarhi-2022-20220724154119-500x500.jpg",
       "artistIds": [
         "ok-sinha"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "8b63f39c-65ce-433b-bd7b-e79c20881293"
+        "creatunes-records"
       ],
       "tracklist": [
         {
@@ -3457,18 +3356,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "ec0aeb2d-fb03-4f93-986d-70446a5af58a",
+      "id": "pahaadi",
       "title": "Pahaadi",
       "slug": "pahaadi",
       "releaseDate": "2022-07-15",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/101/Pahaadi-Punjabi-2022-20240429183009-500x500.jpg",
       "artistIds": [
         "satyam-tandan"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -3490,18 +3388,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "031c530c-9cc4-4343-9022-a3a533339b42",
+      "id": "gangster-yaar",
       "title": "Gangster Yaar",
       "slug": "gangster-yaar",
       "releaseDate": "2022-06-19",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/922/Gangster-Yaar-Punjabi-2022-20240429183013-500x500.jpg",
       "artistIds": [
         "satyam-tandan"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -3523,18 +3420,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "5f7bec8c-d88b-49db-8112-cf0f79356251",
+      "id": "unstoppable",
       "title": "Unstoppable",
       "slug": "unstoppable",
       "releaseDate": "2022-05-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/572/Unstoppable-Unknown-2022-20240607203216-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -3555,18 +3451,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "b5f67507-f989-483c-b819-49b9ef051632",
+      "id": "han-tu-chali",
       "title": "Han Tu Chali",
       "slug": "han-tu-chali",
       "releaseDate": "2022-05-11",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/641/Han-Tu-Chali-Punjabi-2022-20240327172600-500x500.jpg",
       "artistIds": [
         "ok-sinha"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "8b63f39c-65ce-433b-bd7b-e79c20881293"
+        "creatunes-records"
       ],
       "tracklist": [
         {
@@ -3588,18 +3483,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "bb7d684a-06e2-4c69-9f3c-bfa3add27f57",
+      "id": "history-ii-2",
       "title": "History II (2)",
       "slug": "history-ii-2",
       "releaseDate": "2022-05-01",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/352/History-II-Amharic-2022-20250117015243-500x500.jpg",
       "artistIds": [
         "msk-prime"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -3621,18 +3515,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "d4f99ebc-6453-4350-914c-6aa3729304a7",
+      "id": "the-mmj-things",
       "title": "The MMJ Things",
       "slug": "the-mmj-things",
       "releaseDate": "2022-04-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/114/The-MMJ-Things-Unknown-2022-20220425154737-500x500.jpg",
       "artistIds": [
         "igoravsharma"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -3649,11 +3542,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "613ed2ba-0b80-448b-ba98-b65136ebbca6",
+      "id": "mobile-wale-musicians-3",
       "title": "Mobile Wale Musicians 3",
       "slug": "mobile-wale-musicians-3",
       "releaseDate": "2022-04-18",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/138/Mobile-Wale-Musicians-3-Unknown-2022-20240607203317-500x500.jpg",
       "artistIds": [
         "anup-wasave",
@@ -3661,7 +3553,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -3682,18 +3574,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "5a68ac0e-035f-4285-b9f4-c7092e73d223",
+      "id": "thoda-juluf-la-hata",
       "title": "Thoda Juluf La Hata",
       "slug": "thoda-juluf-la-hata",
       "releaseDate": "2022-04-07",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/035/Thoda-Juluf-La-Hata-Hindi-2022-20240327172539-500x500.jpg",
       "artistIds": [
         "rinku-pratap"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -3715,11 +3606,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "cdf3dc83-3770-4b62-86dc-4394f452ecdc",
+      "id": "madness-of-music-2",
       "title": "Madness Of Music 2",
       "slug": "madness-of-music-2",
       "releaseDate": "2022-03-28",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/546/Madness-Of-Music-2-Unknown-2022-20240607203339-500x500.jpg",
       "artistIds": [
         "karan-art-dmt",
@@ -3727,7 +3617,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -3752,18 +3642,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "8a5fbff6-0af7-447c-a1bf-9e844ff7b8a7",
+      "id": "melody-of-memories",
       "title": "Melody Of Memories",
       "slug": "melody-of-memories",
       "releaseDate": "2022-03-10",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/255/Melody-Of-Memories-Unknown-2022-20250117015243-500x500.jpg",
       "artistIds": [
         "igoravsharma"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -3780,18 +3669,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "fa602e35-0225-4e0d-a785-e2278d54d9fd",
+      "id": "na-dharti-ma-he-kono",
       "title": "Na Dharti Ma He Kono",
       "slug": "na-dharti-ma-he-kono",
       "releaseDate": "2022-03-06",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/149/Na-Dharti-Ma-He-Kono-Hindi-2022-20240327001331-500x500.jpg",
       "artistIds": [
         "ok-sinha"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "d9168911-d828-42f2-8360-0632a73e8a53"
+        "music-cottage"
       ],
       "tracklist": [
         {
@@ -3813,11 +3701,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "5275f6f2-d218-4937-9fb5-4d13be046f98",
+      "id": "the-southern-vibe-2-0-from-madness-of-music",
       "title": "The Southern Vibe 2.0 (From \"Madness Of Music\")",
       "slug": "the-southern-vibe-2-0-from-madness-of-music",
       "releaseDate": "2022-03-05",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/314/The-Southern-Vibe-2-0-feat-iGoravSharma-feat-iGoravSharma--English-2022-20220325053749-500x500.jpg",
       "artistIds": [
         "karan-art-dmt",
@@ -3827,7 +3714,7 @@ window.AW_CATALOGUE = {
         "igoravsharma"
       ],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -3844,11 +3731,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "2df6331c-c16c-45e5-b883-44b1387322f1",
+      "id": "begana-putt",
       "title": "Begana Putt",
       "slug": "begana-putt",
       "releaseDate": "2022-02-18",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/988/Begana-Putt-Punjabi-2022-20240426192159-500x500.jpg",
       "artistIds": [
         "a-s-chani",
@@ -3856,7 +3742,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -3878,18 +3764,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "986c1e9b-4d21-427c-a3ab-957894128f70",
+      "id": "bappu",
       "title": "Bappu",
       "slug": "bappu",
       "releaseDate": "2022-02-15",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/400/Bappu-Punjabi-2022-20240426192204-500x500.jpg",
       "artistIds": [
         "jasraj-gill"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -3916,11 +3801,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "d334dcc1-a996-482d-8a57-8466143c1f6a",
+      "id": "the-southern-vibe-from-madness-of-music-2",
       "title": "The Southern Vibe (From \"Madness Of Music 2\")",
       "slug": "the-southern-vibe-from-madness-of-music-2",
       "releaseDate": "2022-02-15",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/879/The-Southern-Vibe-Unknown-2022-20220325053649-500x500.jpg",
       "artistIds": [
         "karan-art-dmt",
@@ -3928,7 +3812,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -3945,18 +3829,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "0f057909-6b02-4212-8c56-9e44439ef5a1",
+      "id": "aaa-rani-mor",
       "title": "Aaa Rani Mor",
       "slug": "aaa-rani-mor",
       "releaseDate": "2022-02-13",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/380/Aaa-Rani-Mor-Hindi-2022-20220623161747-500x500.jpg",
       "artistIds": [
         "ok-sinha"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "8b63f39c-65ce-433b-bd7b-e79c20881293"
+        "creatunes-records"
       ],
       "tracklist": [
         {
@@ -3978,18 +3861,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "f7d9eacf-cd16-4ad9-be52-17f0010c42e7",
+      "id": "out-of-the-mind-3",
       "title": "Out Of The Mind 3",
       "slug": "out-of-the-mind-3",
       "releaseDate": "2022-02-10",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/338/Out-Of-The-Mind-3-Unknown-2022-20220309043206-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -4022,18 +3904,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "e23c27ec-94fc-417e-bf88-d43aa520b209",
+      "id": "man-pa-to-to-pa-ke",
       "title": "Man Pa To To Pa Ke",
       "slug": "man-pa-to-to-pa-ke",
       "releaseDate": "2022-02-04",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/416/Man-Pa-To-To-Pa-Ke-Arabic-2022-20220216115814-500x500.jpg",
       "artistIds": [
         "mrbaloooch"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -4055,18 +3936,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "34e2f269-688f-413c-8a08-5a5442fffee0",
+      "id": "naam-diyechi-kalpana",
       "title": "Naam Diyechi Kalpana",
       "slug": "naam-diyechi-kalpana",
       "releaseDate": "2022-01-30",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/445/Naam-Diyechi-Kalpana-Bengali-2022-20220129041546-500x500.jpg",
       "artistIds": [
         "sabbir-h-howlader"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6522355a-c631-4d91-bdbe-e539e266a302"
+        "nusstudio"
       ],
       "tracklist": [
         {
@@ -4088,18 +3968,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "9f9574ad-c60b-42d8-b31c-63b5fe6204b4",
+      "id": "maya-rakhe-rahibe-vo",
       "title": "Maya Rakhe Rahibe Vo",
       "slug": "maya-rakhe-rahibe-vo",
       "releaseDate": "2022-01-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/750/Maya-Rakhe-Rahibe-Vo-Hindi-2022-20240426201445-500x500.jpg",
       "artistIds": [
         "rishabh-gangveer"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -4121,18 +4000,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "ea8da64e-0b00-4ad5-8aa8-1732455041db",
+      "id": "bewafa-vo",
       "title": "Bewafa Vo",
       "slug": "bewafa-vo",
       "releaseDate": "2022-01-20",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/973/Bewafa-Vo-Chhattisgarhi-2022-20220120170618-500x500.jpg",
       "artistIds": [
         "toman-nishad"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -4154,18 +4032,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "f1903180-97d0-45c4-9515-6f5f269e976f",
+      "id": "rupdebi-short-version",
       "title": "Rupdebi (Short Version)",
       "slug": "rupdebi-short-version",
       "releaseDate": "2022-01-12",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/398/Rupdebi-Short-Version-Bengali-2022-20241218191523-500x500.jpg",
       "artistIds": [
         "sabbir-h-howlader"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6522355a-c631-4d91-bdbe-e539e266a302"
+        "nusstudio"
       ],
       "tracklist": [
         {
@@ -4187,18 +4064,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "8c6ced9a-d50e-4fa6-bfe1-daf59ae759ed",
+      "id": "pop-now",
       "title": "Pop Now",
       "slug": "pop-now",
       "releaseDate": "2021-12-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/850/Pop-Now-Unknown-2021-20230826160755-500x500.jpg",
       "artistIds": [
         "aditya-ghaghat"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -4215,18 +4091,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "935156e3-b803-408d-b61b-73bd89bbdd7e",
+      "id": "bhanga-ayna",
       "title": "Bhanga Ayna",
       "slug": "bhanga-ayna",
       "releaseDate": "2021-12-23",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/971/Bhanga-Ayna-Bengali-2021-20241217180933-500x500.jpg",
       "artistIds": [
         "sabbir-h-howlader"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6522355a-c631-4d91-bdbe-e539e266a302"
+        "nusstudio"
       ],
       "tracklist": [
         {
@@ -4248,18 +4123,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "fc732ff0-b455-4b2c-b7f8-5963dd9b9107",
+      "id": "sachaai-shayari",
       "title": "Sachaai Shayari",
       "slug": "sachaai-shayari",
       "releaseDate": "2021-12-12",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/918/Sachaai-Shayari-Bengali-2021-20241218190849-500x500.jpg",
       "artistIds": [
         "sabbir-h-howlader"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6522355a-c631-4d91-bdbe-e539e266a302"
+        "nusstudio"
       ],
       "tracklist": [
         {
@@ -4281,11 +4155,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "cee22ce0-9aa8-42fb-89f6-017661758181",
+      "id": "mother-s-cheers",
       "title": "Mother's Cheers",
       "slug": "mother-s-cheers",
       "releaseDate": "2021-11-08",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/538/Mother-s-Cheer-Hindi-2021-20220609111822-500x500.jpg",
       "artistIds": [
         "igoravsharma",
@@ -4296,7 +4169,7 @@ window.AW_CATALOGUE = {
         "ly-hang"
       ],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -4318,18 +4191,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "950f9cf6-f926-4d3b-81de-37a77dabdb0d",
+      "id": "jaane-meriye",
       "title": "Jaane Meriye",
       "slug": "jaane-meriye",
       "releaseDate": "2021-11-02",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/431/Jaane-Meriye-Sohnea-Hindi-2021-20240131075051-500x500.jpg",
       "artistIds": [
         "ok-sinha"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "d9168911-d828-42f2-8360-0632a73e8a53"
+        "music-cottage"
       ],
       "tracklist": [
         {
@@ -4351,11 +4223,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "3f04afcb-4c2b-45fe-ac54-c6bd882736d4",
+      "id": "chhattisgarhiya-naam-mor",
       "title": "Chhattisgarhiya Naam Mor",
       "slug": "chhattisgarhiya-naam-mor",
       "releaseDate": "2021-10-28",
-      "status": "Takedown",
       "coverArt": "",
       "artistIds": [
         "anurag-mishra",
@@ -4363,7 +4234,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -4385,11 +4256,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "a7f758ab-bcdb-4f34-953e-0e381e26628f",
+      "id": "southern-guitar-rhythm",
       "title": "Southern Guitar Rhythm",
       "slug": "southern-guitar-rhythm",
       "releaseDate": "2021-10-28",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/748/Southern-Guitar-Rhythm-Unknown-2021-20240607203339-500x500.jpg",
       "artistIds": [
         "igoravsharma",
@@ -4397,7 +4267,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -4414,18 +4284,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "aa04bea4-c1cd-4a7e-b03f-e5e13b0a98f5",
+      "id": "tor-sang-ma-rani",
       "title": "Tor Sang Ma Rani",
       "slug": "tor-sang-ma-rani",
       "releaseDate": "2021-10-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/287/Tor-Sang-Ma-Rani-Unknown-2021-20211123123741-500x500.jpg",
       "artistIds": [
         "shivam-soni"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -4447,18 +4316,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "0dacc22a-9c57-4b1e-bda9-d7409f221e0f",
+      "id": "the-noob-gamer-2",
       "title": "The Noob Gamer 2",
       "slug": "the-noob-gamer-2",
       "releaseDate": "2021-09-30",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/324/The-Noob-Gamer-2-Unknown-2021-20220623161747-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -4479,18 +4347,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "4a7e1db3-0624-464c-9543-2df40d4e98c2",
+      "id": "sun-sun-mor-maya",
       "title": "Sun Sun Mor Maya",
       "slug": "sun-sun-mor-maya",
       "releaseDate": "2021-09-30",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/328/Sun-Sun-Mor-Maya-Hindi-2021-20220425154737-500x500.jpg",
       "artistIds": [
         "ok-sinha"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "d9168911-d828-42f2-8360-0632a73e8a53"
+        "music-cottage"
       ],
       "tracklist": [
         {
@@ -4512,18 +4379,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "2d592934-f8ee-4b1b-9838-a9b55637c378",
+      "id": "beautify-york",
       "title": "Beautify York",
       "slug": "beautify-york",
       "releaseDate": "2021-09-05",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/490/Beautiful-York-Unknown-2021-20211221054733-500x500.jpg",
       "artistIds": [
         "aditya-ghaghat"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -4540,11 +4406,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "b353715e-6edd-4268-9bdc-22f5a6410560",
+      "id": "the-outro-extended-from-the-noob-gamer-2",
       "title": "The Outro (Extended) [From \"The Noob Gamer 2\"]",
       "slug": "the-outro-extended-from-the-noob-gamer-2",
       "releaseDate": "2021-09-04",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/283/The-Outro-Extended-From-The-Noob-Gamer-2-Unknown-2021-20220623161747-500x500.jpg",
       "artistIds": [
         "anup-wasave"
@@ -4553,7 +4418,7 @@ window.AW_CATALOGUE = {
         "pramod-senapati"
       ],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -4570,11 +4435,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "72ae6505-a0d3-462b-8fb5-cf558c0bad55",
+      "id": "edm-wale-musicians-2",
       "title": "EDM Wale Musicians 2",
       "slug": "edm-wale-musicians-2",
       "releaseDate": "2021-08-31",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/651/EDM-Wale-Musicians-2-feat-Karan-Art-DMT--Unknown-2021-20220309042742-500x500.jpg",
       "artistIds": [
         "igoravsharma",
@@ -4582,7 +4446,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -4603,11 +4467,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "4dd9ec01-b13e-47a4-b97f-3a86afedb269",
+      "id": "mobile-wale-musicians-2",
       "title": "Mobile Wale Musicians 2",
       "slug": "mobile-wale-musicians-2",
       "releaseDate": "2021-08-01",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/778/Mobile-Wale-Musicians-2-Unknown-2021-20240607203406-500x500.jpg",
       "artistIds": [
         "anup-wasave",
@@ -4615,7 +4478,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -4636,11 +4499,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "24ffa196-0db7-4d48-8682-b504d4b51029",
+      "id": "naina-mila-le",
       "title": "Naina Mila Le",
       "slug": "naina-mila-le",
       "releaseDate": "2021-07-25",
-      "status": "Takedown",
       "coverArt": "",
       "artistIds": [
         "khagesh-jangde",
@@ -4648,7 +4510,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -4670,18 +4532,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "a271e587-9b6d-46c9-8efc-05df8b68b6fb",
+      "id": "jaag-jaag-jaag",
       "title": "Jaag Jaag Jaag",
       "slug": "jaag-jaag-jaag",
       "releaseDate": "2021-07-05",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/068/Jaag-Jaag-Jaag-Hindi-2021-20240326200919-500x500.jpg",
       "artistIds": [
         "hrishikesh-satranj"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -4703,11 +4564,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "ad9b0915-8643-4e10-bf7a-2cefdd76721f",
+      "id": "madness-of-southern-music",
       "title": "Madness Of Southern Music",
       "slug": "madness-of-southern-music",
       "releaseDate": "2021-07-01",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/560/Madness-of-Southern-Music-Unknown-2021-20230802215050-500x500.jpg",
       "artistIds": [
         "anup-wasave",
@@ -4715,7 +4575,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -4748,18 +4608,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "55711bfc-47bb-4aea-9e8b-567667ca6e5a",
+      "id": "fl-ag-mood",
       "title": "FL Ag Mood",
       "slug": "fl-ag-mood",
       "releaseDate": "2021-06-21",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/013/FL-Ag-Mood-Unknown-2021-20230826160812-500x500.jpg",
       "artistIds": [
         "aditya-ghaghat"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -4776,18 +4635,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "e3f6209e-bcf3-4a59-bbb3-ac81545d8702",
+      "id": "happy-birthday-shailya",
       "title": "Happy Birthday Shailya",
       "slug": "happy-birthday-shailya",
       "releaseDate": "2021-06-15",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/884/Happy-Birthday-Shailya-English-2021-20250117015243-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -4804,18 +4662,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "ce9516ad-a0ae-4210-917c-e6549520a9a6",
+      "id": "onno-abaran",
       "title": "Onno Abaran",
       "slug": "onno-abaran",
       "releaseDate": "2021-06-14",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/905/Onno-Abaran-Bengali-2021-20241217231603-500x500.jpg",
       "artistIds": [
         "sabbir-h-howlader"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6522355a-c631-4d91-bdbe-e539e266a302"
+        "nusstudio"
       ],
       "tracklist": [
         {
@@ -4837,11 +4694,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "d00d99e5-da9d-4a73-b4d4-e2fbc4db1334",
+      "id": "edm-wale-musicians-dhol-mix",
       "title": "EDM Wale Musicians (Dhol Mix)",
       "slug": "edm-wale-musicians-dhol-mix",
       "releaseDate": "2021-05-31",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/286/EDM-Wale-Musicians-Dhol-Mix--Unknown-2021-20220309042624-500x500.jpg",
       "artistIds": [
         "igoravsharma",
@@ -4849,7 +4705,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -4870,18 +4726,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "93dec98a-65e9-4788-8b14-315837fb7e59",
+      "id": "success-music-out",
       "title": "Success Music Out",
       "slug": "success-music-out",
       "releaseDate": "2021-05-13",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/807/Success-Music-Out-Unknown-2021-20230826160759-500x500.jpg",
       "artistIds": [
         "aditya-ghaghat"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -4898,18 +4753,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "eaa806df-fdc5-4642-ac31-0abe00d7df96",
+      "id": "yes-you-are",
       "title": "Yes You Are",
       "slug": "yes-you-are",
       "releaseDate": "2021-05-10",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/590/Yes-You-Are-Unknown-2021-20220309042527-500x500.jpg",
       "artistIds": [
         "igoravsharma"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -4926,18 +4780,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "923ee619-6491-4ae4-8fd9-2c500edd4c8a",
+      "id": "out-beat-cast",
       "title": "Out Beat Cast",
       "slug": "out-beat-cast",
       "releaseDate": "2021-04-30",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/804/Out-Beat-Cast-Unknown-2021-20230826160822-500x500.jpg",
       "artistIds": [
         "aditya-ghaghat"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -4958,18 +4811,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "ff99fb71-d104-405e-a194-3e6b75828497",
+      "id": "morichika",
       "title": "Morichika",
       "slug": "morichika",
       "releaseDate": "2021-04-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/675/Morichika-Bengali-2021-20241217231547-500x500.jpg",
       "artistIds": [
         "sabbir-h-howlader"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6522355a-c631-4d91-bdbe-e539e266a302"
+        "nusstudio"
       ],
       "tracklist": [
         {
@@ -4991,18 +4843,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "0363bf9d-41be-4651-b437-47c3ff28d416",
+      "id": "mla-bgm",
       "title": "Mla Bgm",
       "slug": "mla-bgm",
       "releaseDate": "2021-04-22",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/501/Mla-Bgm-Unknown-2021-20240702110630-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5019,18 +4870,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "d46911b2-fbd7-4e11-a25e-6878893c11ab",
+      "id": "mobile-wale-musicians",
       "title": "Mobile Wale Musicians",
       "slug": "mobile-wale-musicians",
       "releaseDate": "2021-04-18",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/518/Mobile-Wale-Musicians-Unknown-2021-20240607203734-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5055,18 +4905,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "20916a72-5c90-464e-81c5-70a9721c58e3",
+      "id": "a-snow-night",
       "title": "A Snow Night",
       "slug": "a-snow-night",
       "releaseDate": "2021-04-12",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/373/A-Snow-Night-Unknown-2021-20230826160824-500x500.jpg",
       "artistIds": [
         "aditya-ghaghat"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -5083,18 +4932,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "09316c05-e930-4616-a764-a0da663a42eb",
+      "id": "out-of-the-mind-2",
       "title": "Out Of The Mind 2",
       "slug": "out-of-the-mind-2",
       "releaseDate": "2021-03-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/170/Out-of-the-Mind-2-Unknown-2021-20220309042836-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5127,18 +4975,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "15d293f4-7024-49ad-9e80-1c7675bf3797",
+      "id": "mere-jaisa-psycho",
       "title": "Mere Jaisa Psycho",
       "slug": "mere-jaisa-psycho",
       "releaseDate": "2021-03-23",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/453/Mere-Jaisa-Psycho-Hindi-2021-20231003023026-500x500.jpg",
       "artistIds": [
         "ok-sinha"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "f8e3b02a-f5cb-40b3-847a-b29086ed6b23"
+        "creative-artpieces"
       ],
       "tracklist": [
         {
@@ -5165,11 +5012,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "9f999d14-0b31-4f44-a0f9-f9c1e722ac39",
+      "id": "ae-sangi-wo",
       "title": "Ae Sangi Wo",
       "slug": "ae-sangi-wo",
       "releaseDate": "2021-02-13",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/512/Ae-Sangi-Vo-A-Melody-Of-Love-CG-Song-Unknown-2020-20230811091124-500x500.jpg",
       "artistIds": [
         "anurag-mishra",
@@ -5177,7 +5023,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -5199,18 +5045,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "a619785a-852d-4067-a183-14b8bcf55713",
+      "id": "the-sky",
       "title": "The Sky",
       "slug": "the-sky",
       "releaseDate": "2021-01-28",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/068/The-Sky-Unknown-2022-20250117015243-500x500.jpg",
       "artistIds": [
         "fazlu-raheman"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5227,18 +5072,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "1704f67b-3f62-4ff2-bcb0-ae6affbad9a4",
+      "id": "tsk-3-bgm-madness-of-love",
       "title": "TSK 3 BGM - Madness Of Love",
       "slug": "tsk-3-bgm-madness-of-love",
       "releaseDate": "2021-01-01",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/903/TSK-3-BGM-Madness-Of-Love-Unknown-2021-20240807080909-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5255,18 +5099,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "d2046b59-f750-4f3c-9798-1ab5b2cb54c8",
+      "id": "iccher-sathe",
       "title": "Iccher Sathe",
       "slug": "iccher-sathe",
       "releaseDate": "2021-01-01",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/191/Iccher-Sathe-Bengali-2021-20241217231608-500x500.jpg",
       "artistIds": [
         "sabbir-h-howlader"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6522355a-c631-4d91-bdbe-e539e266a302"
+        "nusstudio"
       ],
       "tracklist": [
         {
@@ -5288,11 +5131,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "ba8676f8-1339-4664-9d6f-5c7fb8b99a63",
+      "id": "surta",
       "title": "Surta",
       "slug": "surta",
       "releaseDate": "2020-06-05",
-      "status": "Takedown",
       "coverArt": "https://c.saavncdn.com/897/Surta-A-Melody-Of-Love-CG-Song-Hindi-2020-20230825163336-150x150.jpg",
       "artistIds": [
         "anurag-mishra",
@@ -5300,7 +5142,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "08e8a3dd-b741-4084-894c-3a1eb9952668"
+        "karan-art-dmt"
       ],
       "tracklist": [
         {
@@ -5322,18 +5164,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "43dc2dbe-573f-4e85-b09c-8c5c33785eff",
+      "id": "the-noob-gamer",
       "title": "The Noob Gamer",
       "slug": "the-noob-gamer",
       "releaseDate": "2020-05-04",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/951/The-Noob-Gamer-Unknown-2020-20240807080724-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5354,18 +5195,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "90a8e97d-aab6-473e-96c5-d654b13d2c4a",
+      "id": "flsa-5-original-back-again",
       "title": "FLSA 5 (Original Back Again)",
       "slug": "flsa-5-original-back-again",
       "releaseDate": "2019-12-01",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/714/FLSA-5-Original-Back-Again-Unknown-2019-20230505050412-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5398,18 +5238,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "2b0ee5c4-3be8-400d-86c1-7d99d3ee04f0",
+      "id": "fl-studio-album-4",
       "title": "FL Studio Album 4",
       "slug": "fl-studio-album-4",
       "releaseDate": "2019-09-10",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/610/Fl-Studio-Album-4-Unknown-2019-20240417201110-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5438,11 +5277,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "b5791f75-9f35-41b2-b7de-94b76673d996",
+      "id": "motyachi-maal-ganapati-special-song",
       "title": "Motyachi Maal (Ganapati Special Song)",
       "slug": "motyachi-maal-ganapati-special-song",
       "releaseDate": "2019-09-02",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/057/Motyachi-Maal-Unknown-2019-20240702110619-500x500.jpg",
       "artistIds": [
         "aw",
@@ -5450,7 +5288,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5471,18 +5309,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "7caa5880-040e-4132-af60-e4a00d2a34e8",
+      "id": "dj-dangerous-jaanbaaz-bgm",
       "title": "DJ - Dangerous Jaanbaaz BGM",
       "slug": "dj-dangerous-jaanbaaz-bgm",
       "releaseDate": "2019-08-28",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/842/DJ-Dangerous-Jaanbaaz-BGM-Unknown-2020-20231017234856-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5499,18 +5336,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "1beeae8c-5162-47ea-a700-2d37974a39ba",
+      "id": "madness-of-music",
       "title": "Madness Of Music",
       "slug": "madness-of-music",
       "releaseDate": "2019-07-30",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/895/Madness-of-Music-Unknown-2019-20220427112852-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5535,18 +5371,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "65273fb4-a224-44e3-8f28-1ce4b82b3938",
+      "id": "out-of-the-mind",
       "title": "Out Of The Mind",
       "slug": "out-of-the-mind",
       "releaseDate": "2019-07-07",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/223/Out-Of-The-Mind-Unknown-2019-20220309042830-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5567,18 +5402,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "f04c51c5-8aa9-48b5-988b-e223a495caef",
+      "id": "instrumental-marathi-hits",
       "title": "Instrumental Marathi Hits",
       "slug": "instrumental-marathi-hits",
       "releaseDate": "2019-06-21",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/925/Instrumental-Marathi-Hits-Unknown-2019-20220507092007-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5603,18 +5437,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "c19f2ff5-1fb1-4b2a-8dfe-1828b3020a81",
+      "id": "flsa-mashup",
       "title": "FLSA Mashup",
       "slug": "flsa-mashup",
       "releaseDate": "2019-04-22",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/442/FLSA-Mashup-Unknown-2019-20220806041712-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5635,18 +5468,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "df21a9f8-3382-405a-b9c1-d2132d58666c",
+      "id": "fl-studio-album-3",
       "title": "FL Studio Album 3",
       "slug": "fl-studio-album-3",
       "releaseDate": "2018-10-29",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/448/FL-Studio-Album-3-Unknown-2018-20250108171150-500x500.jpg",
       "artistIds": [
         "aw"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5679,11 +5511,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "8d716665-a275-47d8-8dcd-9cd0f6fbe6bf",
+      "id": "tumse-milne",
       "title": "Tumse Milne",
       "slug": "tumse-milne",
       "releaseDate": "2018-09-27",
-      "status": "Live",
       "coverArt": "https://source.boomplaymusic.com/group10/M00/08/03/1ed09bd8212e40d88f6e4c8983f6e4c2_464_464.png",
       "artistIds": [
         "aw"
@@ -5692,7 +5523,7 @@ window.AW_CATALOGUE = {
         "anup-wasave"
       ],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5709,11 +5540,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "a340f25b-590c-4290-9b5d-fa01e6fa31a0",
+      "id": "dil-ne",
       "title": "Dil Ne",
       "slug": "dil-ne",
       "releaseDate": "2018-09-22",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/816/Dil-Ne-feat-Anup-Wasave-Instrumental--Unknown-2018-20220309042506-500x500.jpg",
       "artistIds": [
         "aw"
@@ -5722,7 +5552,7 @@ window.AW_CATALOGUE = {
         "anup-wasave"
       ],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5739,18 +5569,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "1b30477a-53b2-43b5-8540-df96c0f782b8",
+      "id": "music-maker-jam-album",
       "title": "Music Maker Jam Album",
       "slug": "music-maker-jam-album",
       "releaseDate": "2018-08-27",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/696/Music-Maker-Jam-Unknown-2018-20220309042833-500x500.jpg",
       "artistIds": [
         "anup-wasave"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5779,11 +5608,10 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "95fd2fca-7be3-4f67-b4fc-4b3eb6818d8c",
+      "id": "one-and-two-and-three-bgm-s-o-satyamurthy",
       "title": "One and Two and Three Bgm (S/O. Satyamurthy)",
       "slug": "one-and-two-and-three-bgm-s-o-satyamurthy",
       "releaseDate": "2018-05-27",
-      "status": "Live",
       "coverArt": "https://i.scdn.co/image/ab67616d0000b2739b9b5b922c25556ae4a34f91",
       "artistIds": [
         "aw",
@@ -5791,7 +5619,7 @@ window.AW_CATALOGUE = {
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5808,18 +5636,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "b2e92ce7-4e89-42d2-86f8-ff1d6fbfeba9",
+      "id": "fl-studio-album-2",
       "title": "FL Studio Album 2",
       "slug": "fl-studio-album-2",
       "releaseDate": "2018-05-25",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/799/Fl-Studio-Album-Vol-2-Unknown-2018-20250117015243-500x500.jpg",
       "artistIds": [
         "aw"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -5848,18 +5675,17 @@ window.AW_CATALOGUE = {
       ]
     },
     {
-      "id": "b090ddea-2a02-494d-b3e8-5298a7e80be4",
+      "id": "fl-studio-album",
       "title": "Fl Studio Album",
       "slug": "fl-studio-album",
       "releaseDate": "2018-04-27",
-      "status": "Live",
       "coverArt": "https://c.saavncdn.com/547/Fl-Studio-Album-Unknown-2018-20240607203713-500x500.jpg",
       "artistIds": [
         "aw"
       ],
       "featuredArtistIds": [],
       "labelIds": [
-        "6a1e8163-6d49-42b8-a9f6-6b0904dc7194"
+        "aw-musik"
       ],
       "tracklist": [
         {
@@ -6491,106 +6317,242 @@ window.AW_CATALOGUE = {
   ],
   "labels": [
     {
-      "id": "06d82715-9788-4f7c-912c-92eb2e720a07",
+      "id": "78-recordss",
       "name": "78 Recordss",
       "slug": "78-recordss",
       "logo": "https://yt3.googleusercontent.com/MX0QVCEdQiNAyM2cXp5z7d-l-YM1qytOPFRdmly9iOkLsSDRAfztskAMSl__XjrrCdJI0HEM=s160-c-k-c0x00ffffff-no-rj"
     },
     {
-      "id": "dee8ef21-0fbf-430b-b6e1-58a679b56357",
+      "id": "a-to-z-music",
       "name": "A To Z Music",
       "slug": "a-to-z-music",
       "logo": "https://yt3.ggpht.com/2N6lLFzYcti6BAsm6Pvr3u0rJnDhq7HxH7jYDM6dmaPTTmD_w4odP_3g3SnoeL4dzJrQPjso8LR_Fw=s800-c-fcrop64=1,00000000ffffffff-rw-nd-v1"
     },
     {
-      "id": "575c2cba-f068-42e3-8f5c-4c7e1f2e41aa",
+      "id": "aft-films",
       "name": "AFT Films",
       "slug": "aft-films",
       "logo": "https://yt3.ggpht.com/oirFDDFQIue90mLnMHaKuH8CepMu2IxqollsBkgwNwdjmcy4ESiZxYRgMVFynSgDn2MyK6eGhMqv=s800-c-fcrop64=1,00000000ffffffff-rw-nd-v1"
     },
     {
-      "id": "71cead8d-025a-4f4d-991a-c38f0045d17a",
+      "id": "ajinkya-creation",
       "name": "Ajinkya Creation",
       "slug": "ajinkya-creation",
       "logo": "https://yt3.ggpht.com/v5W3Wz5uvqu6B_nCxhXYoB6lZjeDxneYn2JS51dAG2Qi6gTJtJXUt9AssQ2B75uxTc14JPdLILXjlA=s800-c-fcrop64=1,00000000ffffffff-rw-nd-v1"
     },
     {
-      "id": "2beae131-2548-4772-944f-b9cef67e238a",
+      "id": "aryan-films",
       "name": "Aryan Films",
       "slug": "aryan-films",
       "logo": null
     },
     {
-      "id": "6a1e8163-6d49-42b8-a9f6-6b0904dc7194",
+      "id": "aw-musik",
       "name": "AW Musik",
       "slug": "aw-musik",
       "logo": "https://yt3.ggpht.com/JJDXF8VzG7uX8I0yFfF1kHG8YcpMTnNl5akNpD_ISUTgc6ahCbnBPX6g9GycP-8Ry09IXGeFelxx=s800-c-fcrop64=1,00000000ffffffff-rw-nd-v1"
     },
     {
-      "id": "f8e3b02a-f5cb-40b3-847a-b29086ed6b23",
+      "id": "creative-artpieces",
       "name": "Creative Artpieces",
       "slug": "creative-artpieces",
       "logo": null
     },
     {
-      "id": "8b63f39c-65ce-433b-bd7b-e79c20881293",
+      "id": "creatunes-records",
       "name": "Creatunes Records",
       "slug": "creatunes-records",
       "logo": "https://yt3.ggpht.com/jGwufhQaa28HAmIeublhGC9NnAi7KdByLjpFoW8BwCIpyg_P3vYzXswz8MabNIoMtWvhKM6Bqtx4MQ=s800-c-fcrop64=1,00000000ffffffff-rw-nd-v1"
     },
     {
-      "id": "315b4713-d7b1-4ce0-8ffc-b351ecb5c927",
+      "id": "dream-music-rinku",
       "name": "Dream Music Rinku",
       "slug": "dream-music-rinku",
       "logo": "https://yt3.ggpht.com/QYMahpDE115GuR1XRPr_JPBeVTLDuj_YzGOeJzwRpS9J6HmwB9tB_yeB19FO_VclyGIgGnNvA2oZmw8=s800-c-fcrop64=1,00000000ffffffff-rw-nd-v1"
     },
     {
-      "id": "a3a31e2c-e80e-4810-888f-6accdea87efe",
+      "id": "fv-digital",
       "name": "FV Digital",
       "slug": "fv-digital",
       "logo": null
     },
     {
-      "id": "08e8a3dd-b741-4084-894c-3a1eb9952668",
+      "id": "karan-art-dmt",
       "name": "Karan Art DMT",
       "slug": "karan-art-dmt",
       "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCg1jRp5QXnT3S1ogwMT8-ZYNlRj3DB4PJwg&s"
     },
     {
-      "id": "d9168911-d828-42f2-8360-0632a73e8a53",
+      "id": "music-cottage",
       "name": "Music Cottage",
       "slug": "music-cottage",
       "logo": "https://yt3.ggpht.com/ZqfvzljsqRcaZl7hW69Pnq8pPt_-12RYTSOGyeWix5vt_L91ZJVwowNfo5gakylGJGyjrStwnxCF1Q=s800-c-fcrop64=1,00000000ffffffff-rw-nd-v1"
     },
     {
-      "id": "6522355a-c631-4d91-bdbe-e539e266a302",
+      "id": "nusstudio",
       "name": "nusstudio",
       "slug": "nusstudio",
       "logo": "https://yt3.ggpht.com/N7pPXQnUkUTe49NK_utq-qTcyztmJIU8VdQc0i-ZEDvipo6qGAzzZqnhOPRdRIYFgC_j6TLvdUkB=s800-c-fcrop64=1,00000000ffffffff-rw-nd-v1"
     },
     {
-      "id": "d15a5880-6dab-40ec-bf92-177fcd325948",
+      "id": "razvi-naat-ghar",
       "name": "Razvi Naat Ghar",
       "slug": "razvi-naat-ghar",
       "logo": null
     },
     {
-      "id": "5cbd2ea9-8199-4b2a-b063-687c0af171a6",
+      "id": "sangi-music",
       "name": "Sangi Music",
       "slug": "sangi-music",
       "logo": "https://yt3.ggpht.com/q0dEBuA-JXtOYMdpqZBNwBL5xiV-Jen_ABLFIhh4YvPtqKQyKdTW81NLMtJe-gFdaZ4XFKboAPjf=s800-c-fcrop64=1,00000000ffffffff-rw-nd-v1"
     },
     {
-      "id": "d37755dd-3830-43b9-83b7-7644776fd9c2",
+      "id": "sanskar-music",
       "name": "Sanskar Music",
       "slug": "sanskar-music",
       "logo": "https://yt3.ggpht.com/0gx6OOOejAEcaApm5ltLT9CKTpUsbN0upmkJ3HKW2q6RviRQJeFS1Qb7nv4f0p1E0hOC_2a2dUwCJw=s800-c-fcrop64=1,00000000ffffffff-rw-nd-v1"
     },
     {
-      "id": "ff568aa5-489f-4cad-982c-b6f3efe8a5ad",
+      "id": "vc-recordz",
       "name": "VC Recordz",
       "slug": "vc-recordz",
       "logo": null
     }
+  ],
+  "liveArtistIds": [
+    "a-s-chani",
+    "aditya-ghaghat",
+    "ajay-rade",
+    "ajinkya-vahalkar",
+    "amandeep-aman",
+    "anil-jadhav",
+    "anil-sharma",
+    "anup-wasave",
+    "anurag-mishra",
+    "ashok-vahalkar",
+    "atul-kumbhar",
+    "atul-singh",
+    "aw",
+    "baban-jadhav",
+    "beat-birds",
+    "bhawi-kawde",
+    "bheema-bachkar",
+    "chaman-singh",
+    "chandrahas-baghel",
+    "devi-sri-prasad",
+    "dhaliwal",
+    "dinesh-varma",
+    "dj-farman",
+    "dj-shivarth",
+    "dz-chiks",
+    "f-sai",
+    "faisal-razvi",
+    "farhanvengers",
+    "farman-alam",
+    "fazlu-raheman",
+    "gopal-karande",
+    "gorav-sharma",
+    "gyandeep-bhoinkar",
+    "hamdan-markazi",
+    "hareshkhanderiya",
+    "hari-thakur",
+    "hrishikesh-satranj",
+    "hrithik-budar",
+    "igoravsharma",
+    "jasraj-gill",
+    "jugdeep-gill",
+    "jugtar-gill",
+    "kailash-pandey",
+    "karan-art-dmt",
+    "khagesh-jangde",
+    "kiran-gurav",
+    "lil-megh",
+    "lucas-deva",
+    "lucky-gamare",
+    "ly-hang",
+    "m-sai",
+    "mahak-ratre",
+    "mahendra-dike",
+    "mahesh-bhosale",
+    "manoj-kumbhar",
+    "meenakshi-shukla",
+    "mohsin-habib",
+    "mrbaloooch",
+    "mrfreasher",
+    "msk-prime",
+    "navvy-musik",
+    "neeraj-sagarvanshi",
+    "neha-kushwaha",
+    "nilesh-sitaram-bhuvad",
+    "ok-sinha",
+    "pankaj-d-ghanekar",
+    "pankaj-raja",
+    "pramod-senapati",
+    "prashant-kadam",
+    "prashant-rade",
+    "prashant-thakur",
+    "prince-sodhi",
+    "priyanshi-tiwari",
+    "pushpendra-sahu",
+    "raj-grow",
+    "raj-mohite",
+    "rajinder-raj",
+    "ravinder",
+    "rekha-ragini",
+    "rinku-pratap",
+    "rishabh-gangveer",
+    "rock-fusion",
+    "rohan-dingankar",
+    "rohit-ji",
+    "sabbir-h-howlader",
+    "sahil-razvii",
+    "sakshi-pawar",
+    "samarth-sunil-ghorpade",
+    "sambhaji-bua-tawde",
+    "samyak-santosh-jadhav",
+    "sanskar-balas",
+    "sarfaraz-ahmed",
+    "satyam-tandan",
+    "saurabh-devrukhkar",
+    "shailesh-suresh-bhuvad",
+    "shazim-razvi",
+    "shivam-soni",
+    "shravani-gursale",
+    "shrishti-bharati",
+    "shyam-khanderiya",
+    "sneha-kapoor",
+    "sujeet-kumar-sharma",
+    "sunil-dhruw",
+    "sunny-falai-wala",
+    "suraj-mahananda",
+    "toman-nishad",
+    "uday-jadhav",
+    "uday-shivram-jadhav",
+    "vedant-pawar",
+    "vidyashankar",
+    "vikas-dada-gudhekar",
+    "vilas-nivate",
+    "vilas-rahul",
+    "visva-chauhan",
+    "vivek-sahu"
+  ],
+  "liveLabelIds": [
+    "78-recordss",
+    "a-to-z-music",
+    "aft-films",
+    "ajinkya-creation",
+    "aryan-films",
+    "aw-musik",
+    "creative-artpieces",
+    "creatunes-records",
+    "dream-music-rinku",
+    "fv-digital",
+    "karan-art-dmt",
+    "music-cottage",
+    "nusstudio",
+    "razvi-naat-ghar",
+    "sangi-music",
+    "sanskar-music",
+    "vc-recordz"
   ]
 };
