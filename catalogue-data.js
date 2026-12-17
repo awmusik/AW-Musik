@@ -1,7 +1,7 @@
 // Public AW Musik catalogue data generated from approved public release metadata.
 // Source: public.releases (audio_release only), public.release_tracks, public.tracks
 // and public.release_contributors. No client/account/financial/private fields are included.
-// Refresh this file only after rechecking release status and public metadata.
+// Sanskar Music is the public website name mapped to the Backstage label Sanskar.b Music.
 window.AW_CATALOGUE = {
   "releases": [
     {
@@ -6582,8 +6582,8 @@ window.AW_CATALOGUE = {
     },
     {
       "id": "d37755dd-3830-43b9-83b7-7644776fd9c2",
-      "name": "Sanskar.b Music",
-      "slug": "sanskar-b-music",
+      "name": "Sanskar Music",
+      "slug": "sanskar-music",
       "logo": "https://yt3.ggpht.com/0gx6OOOejAEcaApm5ltLT9CKTpUsbN0upmkJ3HKW2q6RviRQJeFS1Qb7nv4f0p1E0hOC_2a2dUwCJw=s800-c-fcrop64=1,00000000ffffffff-rw-nd-v1"
     },
     {
