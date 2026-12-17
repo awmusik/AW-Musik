@@ -112,3 +112,34 @@
 @media (max-width: 600px) {
     .catalogue-release-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
 }
+
+
+.catalogue-gallery-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 22px 0 8px;
+}
+.catalogue-page-button {
+    min-width: 92px;
+    padding: 9px 16px;
+    border: 1px solid rgba(255,204,0,.5);
+    border-radius: 22px;
+    background: rgba(255,204,0,.08);
+    color: #ffdc66;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.catalogue-page-button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+.catalogue-page-status {
+    color: #d4eaff;
+    font-size: 13px;
+    min-width: 82px;
+    text-align: center;
+}
