@@ -402,40 +402,44 @@
         const tracks = (release.tracklist || []).map((track, index) =>
             '<li><span>' + escapeHTML(track.number || index + 1) + '</span>' + escapeHTML(track.name) + '</li>'
         ).join("");
-        const contributors = ["Artist", "Composer", "Lyricist"].map((role) => {
-            let values = (release.contributors || []).filter((item) => text(item.role).toLowerCase() === role.toLowerCase());
-            if (role === "Artist") {
-                const creditedArtistIds = new Set(releaseArtists(release).map((artist) => String(artist.id)));
-                const creditedArtistNames = new Set(releaseArtists(release).map((artist) => text(artist.name).toLowerCase()));
-                values = values.filter((item) => {
-                    if (item.artistId != null) return !creditedArtistIds.has(String(item.artistId));
-                    return !creditedArtistNames.has(text(item.name).toLowerCase());
-                });
+        const contributorPeople = new Map();
+        releaseArtists(release).forEach((person) => {
+            contributorPeople.set("id:" + String(person.id), person);
+        });
+        (release.contributors || []).forEach((item) => {
+            const person = item.artistId != null ? artistById(item.artistId) : null;
+            const name = person ? person.name : text(item.name).trim();
+            if (!name) return;
+            const key = person ? "id:" + String(person.id) : "name:" + name.toLocaleLowerCase();
+            if (!contributorPeople.has(key)) {
+                contributorPeople.set(key, person || { name, slug: item.slug || slugify(name) });
             }
-            if (!values.length) return "";
-            const names = values.map((item) => {
-                const person = item.artistId != null ? artistById(item.artistId) : null;
-                return person && artistHasLiveRelease(person) ? '<a href="' + entityLink("artists", person) + '">' + escapeHTML(person.name) + '</a>' :
-                    escapeHTML(item.name);
-            });
-            const heading = role === "Artist" ? "Artists Included or Contributed to This Release" :
-                role + "s Included or Contributed to This Release";
-            return '<section class="catalogue-related"><h2>' + heading + '</h2><p>' + [...new Set(names)].join(", ") + '</p></section>';
-        }).join("");
+        });
+        const contributorNames = [...contributorPeople.values()].sort(byName).map((person) =>
+            artistHasLiveRelease(person)
+                ? '<a href="' + entityLink("artists", person) + '">' + escapeHTML(person.name) + '</a>'
+                : escapeHTML(person.name)
+        );
+        const contributors = contributorNames.length
+            ? '<section class="catalogue-related"><h2>Contributors</h2><div class="catalogue-chip-list">' + contributorNames.join("") + '</div></section>'
+            : "";
         $("#catalogue-title").textContent = release.title;
-        $("#catalogue-description").textContent = [release.title, artists.map((item) => item.name).join(", "), "AW Musik catalogue"].filter(Boolean).join(" — ");
+        $("#catalogue-description").textContent = "";
+        $("#catalogue-description").hidden = true;
+        $("#catalogue-profile").classList.add("catalogue-release-hero");
         $("#catalogue-profile").innerHTML = (release.coverArt ? '<img class="catalogue-profile-image" src="' + escapeHTML(release.coverArt) + '" alt="' + escapeHTML(release.title) + ' cover art">' : "") +
-            '<div class="catalogue-profile-copy"><h1>' + escapeHTML(release.title) + '</h1>' +
-            (release.version ? '<p>' + escapeHTML(release.version) + '</p>' : "") +
-            '<p>' + artists.map((artist) => artistHasLiveRelease(artist)
+            '<div class="catalogue-profile-copy"><p class="catalogue-release-eyebrow">AW MUSIK RELEASE</p><h1>' + escapeHTML(release.title) + '</h1>' +
+            (artists.length ? '<p class="catalogue-release-artists">' + artists.map((artist) => artistHasLiveRelease(artist)
                 ? '<a href="' + entityLink("artists", artist) + '">' + escapeHTML(artist.name) + '</a>'
-                : escapeHTML(artist.name)).join(", ") + '</p>' +
-            labels.map((label) => '<p>' + (labelHasLiveRelease(label)
+                : escapeHTML(artist.name)).join(", ") + '</p>' : "") +
+            (labels.length ? '<p class="catalogue-release-label">' + labels.map((label) => labelHasLiveRelease(label)
                 ? '<a href="' + entityLink("labels", label) + '">' + escapeHTML(label.name) + '</a>'
-                : escapeHTML(label.name)) + '</p>').join("") +
-            (release.releaseDate ? '<p>Release Date: ' + escapeHTML(release.releaseDate) + '</p>' : "") +
-            '<p><a class="catalogue-chip" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=' + encodeURIComponent([release.title, ...artists.map((artist) => artist.name)].join(" ")) + '">Find This Release</a></p></div>';
+                : escapeHTML(label.name)).join(", ") + '</p>' : "") +
+            (release.releaseDate ? '<p class="catalogue-release-date">Release Date · ' + escapeHTML(release.releaseDate) + '</p>' : "") +
+            '<a class="catalogue-release-search" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=' + encodeURIComponent([release.title, ...artists.map((artist) => artist.name)].join(" ")) + '">Find This Release</a></div>';
         $("#catalogue-related").innerHTML = contributors;
+        $("#catalogue-profile").classList.remove("catalogue-release-hero");
+        $("#catalogue-description").hidden = false;
         $("#catalogue-results").innerHTML = tracks
             ? '<section class="catalogue-related"><h2>Tracklist</h2><ol class="catalogue-tracklist">' + tracks + '</ol></section>'
             : "";
