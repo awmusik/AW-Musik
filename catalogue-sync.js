@@ -5,7 +5,7 @@
   const clean = v => String(v == null ? "" : v).trim();
   const norm = v => clean(v).toLocaleLowerCase().replace(/[^a-z0-9]+/g, "");
   const slugify = v => clean(v).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "catalogue-item";
-  function artistNames(r) {
+  function splitArtistNames(value) { return clean(value).split(/\\s*(?:,|&|\\band\\b)\\s*/i).filter(Boolean); }\n  function artistKey(value) { return splitArtistNames(value).map(norm).sort().join("|"); }\n  function artistNames(r) {
     const map = new Map((data.artists || []).map(x => [String(x.id), x.name]));
     return [...new Set([...(r.artistIds || []), ...(r.featuredArtistIds || [])].map(id => map.get(String(id))).filter(Boolean))];
   }
@@ -38,7 +38,7 @@
   function mergeRelease(remote) {
     const artists = clean(remote.artist).split(/\s*,\s*/).filter(Boolean).map(resolveArtist);
     const label = remote.label ? resolveLabel(remote.label) : null;
-    let existing = data.releases.find(x => keyOf(x.title, artistNames(x).join(", "), x.releaseDate) === keyOf(remote.title, remote.artist, remote.releaseDate));
+    let existing = data.releases.find(x => keyOf(x.title, artistKey(artistNames(x).join(", ")), x.releaseDate) === keyOf(remote.title, artistKey(remote.artist), remote.releaseDate));
     if (!existing) {
       const matches = data.releases.filter(x => norm(x.title) === norm(remote.title) && norm(artistNames(x).join(", ")) === norm(remote.artist));
       if (matches.length === 1) existing = matches[0];
