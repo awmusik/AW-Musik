@@ -461,7 +461,7 @@
             '<li><span>' + escapeHTML(track.number || index + 1) + '</span>' + escapeHTML(track.name) + '</li>'
         ).join("");
         const roleGroups = new Map();
-        (release.contributors || []).forEach((item) => {
+        (release.creditsSynced ? (release.contributors || []) : []).forEach((item) => {
             const person = item.artistId != null ? artistById(item.artistId) : null;
             const name = person ? person.name : text(item.name).trim();
             const roles = Array.isArray(item.roles) ? item.roles : (item.role ? [item.role] : []);
