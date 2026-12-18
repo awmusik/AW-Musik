@@ -571,5 +571,7 @@
         }
     }
 
-    document.addEventListener("DOMContentLoaded", function () {\n        Promise.resolve(window.AW_CATALOGUE_READY).then(render);\n    });
+    document.addEventListener("DOMContentLoaded", function () {
+        Promise.resolve(window.AW_CATALOGUE_READY).then(render);
+    });
 })();
