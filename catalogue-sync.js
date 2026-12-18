@@ -52,7 +52,8 @@
       if (artists.length) { existing.artistIds = artists.map(x => x.id); existing.featuredArtistIds = []; }
       if (label) existing.labelIds = [label.id];
       if (tracklist.length) existing.tracklist = tracklist;
-      existing.contributors = contributors;\n      existing.creditsSynced = true;
+      existing.contributors = contributors;
+      existing.creditsSynced = true;
       return;
     }
     const base = slugify(remote.title + "-" + remote.artist); let slug = base, n = 2;
