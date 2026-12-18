@@ -460,32 +460,58 @@
         const tracks = (release.tracklist || []).map((track, index) =>
             '<li><span>' + escapeHTML(track.number || index + 1) + '</span>' + escapeHTML(track.name) + '</li>'
         ).join("");
-        const contributorPeople = new Map();
-        const contributorNamesSeen = new Set();
-        releaseArtists(release).forEach((person) => {
-            const nameKey = text(person.name).trim().toLocaleLowerCase();
-            if (!nameKey || contributorNamesSeen.has(nameKey)) return;
-            contributorNamesSeen.add(nameKey);
-            contributorPeople.set("name:" + nameKey, person);
-        });
+        const roleGroups = new Map();
         (release.contributors || []).forEach((item) => {
             const person = item.artistId != null ? artistById(item.artistId) : null;
             const name = person ? person.name : text(item.name).trim();
-            if (!name) return;
-            const nameKey = name.toLocaleLowerCase();
-            if (!contributorNamesSeen.has(nameKey)) {
-                contributorNamesSeen.add(nameKey);
-                contributorPeople.set("name:" + nameKey, person || { name, slug: item.slug || slugify(name) });
-            }
+            const roles = Array.isArray(item.roles) ? item.roles : (item.role ? [item.role] : []);
+            roles.forEach((role) => {
+                const cleanRole = text(role).trim();
+                if (!cleanRole || !name) return;
+                if (!roleGroups.has(cleanRole)) roleGroups.set(cleanRole, new Set());
+                roleGroups.get(cleanRole).add(name);
+            });
         });
-        const contributorNames = [...contributorPeople.values()].sort(byName).map((person) =>
-            artistHasLiveRelease(person)
-                ? '<a class="catalogue-chip" href="' + entityLink("artists", person) + '">' + escapeHTML(person.name) + '</a>'
-                : '<span class="catalogue-chip">' + escapeHTML(person.name) + '</span>'
-        );
-        const contributors = contributorNames.length
-            ? '<section class="catalogue-related"><h2>Contributors</h2><div class="catalogue-chip-list">' + contributorNames.join("") + '</div></section>'
-            : "";
+        const roleOrder = ["Composer", "Lyricist", "Producer", "Arranger"];
+        const orderedRoles = [...roleGroups.keys()].sort((a, b) => {
+            const ai = roleOrder.indexOf(a), bi = roleOrder.indexOf(b);
+            return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi) || a.localeCompare(b);
+        });
+        let contributors = "";
+        if (orderedRoles.length) {
+            const creditRows = orderedRoles.map((role) =>
+                '<span class="catalogue-chip"><strong>' + escapeHTML(role) + ':</strong> ' +
+                [...roleGroups.get(role)].sort().map(escapeHTML).join(", ") + '</span>'
+            );
+            contributors = '<section class="catalogue-related"><h2>Credits</h2><div class="catalogue-chip-list">' + creditRows.join("") + '</div></section>';
+        } else {
+            const contributorPeople = new Map();
+            const contributorNamesSeen = new Set();
+            releaseArtists(release).forEach((person) => {
+                const nameKey = text(person.name).trim().toLocaleLowerCase();
+                if (!nameKey || contributorNamesSeen.has(nameKey)) return;
+                contributorNamesSeen.add(nameKey);
+                contributorPeople.set("name:" + nameKey, person);
+            });
+            (release.contributors || []).forEach((item) => {
+                const person = item.artistId != null ? artistById(item.artistId) : null;
+                const name = person ? person.name : text(item.name).trim();
+                if (!name) return;
+                const nameKey = name.toLocaleLowerCase();
+                if (!contributorNamesSeen.has(nameKey)) {
+                    contributorNamesSeen.add(nameKey);
+                    contributorPeople.set("name:" + nameKey, person || { name, slug: item.slug || slugify(name) });
+                }
+            });
+            const contributorNames = [...contributorPeople.values()].sort(byName).map((person) =>
+                artistHasLiveRelease(person)
+                    ? '<a class="catalogue-chip" href="' + entityLink("artists", person) + '">' + escapeHTML(person.name) + '</a>'
+                    : '<span class="catalogue-chip">' + escapeHTML(person.name) + '</span>'
+            );
+            contributors = contributorNames.length
+                ? '<section class="catalogue-related"><h2>Contributors</h2><div class="catalogue-chip-list">' + contributorNames.join("") + '</div></section>'
+                : "";
+        }
         $("#catalogue-title").textContent = release.title;
         $("#catalogue-description").textContent = "";
         $("#catalogue-description").hidden = true;
@@ -545,5 +571,5 @@
         }
     }
 
-    document.addEventListener("DOMContentLoaded", render);
+    document.addEventListener("DOMContentLoaded", function () {\n        Promise.resolve(window.AW_CATALOGUE_READY).then(render);\n    });
 })();
