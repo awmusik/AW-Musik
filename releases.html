@@ -415,7 +415,7 @@
     ];
 
     const galleryContainer = document.getElementById("galleryContainer");
-    const catalogueReleases = (window.AW_CATALOGUE && Array.isArray(window.AW_CATALOGUE.releases))
+    let catalogueReleases = (window.AW_CATALOGUE && Array.isArray(window.AW_CATALOGUE.releases))
         ? window.AW_CATALOGUE.releases : [];
 
     // Cover URLs in the original gallery are retained as historical fallbacks.
@@ -433,13 +433,18 @@
         }
     }
 
-    const releaseByCover = new Map();
-    catalogueReleases.forEach(release => {
-        if (!release.coverArt) return;
-        const key = normalizeCoverUrl(release.coverArt);
-        if (!releaseByCover.has(key)) releaseByCover.set(key, []);
-        releaseByCover.get(key).push(release);
-    });
+    let releaseByCover = new Map();
+    function prepareCatalogueData() {
+        catalogueReleases = (window.AW_CATALOGUE && Array.isArray(window.AW_CATALOGUE.releases))
+            ? window.AW_CATALOGUE.releases : [];
+        releaseByCover = new Map();
+        catalogueReleases.forEach(release => {
+            if (!release.coverArt) return;
+            const key = normalizeCoverUrl(release.coverArt);
+            if (!releaseByCover.has(key)) releaseByCover.set(key, []);
+            releaseByCover.get(key).push(release);
+        });
+    }
 
     function findSupabaseRelease(coverUrl) {
         const key = normalizeCoverUrl(coverUrl);
@@ -492,11 +497,7 @@
         return addCatalogueOnlyReleases(entries, category);
     }
 
-    const galleryEntries = {
-        album: buildGalleryEntries(albums, "album"),
-        single: buildGalleryEntries(singles, "single"),
-        client: buildGalleryEntries(clients, "client")
-    };
+    let galleryEntries;
 
     function createGalleryItems(entries, type) {
         return entries.map(item => {
@@ -562,7 +563,14 @@
         navLinks.classList.toggle('active');
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
+        await Promise.resolve(window.AW_CATALOGUE_READY);
+        prepareCatalogueData();
+        galleryEntries = {
+            album: buildGalleryEntries(albums, "album"),
+            single: buildGalleryEntries(singles, "single"),
+            client: buildGalleryEntries(clients, "client")
+        };
         renderGallery();
         updateImageCounters();
     });
