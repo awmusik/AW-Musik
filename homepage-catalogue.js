@@ -55,3 +55,10 @@
         render(clientGrid, clientReleases);
     };
 })();
+
+// Re-render homepage cards once the live Backstage snapshot has merged.
+document.addEventListener("DOMContentLoaded", function () {
+    Promise.resolve(window.AW_CATALOGUE_READY).then(function () {
+        if (typeof window.renderReleases === "function") window.renderReleases();
+    });
+});
