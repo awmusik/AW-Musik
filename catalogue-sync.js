@@ -38,7 +38,7 @@
   }
   const keyOf = (title, artist, date) => norm(title) + "|" + norm(artist) + "|" + clean(date);
   function mergeRelease(remote) {
-    const artists = clean(remote.artist).split(/\s*,\s*/).filter(Boolean).map(resolveArtist);
+    const artists = splitArtistNames(remote.artist).map(resolveArtist);
     const label = remote.label ? resolveLabel(remote.label) : null;
     let existing = data.releases.find(x => keyOf(x.title, artistKey(artistNames(x).join(", ")), x.releaseDate) === keyOf(remote.title, artistKey(remote.artist), remote.releaseDate));
     if (!existing) {
