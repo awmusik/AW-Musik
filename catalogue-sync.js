@@ -1,0 +1,70 @@
+/* Fetches approved public Backstage metadata and merges it with the preserved website snapshot. */
+(function () {
+  "use strict";
+  const data = window.AW_CATALOGUE || (window.AW_CATALOGUE = { releases: [], artists: [], labels: [], liveArtistIds: [], liveLabelIds: [] });
+  const clean = v => String(v == null ? "" : v).trim();
+  const norm = v => clean(v).toLocaleLowerCase().replace(/[^a-z0-9]+/g, "");
+  const slugify = v => clean(v).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "catalogue-item";
+  function artistNames(r) {
+    const map = new Map((data.artists || []).map(x => [String(x.id), x.name]));
+    return [...new Set([...(r.artistIds || []), ...(r.featuredArtistIds || [])].map(id => map.get(String(id))).filter(Boolean))];
+  }
+  function resolveArtist(name) {
+    let item = (data.artists || []).find(x => norm(x.name) === norm(name));
+    if (!item) {
+      const base = slugify(name); let id = base, n = 2;
+      while ((data.artists || []).some(x => String(x.id) === id)) id = base + "-" + n++;
+      item = { id, name: clean(name), slug: id }; data.artists = data.artists || []; data.artists.push(item);
+    }
+    data.liveArtistIds = data.liveArtistIds || [];
+    if (!data.liveArtistIds.includes(String(item.id))) data.liveArtistIds.push(String(item.id));
+    return item;
+  }
+  function resolveLabel(name) {
+    const aliases = { sanskarbmusic: "sanskarmusic" };
+    const key = aliases[norm(name)] || norm(name);
+    let item = (data.labels || []).find(x => norm(x.name) === key ||
+      (key === "sangimusic" && ["creativeartpieces", "creatunesrecords"].includes(norm(x.name))));
+    if (!item) {
+      const base = slugify(name); let id = base, n = 2;
+      while ((data.labels || []).some(x => String(x.id) === id)) id = base + "-" + n++;
+      item = { id, name: clean(name), slug: id, logo: null }; data.labels = data.labels || []; data.labels.push(item);
+    }
+    data.liveLabelIds = data.liveLabelIds || [];
+    if (!data.liveLabelIds.includes(String(item.id))) data.liveLabelIds.push(String(item.id));
+    return item;
+  }
+  const keyOf = (title, artist, date) => norm(title) + "|" + norm(artist) + "|" + clean(date);
+  function mergeRelease(remote) {
+    const artists = clean(remote.artist).split(/\s*,\s*/).filter(Boolean).map(resolveArtist);
+    const label = remote.label ? resolveLabel(remote.label) : null;
+    let existing = data.releases.find(x => keyOf(x.title, artistNames(x).join(", "), x.releaseDate) === keyOf(remote.title, remote.artist, remote.releaseDate));
+    if (!existing) {
+      const matches = data.releases.filter(x => norm(x.title) === norm(remote.title) && norm(artistNames(x).join(", ")) === norm(remote.artist));
+      if (matches.length === 1) existing = matches[0];
+    }
+    const tracklist = (remote.tracks || []).map(t => ({ number: Number(t.number) || 1, name: clean(t.title) })).filter(t => t.name);
+    const contributors = (remote.contributors || []).filter(x => clean(x.name)).map(x => ({ name: clean(x.name), roles: [...new Set((x.roles || []).map(clean).filter(Boolean))] }));
+    if (existing) {
+      existing.title = remote.title || existing.title;
+      existing.releaseDate = remote.releaseDate || existing.releaseDate;
+      existing.coverArt = remote.coverArt || existing.coverArt;
+      if (artists.length) { existing.artistIds = artists.map(x => x.id); existing.featuredArtistIds = []; }
+      if (label) existing.labelIds = [label.id];
+      if (tracklist.length) existing.tracklist = tracklist;
+      existing.contributors = contributors;
+      return;
+    }
+    const base = slugify(remote.title + "-" + remote.artist); let slug = base, n = 2;
+    while (data.releases.some(x => x.slug === slug)) slug = base + "-" + n++;
+    data.releases.push({ id: slug, slug, title: clean(remote.title), releaseDate: remote.releaseDate || null, coverArt: remote.coverArt || null, artistIds: artists.map(x => x.id), featuredArtistIds: [], labelIds: label ? [label.id] : [], tracklist, contributors });
+  }
+  window.AW_CATALOGUE_READY = fetch("/api/catalogue", { method: "GET", headers: { Accept: "application/json" }, credentials: "same-origin" })
+    .then(r => { if (!r.ok) throw new Error("Catalogue API unavailable"); return r.json(); })
+    .then(payload => {
+      if (!payload || !Array.isArray(payload.releases)) throw new Error("Invalid catalogue payload");
+      payload.releases.forEach(mergeRelease);
+      data.releases.sort((a, b) => clean(b.releaseDate).localeCompare(clean(a.releaseDate)));
+      return data;
+    }).catch(() => data);
+})();
