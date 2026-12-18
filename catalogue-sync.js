@@ -52,12 +52,12 @@
       if (artists.length) { existing.artistIds = artists.map(x => x.id); existing.featuredArtistIds = []; }
       if (label) existing.labelIds = [label.id];
       if (tracklist.length) existing.tracklist = tracklist;
-      existing.contributors = contributors;
+      existing.contributors = contributors;\n      existing.creditsSynced = true;
       return;
     }
     const base = slugify(remote.title + "-" + remote.artist); let slug = base, n = 2;
     while (data.releases.some(x => x.slug === slug)) slug = base + "-" + n++;
-    data.releases.push({ id: slug, slug, title: clean(remote.title), releaseDate: remote.releaseDate || null, coverArt: remote.coverArt || null, artistIds: artists.map(x => x.id), featuredArtistIds: [], labelIds: label ? [label.id] : [], tracklist, contributors });
+    data.releases.push({ id: slug, slug, title: clean(remote.title), releaseDate: remote.releaseDate || null, coverArt: remote.coverArt || null, artistIds: artists.map(x => x.id), featuredArtistIds: [], labelIds: label ? [label.id] : [], tracklist, contributors, creditsSynced: true });
   }
   window.AW_CATALOGUE_READY = fetch("/api/catalogue", { method: "GET", headers: { Accept: "application/json" }, credentials: "same-origin" })
     .then(r => { if (!r.ok) throw new Error("Catalogue API unavailable"); return r.json(); })
