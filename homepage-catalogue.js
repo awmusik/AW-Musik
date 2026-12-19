@@ -37,6 +37,19 @@
             String(b.releaseDate || "").localeCompare(String(a.releaseDate || ""))
         );
 
+        // Collapse static/API copies of the same release before selecting the
+        // latest cards. Primary artist IDs avoid treating featured credits as a new release.
+        const releaseIdentity = release => [
+            String(release.title || "").trim().toLocaleLowerCase().replace(/[^a-z0-9]+/g, ""),
+            [...(release.artistIds || [])].map(String).sort().join(","),
+            String(release.releaseDate || "")
+        ].join("|");
+        const uniqueSorted = [...new Map(sorted.map(release => [releaseIdentity(release), release])).values()];
+        const awLabelIds = new Set((catalogue.labels || [])
+            .filter(label => String(label.name || "").trim().toLocaleLowerCase() === "aw musik")
+            .map(label => String(label.id)));
+        const isAwMusikRelease = release => (release.labelIds || []).some(id => awLabelIds.has(String(id)));
+
         const artistNames = (release) => [...new Set([
             ...(release.artistIds || []), ...(release.featuredArtistIds || [])
         ].map((id) => artists.get(String(id))).filter(Boolean))];
@@ -46,8 +59,8 @@
             return labels.get(canonical);
         }).filter(Boolean))];
 
-        const awReleases = sorted.filter((release) => (release.labelIds || []).includes("aw-musik")).slice(0, 4);
-        const clientReleases = sorted.filter((release) => !(release.labelIds || []).includes("aw-musik")).slice(0, 4);
+        const awReleases = uniqueSorted.filter(isAwMusikRelease).slice(0, 4);
+        const clientReleases = uniqueSorted.filter((release) => !isAwMusikRelease(release)).slice(0, 4);
 
         const render = (grid, releases) => {
             if (!grid) return;
