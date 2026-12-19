@@ -484,7 +484,20 @@
         additions.forEach(release => {
             const key = normalizeCoverUrl(release.coverArt);
             if (release.coverArt && representedCovers.has(key)) return;
-            existingEntries.push({ cover: release.coverArt || "", release });
+
+            const entry = { cover: release.coverArt || "", release };
+            const releaseDate = String(release.releaseDate || "");
+            // Keep catalogue-only entries in their real chronological position.
+            // Historical cards without matched metadata remain in their existing order.
+            const insertAt = releaseDate
+                ? existingEntries.findIndex(item => {
+                    const existingDate = String(item.release && item.release.releaseDate || "");
+                    return existingDate && existingDate > releaseDate;
+                })
+                : -1;
+            if (insertAt >= 0) existingEntries.splice(insertAt, 0, entry);
+            else existingEntries.push(entry);
+
             if (release.coverArt) representedCovers.add(key);
             representedSlugs.add(release.slug);
         });
