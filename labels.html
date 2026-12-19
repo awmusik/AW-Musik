@@ -50,6 +50,11 @@
         }
 
         .label-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 230px;
             background: rgba(0, 0, 0, 0.4);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 12px;
@@ -75,7 +80,51 @@
             background-color: #fff;
         }
 
+        .label-logo,
+        .label-logo-placeholder {
+            width: 80px;
+            height: 80px;
+            flex: 0 0 80px;
+            margin-bottom: 15px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background-color: #fff;
+        }
+
+        .label-logo-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            color: #fff;
+            background: linear-gradient(145deg, #142b52, #2877b8 55%, #10213f);
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            overflow-wrap: anywhere;
+            box-shadow: inset 0 0 0 3px rgba(255,255,255,.08);
+        }
+
+        .label-logo-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 0;
+            margin-bottom: 15px;
+        }
+
+        .label-logo-link .label-logo,
+        .label-logo-link .label-logo-placeholder {
+            margin-bottom: 0;
+        }
+
         .label-name {
+            min-height: 2.8em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 1.2em;
             margin-bottom: 20px;
             font-weight: bold;
@@ -85,6 +134,8 @@
         }
 
         .platform-links {
+            min-height: 32px;
+            width: 100%;
             display: flex;
             justify-content: center;
             gap: 15px;
@@ -223,17 +274,6 @@
                     <a href="https://gaana.com/music-label/music-cottage-1" target="_blank"><img src="https://img.icons8.com/?size=512&id=CB8RecJzLKk2&format=png" alt="Gaana"></a>
                 </div>
             </div>
-
-            <!-- 8. Creatunes Records -->
-            <div class="label-card">
-                <img src="https://yt3.ggpht.com/jGwufhQaa28HAmIeublhGC9NnAi7KdByLjpFoW8BwCIpyg_P3vYzXswz8MabNIoMtWvhKM6Bqtx4MQ=s800-c-fcrop64=1,00000000ffffffff-rw-nd-v1" alt="Creatunes Records" class="label-logo">
-                <div class="label-name">Creatunes Records</div>
-                <div class="platform-links">
-                    <a href="https://www.jiosaavn.com/label/creatunes-records-albums/wcftPUjs4O4_" target="_blank"><img src="https://play-lh.googleusercontent.com/gUR8xEKvCngapSZGkZUgoNETAYuhhkCr0Npza-lPSjbRCM55zdS0SK_KxBj1tg2RoQ" alt="JioSaavn"></a>
-                    <a href="https://gaana.com/music-label/creatunes-records-1" target="_blank"><img src="https://img.icons8.com/?size=512&id=CB8RecJzLKk2&format=png" alt="Gaana"></a>
-                </div>
-            </div>
-
             <!-- 9. Ajinkya Creation -->
             <div class="label-card">
                 <img src="https://yt3.ggpht.com/v5W3Wz5uvqu6B_nCxhXYoB6lZjeDxneYn2JS51dAG2Qi6gTJtJXUt9AssQ2B75uxTc14JPdLILXjlA=s800-c-fcrop64=1,00000000ffffffff-rw-nd-v1" alt="Ajinkya Creation" class="label-logo">
@@ -294,13 +334,29 @@
                     <a href="https://www.jiosaavn.com/label/78-recordss-albums/Bljc5aJZubA_" target="_blank"><img src="https://play-lh.googleusercontent.com/gUR8xEKvCngapSZGkZUgoNETAYuhhkCr0Npza-lPSjbRCM55zdS0SK_KxBj1tg2RoQ" alt="JioSaavn"></a>
                 </div>
             </div>
+            <!-- S4B Recordz: text-only identity; no official logo supplied. -->
+            <div class="label-card">
+                <div class="label-name">S4B Recordz</div>
+                <p class="label-description">Affiliated Label</p>
+            </div>
         </div>
     </div>
+
+        <section id="public-label-profiles" class="catalogue-page" hidden>
+            <h2 id="catalogue-title">Distributed Labels</h2>
+            <p id="catalogue-description" class="catalogue-description">Explore labels in the public catalogue.</p>
+            <div id="catalogue-results" class="catalogue-grid"></div>
+        </section>
 
     <div id="site-footer"></div>
 </div>
 
-<script src="script.js"></script>
+<link rel="stylesheet" href="/catalogue-template.css">
+<script src="/script.js"></script>
+<script src="/catalogue-data.js"></script>
+<script src="/catalogue-sync.js"></script>
+<script src="/catalogue.js"></script>
+<script src="/labels-platforms.js" defer></script>
 
 </body>
 </html>

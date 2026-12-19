@@ -105,8 +105,46 @@
             border-radius: 10px;
         }
 
-        .hidden {
+.hidden {
             display: none;
+        }
+
+        .gallery-pagination {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin: 28px auto 12px;
+            max-width: 100%;
+        }
+
+        .gallery-pagination button {
+            min-width: 38px;
+            padding: 9px 12px;
+            border: 1px solid rgba(117, 213, 255, .35);
+            border-radius: 7px;
+            background: #202635;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .gallery-pagination button.active {
+            background: linear-gradient(135deg, #003d80, #0056b3);
+            border-color: #75d5ff;
+        }
+
+        .gallery-pagination button:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        .gallery-page-status {
+            flex-basis: 100%;
+            color: #a8e4ff;
+            font-size: 13px;
+            margin-top: 5px;
         }
 
         /* Logo sizing inside navbar */
@@ -151,7 +189,7 @@
             <div class="btn-group">
                 <button class="btn active" onclick="filterItems('album', event)">Albums (<span id="albumCount"></span>)</button>
                 <button class="btn" onclick="filterItems('single', event)">Singles (<span id="singleCount"></span>)</button>
-                <button class="btn" onclick="filterItems('client', event)">Client Content (<span id="clientCount"></span>)</button>
+                <button class="btn" onclick="filterItems('client', event)">Clients (<span id="clientCount"></span>)</button>
             </div>
             <div id="totalCount" style="font-size: 16px; color: #a8e4ff; font-weight: 600; margin-top: 5px;">
                 Total Releases: <span id="totalImageCount">0</span>
@@ -159,8 +197,10 @@
         </div>
         
         <div class="gallery" id="galleryContainer">
-            <!-- Dynamic Grid Items -->
+            <!-- Existing historical gallery is intentionally preserved. -->
         </div>
+        <nav class="gallery-pagination" id="galleryPagination" aria-label="Release gallery pages"></nav>
+
     </div>
 
     <!-- Footer -->
@@ -169,7 +209,9 @@
 </div>
 
 <!-- Yeh line add karni hai releases.html me -->
-<script src="script.js"></script>
+<script src="/script.js"></script>
+<script src="/catalogue-data.js"></script>
+<script src="/catalogue-sync.js"></script>
 
 <script>
     const albums = [
@@ -412,47 +454,217 @@
     ];
 
     const galleryContainer = document.getElementById("galleryContainer");
+    const galleryFallbackStyle = document.createElement("style");
+    galleryFallbackStyle.textContent = ".gallery-cover-placeholder{width:100%;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;padding:12px;background:linear-gradient(145deg,#171923,#292d3b);color:#aeb7c8;text-align:center;font-size:11px;letter-spacing:.08em;font-weight:700}.gallery-cover-icon{font-size:34px;color:#75d5ff}";
+    document.head.appendChild(galleryFallbackStyle);
+    let catalogueReleases = (window.AW_CATALOGUE && Array.isArray(window.AW_CATALOGUE.releases))
+        ? window.AW_CATALOGUE.releases : [];
 
-    function createGalleryItems(list, type) {
-        return list.map(url => {
+    // Cover URLs in the original gallery are retained as historical fallbacks.
+    // Where a matching approved public Supabase catalogue record exists, use its
+    // canonical cover URL and release slug instead.
+    function normalizeCoverUrl(rawUrl) {
+        try {
+            const url = new URL(rawUrl);
+            url.search = "";
+            url.hash = "";
+            url.pathname = url.pathname.replace(/-\d+x\d+(?=\.(?:jpe?g|png|webp)$)/i, "");
+            return url.origin.toLowerCase() + url.pathname;
+        } catch (_) {
+            return String(rawUrl || "").trim();
+        }
+    }
+
+    let releaseByCover = new Map();
+    function prepareCatalogueData() {
+        catalogueReleases = (window.AW_CATALOGUE && Array.isArray(window.AW_CATALOGUE.releases))
+            ? window.AW_CATALOGUE.releases : [];
+        releaseByCover = new Map();
+        catalogueReleases.forEach(release => {
+            if (!release.coverArt) return;
+            const key = normalizeCoverUrl(release.coverArt);
+            if (!releaseByCover.has(key)) releaseByCover.set(key, []);
+            releaseByCover.get(key).push(release);
+        });
+    }
+
+    function findSupabaseRelease(coverUrl) {
+        const key = normalizeCoverUrl(coverUrl);
+        const candidates = releaseByCover.get(key) || [];
+        if (candidates.length) {
+            // Prefer the API-confirmed record when static and synced copies share artwork.
+            return candidates.find(item => item.hasBackstageMetadata === true) || candidates[0];
+        }
+
+        // The historic Surta gallery URL and the stored Supabase image use
+        // different image-size suffixes; this stable asset path identifies it.
+        if (String(coverUrl).includes("/897/Surta-A-Melody-Of-Love-")) {
+            return catalogueReleases.find(item => item.slug === "surta") || null;
+        }
+        return null;
+    }
+
+    function addCatalogueOnlyReleases(existingEntries, category) {
+        const representedSlugs = new Set(existingEntries.map(item => item.release && item.release.slug).filter(Boolean));
+        const representedCovers = new Set(existingEntries.map(item => normalizeCoverUrl(item.cover)));
+        const awLabel = "aw-musik";
+        const additions = catalogueReleases
+            .filter(release => {
+                if (release.hasBackstageMetadata !== true || representedSlugs.has(release.slug)) return false;
+                const isAwMusik = (release.labelIds || []).includes(awLabel);
+                const releaseCategory = isAwMusik
+                    ? ((release.tracklist || []).length > 1 ? "album" : "single")
+                    : "client";
+                const hasCover = Boolean(release.coverArt);
+                return releaseCategory === category && (!hasCover || !representedCovers.has(normalizeCoverUrl(release.coverArt)));
+            })
+            .sort((a, b) => String(a.releaseDate || "").localeCompare(String(b.releaseDate || "")));
+
+        additions.forEach(release => {
+            const key = normalizeCoverUrl(release.coverArt);
+            if (release.coverArt && representedCovers.has(key)) return;
+
+            const entry = { cover: release.coverArt || "", release };
+            const releaseDate = String(release.releaseDate || "");
+            // Keep catalogue-only entries in their real chronological position.
+            // Historical cards without matched metadata remain in their existing order.
+            const insertAt = releaseDate
+                ? existingEntries.findIndex(item => {
+                    const existingDate = String(item.release && item.release.releaseDate || "");
+                    return existingDate && existingDate > releaseDate;
+                })
+                : -1;
+            if (insertAt >= 0) existingEntries.splice(insertAt, 0, entry);
+            else existingEntries.push(entry);
+
+            if (release.coverArt) representedCovers.add(key);
+            representedSlugs.add(release.slug);
+        });
+        return existingEntries;
+    }
+
+    function buildGalleryEntries(hardcodedCovers, category) {
+        const seenCovers = new Set();
+        const entries = [];
+        hardcodedCovers.forEach(cover => {
+            const key = normalizeCoverUrl(cover);
+            if (seenCovers.has(key)) return;
+            seenCovers.add(key);
+            const release = findSupabaseRelease(cover);
+            entries.push({ cover: release && release.coverArt ? release.coverArt : cover, release });
+        });
+        return addCatalogueOnlyReleases(entries, category);
+    }
+
+    let galleryEntries;
+
+    function createGalleryItems(entries, type) {
+        return entries.map(item => {
             const div = document.createElement("div");
-            div.className = `gallery-item ${type} ${type !== 'album' ? 'hidden' : ''}`;
-            div.innerHTML = `<img src="${url}" alt="${type} release">`;
+            div.className = `gallery-item ${type}`;
+            const image = document.createElement("img");
+            let visual = image;
+            image.alt = type + " release cover art";
+            image.loading = "lazy";
+            image.decoding = "async";
+            const makeCoverPlaceholder = () => {
+                const placeholder = document.createElement("div");
+                placeholder.className = "gallery-cover-placeholder";
+                placeholder.innerHTML = '<span class="gallery-cover-icon">♪</span><span>COVER ART NOT FOUND</span>';
+                return placeholder;
+            };
+            if (item.cover) {
+                image.src = item.cover;
+                image.addEventListener("error", () => image.replaceWith(makeCoverPlaceholder()), { once: true });
+            } else {
+                visual = makeCoverPlaceholder();
+            }
+
+            // Only approved Backstage-synced releases receive an individual-page link.
+            if (item.release && item.release.hasBackstageMetadata === true && item.release.slug) {
+                const link = document.createElement("a");
+                link.href = "/releases/" + encodeURIComponent(item.release.slug);
+                link.setAttribute("aria-label", "View release details");
+                link.appendChild(visual);
+                div.appendChild(link);
+            } else {
+                div.appendChild(visual);
+                div.setAttribute("aria-label", "Historical release artwork; details unavailable");
+            }
             return div;
         });
     }
 
+    const RELEASES_PER_PAGE = 10;
+    let activeCategory = "album";
+    const currentPages = { album: 1, single: 1, client: 1 };
+
     function renderGallery() {
-        const allItems = [
-            ...createGalleryItems(albums, 'album'),
-            ...createGalleryItems(singles, 'single'),
-            ...createGalleryItems(clients, 'client')
-        ];
-        allItems.forEach(item => galleryContainer.appendChild(item));
+        const entries = galleryEntries[activeCategory] || [];
+        const totalPages = Math.max(1, Math.ceil(entries.length / RELEASES_PER_PAGE));
+        currentPages[activeCategory] = Math.min(Math.max(1, currentPages[activeCategory] || 1), totalPages);
+        const page = currentPages[activeCategory];
+        const pageEntries = entries.slice((page - 1) * RELEASES_PER_PAGE, page * RELEASES_PER_PAGE);
+
+        galleryContainer.replaceChildren(...createGalleryItems(pageEntries, activeCategory));
+        renderGalleryPagination(totalPages, page, entries.length);
+    }
+
+    function renderGalleryPagination(totalPages, page, totalItems) {
+        const pagination = document.getElementById("galleryPagination");
+        pagination.replaceChildren();
+        if (totalItems <= RELEASES_PER_PAGE) return;
+
+        const addButton = (label, targetPage, disabled = false, active = false, ariaLabel = label) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = label;
+            button.disabled = disabled;
+            button.classList.toggle("active", active);
+            button.setAttribute("aria-label", ariaLabel);
+            if (active) button.setAttribute("aria-current", "page");
+            button.addEventListener("click", () => {
+                currentPages[activeCategory] = targetPage;
+                renderGallery();
+                galleryContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+            pagination.appendChild(button);
+        };
+
+        addButton("Previous", Math.max(1, page - 1), page === 1, false, "Previous page");
+        for (let number = 1; number <= totalPages; number++) {
+            addButton(String(number), number, false, number === page, "Page " + number);
+        }
+        addButton("Next", Math.min(totalPages, page + 1), page === totalPages, false, "Next page");
+
+        const status = document.createElement("span");
+        status.className = "gallery-page-status";
+        status.textContent = "Showing " + ((page - 1) * RELEASES_PER_PAGE + 1) + "–" +
+            Math.min(page * RELEASES_PER_PAGE, totalItems) + " of " + totalItems + " releases";
+        pagination.appendChild(status);
     }
 
     function updateImageCounters() {
-        document.getElementById("albumCount").innerText = albums.length;
-        document.getElementById("singleCount").innerText = singles.length;
-        document.getElementById("clientCount").innerText = clients.length;
+        document.getElementById("albumCount").innerText = galleryEntries.album.length;
+        document.getElementById("singleCount").innerText = galleryEntries.single.length;
+        document.getElementById("clientCount").innerText = galleryEntries.client.length;
 
-        const total = albums.length + singles.length + clients.length;
+        const total = galleryEntries.album.length + galleryEntries.single.length + galleryEntries.client.length;
         document.getElementById("totalImageCount").innerText = total;
     }
 
     function filterItems(type, event) {
-        const types = ['album', 'single', 'client'];
-        types.forEach(t => {
-            document.querySelectorAll('.' + t).forEach(el => {
-                el.classList.toggle('hidden', t !== type);
-            });
-        });
+        if (!galleryEntries || !galleryEntries[type]) return;
+        activeCategory = type;
+        currentPages[type] = 1;
 
-        document.querySelectorAll('.btn').forEach(btn => {
-            btn.classList.remove('active');
-        });
+        document.querySelectorAll('.btn-group .btn').forEach(btn => btn.classList.remove('active'));
+        const button = event && event.currentTarget
+            ? event.currentTarget
+            : document.querySelector('.btn-group .btn[onclick*="' + type + '"]');
+        if (button) button.classList.add('active');
 
-        if (event) event.target.classList.add('active');
+        renderGallery();
     }
 
     function toggleMenu() {
@@ -460,7 +672,14 @@
         navLinks.classList.toggle('active');
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
+        await Promise.resolve(window.AW_CATALOGUE_READY);
+        prepareCatalogueData();
+        galleryEntries = {
+            album: buildGalleryEntries(albums, "album"),
+            single: buildGalleryEntries(singles, "single"),
+            client: buildGalleryEntries(clients, "client")
+        };
         renderGallery();
         updateImageCounters();
     });
