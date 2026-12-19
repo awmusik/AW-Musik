@@ -63,6 +63,14 @@
         logo.replaceWith(fallback);
       }
     }, { once: true });
+    if (logo.complete && logo.naturalWidth === 0) {
+      const fallback = makePlaceholder(title.textContent);
+      if (logo.parentNode && logo.parentNode.tagName === "A") {
+        logo.parentNode.replaceChild(fallback, logo);
+      } else {
+        logo.replaceWith(fallback);
+      }
+    }
 
     const parent = logo.parentNode;
     if (parent && parent.tagName === "A") parent.classList.add("label-logo-link");
