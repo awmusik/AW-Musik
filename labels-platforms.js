@@ -82,9 +82,7 @@
 
       let key = normalize(title.textContent);
       if (key === "sanskarmusic") key = "sanskarbmusic";
-      const data = byName.get(key);
-      if (!data) return;
-
+      const data = byName.get(key) || {};
       container.replaceChildren(buildLinks(data));
       container.hidden = container.childElementCount === 0;
     });
