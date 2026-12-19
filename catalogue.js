@@ -126,7 +126,7 @@
     function renderPaginatedReleaseGallery(container, releases) {
         const pageSizeForWidth = () => {
             const width = container.clientWidth || 600;
-            const columns = Math.max(2, Math.floor((width + 16) / 161));
+            const columns = Math.max(2, Math.floor((width + 16) / 196));
             return columns * 2; // exactly two rows per page
         };
         let page = 0;
