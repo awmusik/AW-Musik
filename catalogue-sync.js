@@ -40,10 +40,20 @@
   function mergeRelease(remote) {
     const artists = splitArtistNames(remote.artist).map(resolveArtist);
     const label = remote.label ? resolveLabel(remote.label) : null;
-    let existing = data.releases.find(x => keyOf(x.title, artistKey(artistNames(x).join(", ")), x.releaseDate) === keyOf(remote.title, artistKey(remote.artist), remote.releaseDate));
+    // Match the primary artist, not featured artists: the public API's
+    // release_artist field may omit featured names retained in the static snapshot.
+    const primaryArtistNames = release => {
+      const map = new Map((data.artists || []).map(x => [String(x.id), x.name]));
+      return [...new Set((release.artistIds || []).map(id => map.get(String(id))).filter(Boolean))];
+    };
+    const sameTitle = release => norm(release.title) === norm(remote.title);
+    const sameDate = release => clean(release.releaseDate) === clean(remote.releaseDate);
+    const samePrimaryArtist = release => artistKey(primaryArtistNames(release).join(", ")) === artistKey(remote.artist);
+    let exactMatches = data.releases.filter(release => sameTitle(release) && sameDate(release));
+    let existing = exactMatches.length === 1 ? exactMatches[0] : null;
     if (!existing) {
-      const matches = data.releases.filter(x => norm(x.title) === norm(remote.title) && artistKey(artistNames(x).join(", ")) === artistKey(remote.artist));
-      if (matches.length === 1) existing = matches[0];
+      const artistMatches = data.releases.filter(release => sameTitle(release) && samePrimaryArtist(release));
+      if (artistMatches.length === 1) existing = artistMatches[0];
     }
     const tracklist = (remote.tracks || []).map(t => ({ number: Number(t.number) || 1, name: clean(t.title) })).filter(t => t.name);
     const contributors = [...new Map((remote.contributors || []).map(x => clean(typeof x === "string" ? x : x.name)).filter(Boolean).map(name => [norm(name), { name }])).values()];
@@ -51,7 +61,7 @@
       existing.title = remote.title || existing.title;
       existing.releaseDate = remote.releaseDate || existing.releaseDate;
       existing.coverArt = remote.coverArt || existing.coverArt;
-      if (artists.length) { existing.artistIds = artists.map(x => x.id); existing.featuredArtistIds = []; }
+      if (artists.length) existing.artistIds = artists.map(x => x.id);
       if (label) existing.labelIds = [label.id];
       if (tracklist.length) existing.tracklist = tracklist;
       existing.contributors = contributors;
