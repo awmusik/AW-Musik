@@ -452,7 +452,10 @@
     function findSupabaseRelease(coverUrl) {
         const key = normalizeCoverUrl(coverUrl);
         const candidates = releaseByCover.get(key) || [];
-        if (candidates.length) return candidates[0];
+        if (candidates.length) {
+            // Prefer the API-confirmed record when static and synced copies share artwork.
+            return candidates.find(item => item.hasBackstageMetadata === true) || candidates[0];
+        }
 
         // The historic Surta gallery URL and the stored Supabase image use
         // different image-size suffixes; this stable asset path identifies it.
