@@ -425,7 +425,7 @@
                 const name = text(person && person.name).trim();
                 if (!name) return;
                 const key = name.normalize("NFKC").toLocaleLowerCase()
-                    .replace(/[^\\p{L}\\p{N}]+/gu, "");
+                    .replace(/[^\p{L}\p{N}]+/gu, "");
                 if (!key) return;
                 const existing = people.get(key);
                 // Prefer the canonical artist record (with its real profile ID) over a name-only credit.
