@@ -106,16 +106,21 @@
         const cover = release.coverArt
             ? '<img loading="lazy" src="' + escapeHTML(release.coverArt) + '" alt="' + escapeHTML(release.title) + ' cover art">'
             : '<div class="catalogue-placeholder" aria-hidden="true">♪</div>';
+        const title = release.hasBackstageMetadata === true
+            ? '<a href="' + entityLink("releases", { name: release.title, slug: release.slug || slugify(release.title) }) + '">' + escapeHTML(release.title) + '</a>'
+            : escapeHTML(release.title);
         return '<article class="catalogue-card">' + cover +
-            '<div class="catalogue-card-body"><h3><a href="' + entityLink("releases", { name: release.title, slug: release.slug || slugify(release.title) }) + '">' +
-            escapeHTML(release.title) + '</a></h3><p>' + artistNames + '</p></div></article>';
+            '<div class="catalogue-card-body"><h3>' + title + '</h3><p>' + artistNames + '</p></div></article>';
     }
 
     function releaseGalleryCard(release) {
         const cover = release.coverArt
             ? '<img loading="lazy" src="' + escapeHTML(release.coverArt) + '" alt="' + escapeHTML(release.title) + ' cover art">'
             : '<div class="catalogue-gallery-placeholder" aria-hidden="true">♪</div>';
-        return '<a class="catalogue-gallery-item" href="' + entityLink("releases", { name: release.title, slug: release.slug || slugify(release.title) }) + '" aria-label="' + escapeHTML(release.title) + '">' + cover + '</a>';
+        const accessibleName = escapeHTML(release.title);
+        return release.hasBackstageMetadata === true
+            ? '<a class="catalogue-gallery-item" href="' + entityLink("releases", { name: release.title, slug: release.slug || slugify(release.title) }) + '" aria-label="' + accessibleName + '">' + cover + '</a>'
+            : '<div class="catalogue-gallery-item" aria-label="' + accessibleName + '">' + cover + '</div>';
     }
 
     function renderPaginatedReleaseGallery(container, releases) {
@@ -448,8 +453,8 @@
 
     function renderRelease(slug) {
         const release = publicReleases().find((item) => (item.slug || slugify(item.title)) === slug);
-        if (!release) {
-            setSEO("Release unavailable", "This release is not currently part of the public AW Musik catalogue.", "/releases/" + slug, true);
+        if (!release || release.hasBackstageMetadata !== true) {
+            setSEO("Release unavailable", "Detailed release information is not currently available in the public AW Musik catalogue.", "/releases/" + slug, true);
             $("#catalogue-title").textContent = "Release unavailable";
             $("#catalogue-description").textContent = "This release is not currently available in the public catalogue.";
             $("#catalogue-results").innerHTML = emptyState("There is no publicly visible release at this address.");
