@@ -15,6 +15,17 @@
     "juno download": "https://regimeradio.com/wp-content/uploads/2019/11/JUNO_Logo.jpg"
   };
 
+  // Keep the established affiliated-label priority, then list remaining labels alphabetically.
+  const AFFILIATED_LABEL_PRIORITY = [
+    "awmusik", "karanartdmt", "nusstudio", "fvdigital",
+    "ajinkyacreation", "starclipmusic", "dfnrecordz", "s4brecordz"
+  ];
+
+  function labelSortRank(name) {
+    const index = AFFILIATED_LABEL_PRIORITY.indexOf(canonicalLabelKey(name));
+    return index === -1 ? Number.MAX_SAFE_INTEGER : index;
+  }
+
   function normalize(value) {
     return String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
   }
@@ -179,7 +190,19 @@
       byName.set(key, merged);
     });
 
-    grid.querySelectorAll(".label-card").forEach((card) => {
+    const cards = Array.from(grid.querySelectorAll(".label-card"));
+    cards.sort((a, b) => {
+      const nameA = a.querySelector(".label-name")?.textContent || "";
+      const nameB = b.querySelector(".label-name")?.textContent || "";
+      const rankA = labelSortRank(nameA);
+      const rankB = labelSortRank(nameB);
+      if (rankA !== rankB) return rankA - rankB;
+      if (rankA === Number.MAX_SAFE_INTEGER) return nameA.localeCompare(nameB);
+      return 0;
+    });
+    cards.forEach((card) => grid.appendChild(card));
+
+    cards.forEach((card) => {
       const title = card.querySelector(".label-name");
       if (!title) return;
 
