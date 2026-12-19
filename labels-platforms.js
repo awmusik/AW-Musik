@@ -113,14 +113,43 @@
     return fragment;
   }
 
+  function createLabelCard(name) {
+    const card = document.createElement("div");
+    card.className = "label-card";
+    const title = document.createElement("div");
+    title.className = "label-name";
+    title.textContent = name;
+    const links = document.createElement("div");
+    links.className = "platform-links";
+    card.append(title, links);
+    return card;
+  }
+
   function applyLabels(labels) {
+    const grid = document.querySelector(".main-content .catalog-grid");
+    if (!grid) return;
+
+    const existing = new Set();
+    grid.querySelectorAll(".label-card .label-name").forEach((title) => {
+      existing.add(normalize(title.textContent));
+    });
+
+    // Add verified Backstage labels that do not already have a legacy static card.
+    labels.forEach((label) => {
+      if (!label || typeof label.name !== "string" || !label.name.trim()) return;
+      const key = normalize(label.name);
+      if (existing.has(key)) return;
+      grid.appendChild(createLabelCard(label.name.trim()));
+      existing.add(key);
+    });
+
     const byName = new Map();
     labels.forEach((label) => {
       if (!label || !label.name) return;
       byName.set(normalize(label.name), label.platformLinks || {});
     });
 
-    document.querySelectorAll(".label-card").forEach((card) => {
+    grid.querySelectorAll(".label-card").forEach((card) => {
       const title = card.querySelector(".label-name");
       if (!title) return;
 
