@@ -5,10 +5,7 @@
     youtube_music: { label: "YouTube Music", src: "https://www.gstatic.com/youtube/img/branding/favicon/favicon_144x144.png" },
     jiosaavn: { label: "JioSaavn", src: "https://play-lh.googleusercontent.com/gUR8xEKvCngapSZGkZUgoNETAYuhhkCr0Npza-lPSjbRCM55zdS0SK_KxBj1tg2RoQ" },
     gaana: { label: "Gaana", src: "https://img.icons8.com/?size=512&id=CB8RecJzLKk2&format=png" },
-    apple_music: { label: "Apple Music", src: "https://upload.wikimedia.org/wikipedia/commons/5/5f/Apple_Music_icon.svg" },
     amazon_music: { label: "Amazon Music", src: "https://upload.wikimedia.org/wikipedia/commons/9/92/Amazon_Music_logo.svg" },
-    wynk: { label: "Wynk Music", src: "https://www.wynk.in/assets/images/wynk-logo.png" },
-    hungama: { label: "Hungama Music", src: "https://www.hungama.com/favicon.ico" },
     youtube_channel: { label: "YouTube", src: "https://www.youtube.com/s/desktop/2e4f8b2d/img/favicon_144x144.png" },
     instagram: { label: "Instagram", src: "https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" },
     facebook: { label: "Facebook", src: "https://upload.wikimedia.org/wikipedia/commons/1/1b/Facebook_icon.svg" }
@@ -29,6 +26,46 @@
     } catch {
       return null;
     }
+  }
+
+  function initials(name) {
+    const words = String(name || "").trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return "LABEL";
+    if (words.length === 1) return words[0].slice(0, 3).toUpperCase();
+    return words.slice(0, 3).map((word) => word[0]).join("").toUpperCase();
+  }
+
+  function makePlaceholder(name) {
+    const placeholder = document.createElement("div");
+    placeholder.className = "label-logo-placeholder";
+    placeholder.textContent = initials(name);
+    placeholder.setAttribute("role", "img");
+    placeholder.setAttribute("aria-label", name + " logo placeholder");
+    return placeholder;
+  }
+
+  function ensureLogo(card, title) {
+    let logo = card.querySelector(".label-logo");
+    if (!logo) {
+      const placeholder = makePlaceholder(title.textContent);
+      title.parentNode.insertBefore(placeholder, title);
+      return;
+    }
+
+    logo.alt = title.textContent.trim() + " logo";
+    logo.loading = "lazy";
+    logo.addEventListener("error", function () {
+      if (!logo.isConnected) return;
+      const fallback = makePlaceholder(title.textContent);
+      if (logo.parentNode && logo.parentNode.tagName === "A") {
+        logo.parentNode.replaceChild(fallback, logo);
+      } else {
+        logo.replaceWith(fallback);
+      }
+    }, { once: true });
+
+    const parent = logo.parentNode;
+    if (parent && parent.tagName === "A") parent.classList.add("label-logo-link");
   }
 
   function makeIconLink(name, url, imageUrl) {
@@ -52,9 +89,9 @@
     const links = data && typeof data === "object" ? data : {};
     const fragment = document.createDocumentFragment();
     Object.keys(ICONS).forEach((key) => {
-      const link = safeUrl(links[key]);
-      if (!link) return;
-      const item = makeIconLink(ICONS[key].label, link, ICONS[key].src);
+      const url = safeUrl(links[key]);
+      if (!url) return;
+      const item = makeIconLink(ICONS[key].label, url, ICONS[key].src);
       if (item) fragment.appendChild(item);
     });
     if (Array.isArray(links.custom)) {
@@ -77,14 +114,20 @@
 
     document.querySelectorAll(".label-card").forEach((card) => {
       const title = card.querySelector(".label-name");
-      const container = card.querySelector(".platform-links");
-      if (!title || !container) return;
+      if (!title) return;
+
+      ensureLogo(card, title);
+      let container = card.querySelector(".platform-links");
+      if (!container) {
+        container = document.createElement("div");
+        container.className = "platform-links";
+        title.insertAdjacentElement("afterend", container);
+      }
 
       let key = normalize(title.textContent);
       if (key === "sanskarmusic") key = "sanskarbmusic";
       const data = byName.get(key) || {};
       container.replaceChildren(buildLinks(data));
-      container.hidden = container.childElementCount === 0;
     });
   }
 
@@ -97,6 +140,16 @@
       if (payload && Array.isArray(payload.labels)) applyLabels(payload.labels);
     })
     .catch(() => {
-      // Keep existing static links as a graceful fallback if the API is unavailable.
+      // Preserve the existing static platform links when the public API is unavailable.
+      // Still provide consistent logo placeholders for cards missing an image.
+      document.querySelectorAll(".label-card").forEach((card) => {
+        const title = card.querySelector(".label-name");
+        if (title) ensureLogo(card, title);
+        if (title && !card.querySelector(".platform-links")) {
+          const container = document.createElement("div");
+          container.className = "platform-links";
+          title.insertAdjacentElement("afterend", container);
+        }
+      });
     });
 })();
