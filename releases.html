@@ -105,8 +105,46 @@
             border-radius: 10px;
         }
 
-        .hidden {
+.hidden {
             display: none;
+        }
+
+        .gallery-pagination {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin: 28px auto 12px;
+            max-width: 100%;
+        }
+
+        .gallery-pagination button {
+            min-width: 38px;
+            padding: 9px 12px;
+            border: 1px solid rgba(117, 213, 255, .35);
+            border-radius: 7px;
+            background: #202635;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .gallery-pagination button.active {
+            background: linear-gradient(135deg, #003d80, #0056b3);
+            border-color: #75d5ff;
+        }
+
+        .gallery-pagination button:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        .gallery-page-status {
+            flex-basis: 100%;
+            color: #a8e4ff;
+            font-size: 13px;
+            margin-top: 5px;
         }
 
         /* Logo sizing inside navbar */
@@ -161,6 +199,7 @@
         <div class="gallery" id="galleryContainer">
             <!-- Existing historical gallery is intentionally preserved. -->
         </div>
+        <nav class="gallery-pagination" id="galleryPagination" aria-label="Release gallery pages"></nav>
 
     </div>
 
@@ -522,7 +561,7 @@
     function createGalleryItems(entries, type) {
         return entries.map(item => {
             const div = document.createElement("div");
-            div.className = `gallery-item ${type} ${type !== "album" ? "hidden" : ""}`;
+            div.className = `gallery-item ${type}`;
             const image = document.createElement("img");
             let visual = image;
             image.alt = type + " release cover art";
@@ -556,13 +595,53 @@
         });
     }
 
+    const RELEASES_PER_PAGE = 10;
+    let activeCategory = "album";
+    const currentPages = { album: 1, single: 1, client: 1 };
+
     function renderGallery() {
-        const allItems = [
-            ...createGalleryItems(galleryEntries.album, "album"),
-            ...createGalleryItems(galleryEntries.single, "single"),
-            ...createGalleryItems(galleryEntries.client, "client")
-        ];
-        allItems.forEach(item => galleryContainer.appendChild(item));
+        const entries = galleryEntries[activeCategory] || [];
+        const totalPages = Math.max(1, Math.ceil(entries.length / RELEASES_PER_PAGE));
+        currentPages[activeCategory] = Math.min(Math.max(1, currentPages[activeCategory] || 1), totalPages);
+        const page = currentPages[activeCategory];
+        const pageEntries = entries.slice((page - 1) * RELEASES_PER_PAGE, page * RELEASES_PER_PAGE);
+
+        galleryContainer.replaceChildren(...createGalleryItems(pageEntries, activeCategory));
+        renderGalleryPagination(totalPages, page, entries.length);
+    }
+
+    function renderGalleryPagination(totalPages, page, totalItems) {
+        const pagination = document.getElementById("galleryPagination");
+        pagination.replaceChildren();
+        if (totalItems <= RELEASES_PER_PAGE) return;
+
+        const addButton = (label, targetPage, disabled = false, active = false, ariaLabel = label) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = label;
+            button.disabled = disabled;
+            button.classList.toggle("active", active);
+            button.setAttribute("aria-label", ariaLabel);
+            if (active) button.setAttribute("aria-current", "page");
+            button.addEventListener("click", () => {
+                currentPages[activeCategory] = targetPage;
+                renderGallery();
+                galleryContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+            pagination.appendChild(button);
+        };
+
+        addButton("Previous", Math.max(1, page - 1), page === 1, false, "Previous page");
+        for (let number = 1; number <= totalPages; number++) {
+            addButton(String(number), number, false, number === page, "Page " + number);
+        }
+        addButton("Next", Math.min(totalPages, page + 1), page === totalPages, false, "Next page");
+
+        const status = document.createElement("span");
+        status.className = "gallery-page-status";
+        status.textContent = "Showing " + ((page - 1) * RELEASES_PER_PAGE + 1) + "–" +
+            Math.min(page * RELEASES_PER_PAGE, totalItems) + " of " + totalItems + " releases";
+        pagination.appendChild(status);
     }
 
     function updateImageCounters() {
@@ -575,18 +654,17 @@
     }
 
     function filterItems(type, event) {
-        const types = ['album', 'single', 'client'];
-        types.forEach(t => {
-            document.querySelectorAll('.' + t).forEach(el => {
-                el.classList.toggle('hidden', t !== type);
-            });
-        });
+        if (!galleryEntries || !galleryEntries[type]) return;
+        activeCategory = type;
+        currentPages[type] = 1;
 
-        document.querySelectorAll('.btn').forEach(btn => {
-            btn.classList.remove('active');
-        });
+        document.querySelectorAll('.btn-group .btn').forEach(btn => btn.classList.remove('active'));
+        const button = event && event.currentTarget
+            ? event.currentTarget
+            : document.querySelector('.btn-group .btn[onclick*="' + type + '"]');
+        if (button) button.classList.add('active');
 
-        if (event) event.target.classList.add('active');
+        renderGallery();
     }
 
     function toggleMenu() {
