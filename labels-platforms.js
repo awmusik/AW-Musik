@@ -19,6 +19,21 @@
     return String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
   }
 
+  // Historical label names that belong to one current public profile.
+  function canonicalLabelKey(value) {
+    const key = normalize(value);
+    if (["creativeartpieces", "creatunesrecords", "sangimusic"].includes(key)) return "sangimusic";
+    if (["sanskarbmusic", "sanskarmusic"].includes(key)) return "sanskarmusic";
+    return key;
+  }
+
+  function canonicalLabelName(value) {
+    const key = canonicalLabelKey(value);
+    if (key === "sangimusic") return "Sangi Music";
+    if (key === "sanskarmusic") return "Sanskar Music";
+    return String(value || "").trim();
+  }
+
   function safeUrl(value) {
     try {
       const url = new URL(value);
@@ -131,22 +146,37 @@
 
     const existing = new Set();
     grid.querySelectorAll(".label-card .label-name").forEach((title) => {
-      existing.add(normalize(title.textContent));
+      existing.add(canonicalLabelKey(title.textContent));
     });
 
-    // Add verified Backstage labels that do not already have a legacy static card.
+    // Add one card per current label identity, preserving legacy static cards.
     labels.forEach((label) => {
       if (!label || typeof label.name !== "string" || !label.name.trim()) return;
-      const key = normalize(label.name);
+      const key = canonicalLabelKey(label.name);
       if (existing.has(key)) return;
-      grid.appendChild(createLabelCard(label.name.trim()));
+      grid.appendChild(createLabelCard(canonicalLabelName(label.name)));
       existing.add(key);
     });
 
+    // Merge platform links across historical aliases instead of creating duplicate cards.
     const byName = new Map();
     labels.forEach((label) => {
       if (!label || !label.name) return;
-      byName.set(normalize(label.name), label.platformLinks || {});
+      const key = canonicalLabelKey(label.name);
+      const current = byName.get(key) || {};
+      const incoming = label.platformLinks || {};
+      const merged = { ...current, ...incoming };
+      if (Array.isArray(current.custom) || Array.isArray(incoming.custom)) {
+        const custom = [...(current.custom || []), ...(incoming.custom || [])];
+        const seen = new Set();
+        merged.custom = custom.filter((item) => {
+          const identity = normalize(item && item.name) + "|" + String(item && item.url || "").toLowerCase();
+          if (seen.has(identity)) return false;
+          seen.add(identity);
+          return true;
+        });
+      }
+      byName.set(key, merged);
     });
 
     grid.querySelectorAll(".label-card").forEach((card) => {
@@ -161,8 +191,7 @@
         title.insertAdjacentElement("afterend", container);
       }
 
-      let key = normalize(title.textContent);
-      if (key === "sanskarmusic") key = "sanskarbmusic";
+      const key = canonicalLabelKey(title.textContent);
       const data = byName.get(key) || {};
       container.replaceChildren(buildLinks(data));
     });
