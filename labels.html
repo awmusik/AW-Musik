@@ -50,6 +50,11 @@
         }
 
         .label-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 230px;
             background: rgba(0, 0, 0, 0.4);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 12px;
@@ -75,7 +80,51 @@
             background-color: #fff;
         }
 
+        .label-logo,
+        .label-logo-placeholder {
+            width: 80px;
+            height: 80px;
+            flex: 0 0 80px;
+            margin-bottom: 15px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background-color: #fff;
+        }
+
+        .label-logo-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            color: #fff;
+            background: linear-gradient(145deg, #142b52, #2877b8 55%, #10213f);
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            overflow-wrap: anywhere;
+            box-shadow: inset 0 0 0 3px rgba(255,255,255,.08);
+        }
+
+        .label-logo-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 0;
+            margin-bottom: 15px;
+        }
+
+        .label-logo-link .label-logo,
+        .label-logo-link .label-logo-placeholder {
+            margin-bottom: 0;
+        }
+
         .label-name {
+            min-height: 2.8em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 1.2em;
             margin-bottom: 20px;
             font-weight: bold;
@@ -85,6 +134,8 @@
         }
 
         .platform-links {
+            min-height: 32px;
+            width: 100%;
             display: flex;
             justify-content: center;
             gap: 15px;
