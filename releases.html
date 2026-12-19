@@ -508,6 +508,7 @@
             const div = document.createElement("div");
             div.className = `gallery-item ${type} ${type !== "album" ? "hidden" : ""}`;
             const image = document.createElement("img");
+            let visual = image;
             image.alt = type + " release cover art";
             image.loading = "lazy";
             image.decoding = "async";
@@ -521,7 +522,7 @@
                 image.src = item.cover;
                 image.addEventListener("error", () => image.replaceWith(makeCoverPlaceholder()), { once: true });
             } else {
-                image.replaceWith(makeCoverPlaceholder());
+                visual = makeCoverPlaceholder();
             }
 
             // Only approved Backstage-synced releases receive an individual-page link.
@@ -529,10 +530,10 @@
                 const link = document.createElement("a");
                 link.href = "/releases/" + encodeURIComponent(item.release.slug);
                 link.setAttribute("aria-label", "View release details");
-                link.appendChild(image);
+                link.appendChild(visual);
                 div.appendChild(link);
             } else {
-                div.appendChild(image);
+                div.appendChild(visual);
                 div.setAttribute("aria-label", "Historical release artwork; details unavailable");
             }
             return div;
