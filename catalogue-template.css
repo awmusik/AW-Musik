@@ -82,7 +82,9 @@
 /* Artist and label profile release artwork gallery. */
 .catalogue-release-gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(145px, 180px));
+    justify-content: start;
+    align-content: start;
     gap: 16px;
 }
 .catalogue-gallery-item {
