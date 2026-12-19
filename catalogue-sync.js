@@ -46,7 +46,7 @@
       if (matches.length === 1) existing = matches[0];
     }
     const tracklist = (remote.tracks || []).map(t => ({ number: Number(t.number) || 1, name: clean(t.title) })).filter(t => t.name);
-    const contributors = (remote.contributors || []).filter(x => clean(x.name)).map(x => ({ name: clean(x.name), roles: [...new Set((x.roles || []).map(clean).filter(Boolean))] }));
+    const contributors = [...new Map((remote.contributors || []).map(x => clean(typeof x === "string" ? x : x.name)).filter(Boolean).map(name => [norm(name), { name }])).values()];
     if (existing) {
       existing.title = remote.title || existing.title;
       existing.releaseDate = remote.releaseDate || existing.releaseDate;
