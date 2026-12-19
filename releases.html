@@ -468,20 +468,21 @@
         const awLabel = "aw-musik";
         const additions = catalogueReleases
             .filter(release => {
-                if (!release.coverArt || representedSlugs.has(release.slug)) return false;
+                if (release.hasBackstageMetadata !== true || representedSlugs.has(release.slug)) return false;
                 const isAwMusik = (release.labelIds || []).includes(awLabel);
                 const releaseCategory = isAwMusik
                     ? ((release.tracklist || []).length > 1 ? "album" : "single")
                     : "client";
-                return releaseCategory === category && !representedCovers.has(normalizeCoverUrl(release.coverArt));
+                const hasCover = Boolean(release.coverArt);
+                return releaseCategory === category && (!hasCover || !representedCovers.has(normalizeCoverUrl(release.coverArt)));
             })
             .sort((a, b) => String(a.releaseDate || "").localeCompare(String(b.releaseDate || "")));
 
         additions.forEach(release => {
             const key = normalizeCoverUrl(release.coverArt);
-            if (representedCovers.has(key)) return;
-            existingEntries.push({ cover: release.coverArt, release });
-            representedCovers.add(key);
+            if (release.coverArt && representedCovers.has(key)) return;
+            existingEntries.push({ cover: release.coverArt || "", release });
+            if (release.coverArt) representedCovers.add(key);
             representedSlugs.add(release.slug);
         });
         return existingEntries;
@@ -507,16 +508,21 @@
             const div = document.createElement("div");
             div.className = `gallery-item ${type} ${type !== "album" ? "hidden" : ""}`;
             const image = document.createElement("img");
-            image.src = item.cover || "";
             image.alt = type + " release cover art";
             image.loading = "lazy";
             image.decoding = "async";
-            image.addEventListener("error", () => {
+            const makeCoverPlaceholder = () => {
                 const placeholder = document.createElement("div");
                 placeholder.className = "gallery-cover-placeholder";
                 placeholder.innerHTML = '<span class="gallery-cover-icon">♪</span><span>COVER ART NOT FOUND</span>';
-                image.replaceWith(placeholder);
-            }, { once: true });
+                return placeholder;
+            };
+            if (item.cover) {
+                image.src = item.cover;
+                image.addEventListener("error", () => image.replaceWith(makeCoverPlaceholder()), { once: true });
+            } else {
+                image.replaceWith(makeCoverPlaceholder());
+            }
 
             // Only approved Backstage-synced releases receive an individual-page link.
             if (item.release && item.release.hasBackstageMetadata === true && item.release.slug) {
