@@ -537,7 +537,9 @@
         } else if (parts.length === 1 && parts[0] === "artists") {
             renderDirectory("artists");
         } else if (parts.length === 1 && parts[0] === "labels") {
-            renderLabelDirectory();
+            // The labels page has one canonical directory grid. labels-platforms.js
+            // merges verified Backstage labels into it while preserving legacy cards.
+            setSEO("Our Labels & Partners", "Explore AW Musik and affiliated labels, along with other labels in our distribution network.", "/labels", false);
         } else if (parts.length === 2 && (parts[0] === "artists" || parts[0] === "labels")) {
             renderEntity(parts[0], parts[1]);
         } else if (parts.length === 2 && parts[0] === "releases") {
