@@ -418,14 +418,26 @@
                     '</div></section>';
             }
         } else {
+            // Deduplicate by normalized display name across artist credits and contributor credits.
+            // A contributor may reference an artist by ID on one release and only by name on another.
             const people = new Map();
+            const addPerson = (person) => {
+                const name = text(person && person.name).trim();
+                if (!name) return;
+                const key = name.normalize("NFKC").toLocaleLowerCase()
+                    .replace(/[^\\p{L}\\p{N}]+/gu, "");
+                if (!key) return;
+                const existing = people.get(key);
+                // Prefer the canonical artist record (with its real profile ID) over a name-only credit.
+                if (!existing || (person.id != null && existing.id == null)) people.set(key, person);
+            };
             releases.forEach((release) => {
-                releaseArtists(release).forEach((artist) => people.set(String(artist.id), artist));
+                releaseArtists(release).forEach(addPerson);
                 (release.contributors || []).forEach((contributor) => {
-                    const key = contributor.artistId != null ? String(contributor.artistId) : "name:" + text(contributor.name).toLowerCase();
                     const person = contributor.artistId != null ? artistById(contributor.artistId) : null;
-                    const value = person || (contributor.name ? { name: contributor.name, slug: contributor.slug || slugify(contributor.name) } : null);
-                    if (value) people.set(key, value);
+                    addPerson(person || (contributor.name
+                        ? { name: contributor.name, slug: contributor.slug || slugify(contributor.name) }
+                        : null));
                 });
             });
             const names = [...people.values()].sort(byName);
