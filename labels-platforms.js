@@ -169,6 +169,9 @@
       existing.add(key);
     });
 
+    // Let catalogue.js attach profile navigation after Backstage cards are inserted.
+    document.dispatchEvent(new CustomEvent("aw:labels-updated"));
+
     // Merge platform links across historical aliases instead of creating duplicate cards.
     const byName = new Map();
     labels.forEach((label) => {
