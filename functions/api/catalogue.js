@@ -100,9 +100,7 @@ export async function onRequest({ request, env }) {
           const cleanName = String(name || "").trim();
           if (!cleanName) return;
           const key = cleanName.toLocaleLowerCase();
-          if (!credits.has(key)) credits.set(key, { name: cleanName, roles: [] });
-          const item = credits.get(key);
-          if (!item.roles.includes(role)) item.roles.push(role);
+          if (!credits.has(key)) credits.set(key, { name: cleanName });
         };
 
         const tracks = trackRows.slice(0, 100).map((item, index) => {
