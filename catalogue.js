@@ -518,18 +518,51 @@
         });
     }
 
+    function canonicalPublicLabelName(value) {
+        const key = text(value).toLowerCase().replace(/[^a-z0-9]/g, "");
+        if (["creativeartpieces", "creatunesrecords", "sangimusic"].includes(key)) return "sangimusic";
+        if (["sanskarbmusic", "sanskarmusic"].includes(key)) return "sanskarmusic";
+        return key;
+    }
+
     function linkExistingLabelCards() {
-        Array.from(document.querySelectorAll(".label-card .label-name")).forEach((node) => {
+        Array.from(document.querySelectorAll(".label-card")).forEach((card) => {
+            const node = card.querySelector(".label-name");
+            if (!node) return;
             const currentName = text(node.textContent).trim();
-            const label = data.labels.find((item) => text(item.name).toLowerCase() === currentName.toLowerCase());
-            if (label && labelHasLiveRelease(label)) {
-                node.innerHTML = '<a href="' + entityLink("labels", label) + '">' + escapeHTML(label.name) + '</a>';
+            const key = canonicalPublicLabelName(currentName);
+            const label = data.labels.find((item) =>
+                canonicalPublicLabelName(item.name) === key && labelHasLiveRelease(item)
+            );
+            if (!label) return;
+
+            const href = entityLink("labels", label);
+            card.dataset.profileUrl = href;
+            card.setAttribute("role", "link");
+            card.setAttribute("tabindex", "0");
+            card.setAttribute("aria-label", "View " + label.name + " label profile");
+
+            if (!node.querySelector("a")) {
+                node.innerHTML = '<a href="' + href + '">' + escapeHTML(label.name) + '</a>';
             }
+
+            if (card.dataset.profileClickBound === "true") return;
+            card.dataset.profileClickBound = "true";
+            card.addEventListener("click", (event) => {
+                if (event.target.closest("a, button")) return;
+                if (card.dataset.profileUrl) location.href = card.dataset.profileUrl;
+            });
+            card.addEventListener("keydown", (event) => {
+                if (event.target !== card || !["Enter", " "].includes(event.key)) return;
+                event.preventDefault();
+                if (card.dataset.profileUrl) location.href = card.dataset.profileUrl;
+            });
         });
     }
 
     function render() {
         linkExistingLabelCards();
+        document.addEventListener("aw:labels-updated", linkExistingLabelCards);
         const path = decodeURIComponent(location.pathname).replace(/\/+$/, "") || "/";
         const parts = path.split("/").filter(Boolean);
         if (parts.length === 1 && parts[0] === "releases") {
