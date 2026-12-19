@@ -435,9 +435,14 @@
                 releaseArtists(release).forEach(addPerson);
                 (release.contributors || []).forEach((contributor) => {
                     const person = contributor.artistId != null ? artistById(contributor.artistId) : null;
-                    addPerson(person || (contributor.name
-                        ? { name: contributor.name, slug: contributor.slug || slugify(contributor.name) }
-                        : null));
+                    if (person) {
+                        addPerson(person);
+                        return;
+                    }
+                    // Backstage may store multiple contributor names in one comma-separated field.
+                    text(contributor.name).split(",").map((name) => name.trim()).filter(Boolean).forEach((name) => {
+                        addPerson({ name, slug: slugify(name) });
+                    });
                 });
             });
             const names = [...people.values()].sort(byName);
@@ -487,8 +492,14 @@
         artists.forEach(addContributor);
         (release.contributors || []).forEach((item) => {
             const person = item.artistId != null ? artistById(item.artistId) : null;
-            const name = person ? person.name : text(item.name).trim();
-            if (name) addContributor(person || { name, slug: item.slug || slugify(name) });
+            if (person) {
+                addContributor(person);
+                return;
+            }
+            // Split comma-separated names into individual people before de-duplication.
+            text(item.name).split(",").map((name) => name.trim()).filter(Boolean).forEach((name) => {
+                addContributor({ name, slug: slugify(name) });
+            });
         });
         const contributorNames = [...contributorPeople.values()].sort(byName).map((person) =>
             artistHasLiveRelease(person)
